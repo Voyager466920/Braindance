@@ -1,5 +1,9 @@
 # Braindance
 
+**v0.10** · [정체 시 형제 비교와 메커니즘 제거 실험](ADAPTIVE.md) · [VLA·오디오 비교 자료](adaptive_trial.json)
+
+`braindance adaptive`는 정체된 계보에서만 교차 자식을 만들고 같은 부모의 독립 자식과 경쟁시킨다. 기준 함수, 부모, 기능을 켠 자식과 끈 자식을 같은 입력으로 측정한다.
+
 **v0.9** · [계보별 최소 10세대와 교차 상속 대조 실험](DEPTH.md) · [40개 후보와 측정 기록](depth_trial.json)
 
 `braindance depth`는 각 계보의 직전 구현을 상속하고 별도 기준 함수로 정답과 실행 시간을 검사한다. `--cross both`로 두 조건을 비교할 수 있다.
