@@ -6,6 +6,7 @@ import json
 import math
 import resource
 import sys
+import time
 
 BUILTINS = dict(
     abs=abs,
@@ -101,6 +102,32 @@ def program(source, experiment=False):
 
 def run(data):
     agent = data["agent"]
+    if data["op"] == "paired":
+        # Separate namespaces, fresh inputs. The host owns reference, timer and order.
+        baseline = program(data["oracle"], experiment=True)
+        candidate = program(agent["source"], experiment=True)["sample"]
+        cases = []
+        for i, n in enumerate(data["seeds"]):
+            pair = [baseline["reference"], candidate]
+            expected = baseline["reference"](baseline["sample"](n))
+            times = [[], []]
+            for r in range(7):
+                for j in (1, 0) if (r + i) % 2 else (0, 1):
+                    arg = baseline["sample"](n)
+                    start = time.perf_counter_ns()
+                    result = pair[j](arg)
+                    elapsed = time.perf_counter_ns() - start
+                    if (
+                        type(result) != list
+                        or len(result) != len(expected)
+                        or any(type(x) != int for x in result)
+                        or result != expected
+                    ):
+                        raise ValueError("Incorrect output on case " + str(i))
+                    if r:
+                        times[j].append(elapsed)
+            cases.append([expected, *times])
+        return cases
     if data["op"] == "experiment":
         sample = program(agent["source"], experiment=True)["sample"]
         return [sample(n) for n in data["seeds"]]
