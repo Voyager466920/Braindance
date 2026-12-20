@@ -1,5 +1,9 @@
 # Braindance
 
+**v0.11** · [연구 질문 진화와 실패 재사용](FRONTIER.md) · [두 주제의 3자 비교](frontier_trial.json)
+
+`braindance frontier`는 문제와 평가 조건을 함께 진화시키고, 실행 구조와 성능이 다른 후보를 보존한다. 다음 가설을 만들 때 과거 실패와 탈락한 형제의 측정 결과도 사용한다.
+
 **v0.10** · [정체 시 형제 비교와 메커니즘 제거 실험](ADAPTIVE.md) · [VLA·오디오 비교 자료](adaptive_trial.json)
 
 `braindance adaptive`는 정체된 계보에서만 교차 자식을 만들고 같은 부모의 독립 자식과 경쟁시킨다. 기준 함수, 부모, 기능을 켠 자식과 끈 자식을 같은 입력으로 측정한다.
