@@ -309,7 +309,7 @@ def numbered(paths):
 
 
 def main():
-    if sys.argv[1:2] in (["aris"], ["dual"], ["open"], ["qd"], ["swarm"], ["depth"], ["adaptive"]):
+    if sys.argv[1:2] in (["aris"], ["dual"], ["open"], ["qd"], ["swarm"], ["depth"], ["adaptive"], ["frontier"]):
         import importlib
         return importlib.import_module("bd_" + sys.argv.pop(1)).main()
     from bd_skills import SKILLS
