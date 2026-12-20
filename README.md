@@ -1,5 +1,9 @@
 # Braindance
 
+**v0.3** · [실행 코드, 스킬, 에이전트 연결 진화 및 6세대 실험](EVOLUTION.md)
+
+Linux에서 설치 후 `braindance dgm --generations 6 --width 4 --run lab`으로 시작한다. 이 모드는 모델 로그인 없이 실행된다. 실제 문헌 조사에 적용하려면 `braindance discover "VLA inference overlap" --agent runs/lab/champion.json`을 사용한다.
+
 A CLI for exploring research ideas with Claude, challenging them with Codex and evolving the procedure across candidates. Inspired by the [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954) and [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep).
 
 ## 설치
@@ -42,7 +46,7 @@ cat runs/night/morning.md
 
 고정 주장 명령 세 가지는 동일한 검증 과정을 공유한다. 실험 실행·기기 제어·코드 변경은 하지 않는다. --logs가 없으면 실증 완료로 판정하지 않는다. 로그와 코드의 내용은 모델 제공자에게 전달되며, 생성된 검색어는 외부 학술 검색 서비스에 전송된다. 민감한 자료와 인증 정보는 입력에서 제외한다.
 
-## 동작 원리
+## 기본 overnight 모드의 동작 원리
 
 1. Claude가 검색어, 문헌 지도, 대안과 실험 계획을 만든다. 검색 모듈은 논문 제목을 정규화해 중복을 줄인다. 키가 있으면 S2_API_KEY를 설정할 수 있다.
 2. Codex가 반례 검색어를 따로 만들고 초록 인용, 중복 근거, 차별점, 불확실성을 제시한다. 두 출처를 채우지 못하거나 인용이 틀리면 unknown으로 낮춘다. 제목이 다른 동일 논문이나 부정확한 해석은 사람이 원문으로 확인한다. 전문 검색을 보장하지 않는다.
@@ -59,4 +63,4 @@ cat runs/night/morning.md
 python -m unittest -v
 ```
 
-테스트는 네트워크와 모델을 모의 처리한다. 실험 사례는 PILOT.md를 참조한다. 스킬은 bd_skills.py에 직접 편집 가능한 Markdown 문자열로 포함되어 있다. ARIS의 research-lit, idea-creator, novelty-check, kill-argument, research-review, experiment-audit, experiment-plan, meta-optimize에서 설계 원칙을 참고해 새로 작성했다.
+테스트는 네트워크와 모델을 모의 처리한다. DGM 작업자 테스트는 Linux와 libseccomp가 필요하다. 실험 사례는 PILOT.md를 참조한다. 스킬은 bd_skills.py에 직접 편집 가능한 Markdown 문자열로 포함되어 있다. ARIS의 research-lit, idea-creator, novelty-check, kill-argument, research-review, experiment-audit, experiment-plan, meta-optimize에서 설계 원칙을 참고해 새로 작성했다.
