@@ -1,0 +1,1393 @@
+{
+  "control": {
+    "dev": {
+      "mrr": 0.8403439153439154,
+      "hits": 16,
+      "n": 20,
+      "topics": {
+        "research": 0.8472222222222222,
+        "systems": 1.0,
+        "vla": 0.6738095238095239
+      },
+      "ranks": [
+        {
+          "topic": "vla",
+          "ref": "2611.03103",
+          "rank": 1
+        },
+        {
+          "topic": "vla",
+          "ref": "2607.12659",
+          "rank": 5
+        },
+        {
+          "topic": "vla",
+          "ref": "2512.24673",
+          "rank": 1
+        },
+        {
+          "topic": "vla",
+          "ref": "2507.22424",
+          "rank": 21
+        },
+        {
+          "topic": "vla",
+          "ref": "2611.11098",
+          "rank": 1
+        },
+        {
+          "topic": "vla",
+          "ref": "2611.22356",
+          "rank": 1
+        },
+        {
+          "topic": "vla",
+          "ref": "2608.27384",
+          "rank": 7
+        },
+        {
+          "topic": "vla",
+          "ref": "2506.07339",
+          "rank": 1
+        },
+        {
+          "topic": "systems",
+          "ref": "2205.14135",
+          "rank": 1
+        },
+        {
+          "topic": "systems",
+          "ref": "2309.06180",
+          "rank": 1
+        },
+        {
+          "topic": "systems",
+          "ref": "2404.00242",
+          "rank": 1
+        },
+        {
+          "topic": "systems",
+          "ref": "2403.00579",
+          "rank": 1
+        },
+        {
+          "topic": "systems",
+          "ref": "2407.05858",
+          "rank": 1
+        },
+        {
+          "topic": "systems",
+          "ref": "2312.12456",
+          "rank": 1
+        },
+        {
+          "topic": "research",
+          "ref": "2605.03042",
+          "rank": 1
+        },
+        {
+          "topic": "research",
+          "ref": "2603.08127",
+          "rank": 1
+        },
+        {
+          "topic": "research",
+          "ref": "2610.22146",
+          "rank": 1
+        },
+        {
+          "topic": "research",
+          "ref": "2611.08827",
+          "rank": 12
+        },
+        {
+          "topic": "research",
+          "ref": "2610.05273",
+          "rank": 1
+        },
+        {
+          "topic": "research",
+          "ref": "2512.05964",
+          "rank": 1
+        }
+      ]
+    },
+    "test": {
+      "mrr": 1.0,
+      "hits": 6,
+      "n": 6,
+      "topics": {
+        "research": 1.0,
+        "systems": 1.0,
+        "vla": 1.0
+      },
+      "ranks": [
+        {
+          "topic": "vla",
+          "ref": "2612.04387",
+          "rank": 1
+        },
+        {
+          "topic": "vla",
+          "ref": "2602.18397",
+          "rank": 1
+        },
+        {
+          "topic": "systems",
+          "ref": "2406.06282",
+          "rank": 1
+        },
+        {
+          "topic": "systems",
+          "ref": "2505.22954",
+          "rank": 1
+        },
+        {
+          "topic": "research",
+          "ref": "2509.23224",
+          "rank": 1
+        },
+        {
+          "topic": "research",
+          "ref": "2604.02965",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "config": {
+        "seed": 17,
+        "engine": "local",
+        "width": 4,
+        "benchmark": "13cc1e34a1977e0f01bab9118b43c662b71535e3539116e5b1ee150d33210706",
+        "topics": [],
+        "seed_hash": "5399a1a89d4d930e74d4e5c9ff2a5250aa875cacaaffc03b54ff370e645f1dc6"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "generation": 0,
+          "hash": "5399a1a89d4d930e74d4e5c9ff2a5250aa875cacaaffc03b54ff370e645f1dc6",
+          "mrr": 0.655412,
+          "hits": 11,
+          "added": [
+            "editor",
+            "survey"
+          ],
+          "removed": []
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "generation": 1,
+          "hash": "7bac017770570d410692196cbc950def214b45dd3cbb522fea52336b95518eb8",
+          "mrr": 0.947917,
+          "hits": 18,
+          "added": [
+            "abstractstems01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "generation": 1,
+          "hash": "b4bdb0270e7ede274a8d0bd007fabd10987c0eaef20eb7b558f8ed2d3ddf08d9",
+          "mrr": 0.930556,
+          "hits": 17,
+          "added": [
+            "abstracttrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 3,
+          "parent": 0,
+          "generation": 1,
+          "hash": "efb4b54ccea6bfde99dfe54c95e4a727fa2c413437e50d78c97e3a79714ccc01",
+          "mrr": 0.902778,
+          "hits": 16,
+          "added": [
+            "abstracttrigrams10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 4,
+          "parent": 0,
+          "generation": 1,
+          "hash": "a93c7eeaa6a67753283dc4b2a7cf30568933998825eb7f2f7be2f8adbbc9ba5d",
+          "mrr": 0.859028,
+          "hits": 15,
+          "added": [
+            "abstracttrigrams01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 5,
+          "parent": 1,
+          "generation": 2,
+          "hash": "a997f932a3d6e8d27de100ab0e217abaec5093b05c514c3cae6a25765bdd916a",
+          "mrr": 0.920139,
+          "hits": 17,
+          "added": [
+            "titlepairs00"
+          ],
+          "removed": []
+        },
+        {
+          "id": 6,
+          "parent": 4,
+          "generation": 2,
+          "hash": "ab31d03ca6fac09662f55f31815576c43996ddf4c49ac7f8a7f7dfd83aadf435",
+          "mrr": 0.951389,
+          "hits": 18,
+          "added": [
+            "abstractstems10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 7,
+          "parent": 4,
+          "generation": 2,
+          "hash": "01755f38c773134b8d9258e8f62d2dc97cb2714645fe0c4c49c3060cd7ba3585",
+          "mrr": 0.972222,
+          "hits": 19,
+          "added": [
+            "abstractstems01"
+          ],
+          "removed": [
+            "abstracttrigrams01"
+          ]
+        },
+        {
+          "id": 8,
+          "parent": 3,
+          "generation": 2,
+          "hash": "5cdc9ea93d46e4fbca0bebe03d4ebb76aa525c69eebe0f7be406ca39044d0ed3",
+          "mrr": 0.883333,
+          "hits": 16,
+          "added": [
+            "titletrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 9,
+          "parent": 7,
+          "generation": 3,
+          "hash": "216ee9ed135a340487f5a0662a7316e543d599e73efcfffe2a1706f680e5fbc4",
+          "mrr": 0.844907,
+          "hits": 15,
+          "added": [
+            "abstracttokens01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 10,
+          "parent": 6,
+          "generation": 3,
+          "hash": "79a29f46347dd04a14ed0615bf06ec5a8823a394dc0ecbd2adc99ea132f95802",
+          "mrr": 0.944444,
+          "hits": 18,
+          "added": [
+            "titletrigrams01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 11,
+          "parent": 6,
+          "generation": 3,
+          "hash": "b7ddaa1cd8837f861eac0d4e419abdddf5f6ce5bdc7cc1fe1a3d7b4bdc92ee21",
+          "mrr": 0.738426,
+          "hits": 13,
+          "added": [
+            "titletrigrams00"
+          ],
+          "removed": [
+            "abstractstems10"
+          ]
+        },
+        {
+          "id": 12,
+          "parent": 1,
+          "generation": 3,
+          "hash": "2d1ab8313d6d0db14d7520a3f81ff3fd660448ed2625026d706ccc8e7fcc649c",
+          "mrr": 0.902778,
+          "hits": 16,
+          "added": [
+            "abstracttrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 13,
+          "parent": 7,
+          "generation": 4,
+          "hash": "b257c6632f5f4f718453bc2a248059d675e9fbac6f96c54713183c36fb68b714",
+          "mrr": 0.944444,
+          "hits": 18,
+          "added": [
+            "titlepairs00"
+          ],
+          "removed": []
+        },
+        {
+          "id": 14,
+          "parent": 8,
+          "generation": 4,
+          "hash": "5454b11665896da911f7e167d37ffaaaf43c74610da2db9a3fe5a97dfcee5e91",
+          "mrr": 0.938889,
+          "hits": 18,
+          "added": [
+            "abstracttrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 15,
+          "parent": 1,
+          "generation": 4,
+          "hash": "3844d21ba65d604a185edff306be5bfd8e9dfd7e51543d9fb673d030c901c538",
+          "mrr": 0.655412,
+          "hits": 11,
+          "added": [
+            "titlepairs10"
+          ],
+          "removed": [
+            "abstractstems01"
+          ]
+        },
+        {
+          "id": 16,
+          "parent": 2,
+          "generation": 4,
+          "hash": "87aa6ad5825bba4cc5eb2cda9536a9219f685b27a5fc18aca00d60607929b06a",
+          "mrr": 0.916667,
+          "hits": 17,
+          "added": [
+            "titletrigrams01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 17,
+          "parent": 7,
+          "generation": 5,
+          "hash": "8fd94826be12a2928dd31c905facd82f91758bbb9c3136ef7e02d77faeaca8f0",
+          "mrr": 0.944444,
+          "hits": 18,
+          "added": [
+            "titlepairs10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 18,
+          "parent": 11,
+          "generation": 5,
+          "hash": "b838fd47593bacca357714f3816fd1f4bd4599f60346dd71e1ffec5eb15e4fc1",
+          "mrr": 0.913194,
+          "hits": 17,
+          "added": [
+            "abstractstems00"
+          ],
+          "removed": []
+        },
+        {
+          "id": 19,
+          "parent": 11,
+          "generation": 5,
+          "hash": "7d33a621c194ea72d8ddc8f2cdeae9c4bbeeb70edbe0a99d28a0c9c3b558171b",
+          "mrr": 0.909722,
+          "hits": 16,
+          "added": [
+            "abstracttrigrams10"
+          ],
+          "removed": [
+            "titletrigrams00"
+          ]
+        },
+        {
+          "id": 20,
+          "parent": 8,
+          "generation": 5,
+          "hash": "b34118bfa8c7d4e51c274627e4c4074a41d9f495b865413e852a221d5ad2f987",
+          "mrr": 0.958333,
+          "hits": 18,
+          "added": [
+            "abstracttrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 21,
+          "parent": 7,
+          "generation": 6,
+          "hash": "34c13e70a505c1b1d3d395baf227e894e950141cd2e626f4a7d9a88171d0d338",
+          "mrr": 0.824008,
+          "hits": 15,
+          "added": [
+            "abstracttokens01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 22,
+          "parent": 15,
+          "generation": 6,
+          "hash": "8b45893cc67ff65595464a81800e3759e5dbb607fa3c3f183cd4de69f49f25eb",
+          "mrr": 0.854167,
+          "hits": 14,
+          "added": [
+            "abstracttrigrams01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 23,
+          "parent": 6,
+          "generation": 6,
+          "hash": "652eb0fd37b7cdb99d28cb5c786db810422cb948f06aa86ebf475243d36fecc6",
+          "mrr": 0.694566,
+          "hits": 12,
+          "added": [
+            "titletrigrams00"
+          ],
+          "removed": [
+            "abstractstems10"
+          ]
+        },
+        {
+          "id": 24,
+          "parent": 12,
+          "generation": 6,
+          "hash": "175803a7f03a75ee155346a0a3164e42f9237d2b39a6436a58a6a63236b23911",
+          "mrr": 0.979167,
+          "hits": 19,
+          "added": [
+            "titletokens11"
+          ],
+          "removed": []
+        }
+      ],
+      "holdout": {
+        "selected": 24,
+        "seed": {
+          "mrr": 0.446031746031746,
+          "hits": 2,
+          "n": 6,
+          "topics": {
+            "research": 0.5416666666666666,
+            "systems": 0.5714285714285714,
+            "vla": 0.225
+          },
+          "ranks": [
+            {
+              "topic": "vla",
+              "ref": "2612.04387",
+              "rank": 4
+            },
+            {
+              "topic": "vla",
+              "ref": "2602.18397",
+              "rank": 5
+            },
+            {
+              "topic": "systems",
+              "ref": "2406.06282",
+              "rank": 1
+            },
+            {
+              "topic": "systems",
+              "ref": "2505.22954",
+              "rank": 7
+            },
+            {
+              "topic": "research",
+              "ref": "2509.23224",
+              "rank": 12
+            },
+            {
+              "topic": "research",
+              "ref": "2604.02965",
+              "rank": 1
+            }
+          ]
+        },
+        "champion": {
+          "mrr": 1.0,
+          "hits": 6,
+          "n": 6,
+          "topics": {
+            "research": 1.0,
+            "systems": 1.0,
+            "vla": 1.0
+          },
+          "ranks": [
+            {
+              "topic": "vla",
+              "ref": "2612.04387",
+              "rank": 1
+            },
+            {
+              "topic": "vla",
+              "ref": "2602.18397",
+              "rank": 1
+            },
+            {
+              "topic": "systems",
+              "ref": "2406.06282",
+              "rank": 1
+            },
+            {
+              "topic": "systems",
+              "ref": "2505.22954",
+              "rank": 1
+            },
+            {
+              "topic": "research",
+              "ref": "2509.23224",
+              "rank": 1
+            },
+            {
+              "topic": "research",
+              "ref": "2604.02965",
+              "rank": 1
+            }
+          ]
+        }
+      },
+      "rejected": []
+    },
+    {
+      "config": {
+        "seed": 23,
+        "engine": "local",
+        "width": 4,
+        "benchmark": "13cc1e34a1977e0f01bab9118b43c662b71535e3539116e5b1ee150d33210706",
+        "topics": [],
+        "seed_hash": "5399a1a89d4d930e74d4e5c9ff2a5250aa875cacaaffc03b54ff370e645f1dc6"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "generation": 0,
+          "hash": "5399a1a89d4d930e74d4e5c9ff2a5250aa875cacaaffc03b54ff370e645f1dc6",
+          "mrr": 0.655412,
+          "hits": 11,
+          "added": [
+            "editor",
+            "survey"
+          ],
+          "removed": []
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "generation": 1,
+          "hash": "01755f38c773134b8d9258e8f62d2dc97cb2714645fe0c4c49c3060cd7ba3585",
+          "mrr": 0.972222,
+          "hits": 19,
+          "added": [
+            "abstractstems01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "generation": 1,
+          "hash": "0328e4e9d6a3c5de0277683e0532d5af20bebd3258663986d0281f9eff714918",
+          "mrr": 0.923611,
+          "hits": 17,
+          "added": [
+            "abstracttrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 3,
+          "parent": 0,
+          "generation": 1,
+          "hash": "1015da6024ca6408cb31781e1ff3ab0cc77705b3b50236a8a955e2aebe5f15f8",
+          "mrr": 0.916667,
+          "hits": 17,
+          "added": [
+            "abstracttrigrams10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 4,
+          "parent": 0,
+          "generation": 1,
+          "hash": "24581048b84cfb53226257aa2f35d4f76dfdf84bbe4441b77d488812c2f58c73",
+          "mrr": 0.902778,
+          "hits": 16,
+          "added": [
+            "abstracttrigrams01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 5,
+          "parent": 1,
+          "generation": 2,
+          "hash": "4ec49b948b3d19c53c616dcd314112b3fb167811e5b8228fd20bb04293b78b13",
+          "mrr": 0.655412,
+          "hits": 11,
+          "added": [
+            "titlepairs10"
+          ],
+          "removed": [
+            "abstractstems01"
+          ]
+        },
+        {
+          "id": 6,
+          "parent": 1,
+          "generation": 2,
+          "hash": "dc83d1c0945839df8db245fb125fc7098040d947cb90e15498b409416a3fd878",
+          "mrr": 0.944444,
+          "hits": 18,
+          "added": [
+            "titlepairs01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 7,
+          "parent": 3,
+          "generation": 2,
+          "hash": "f4e48532df71766089c3833287530e0ad9632429a44b00d0dc6a7d755b9275f2",
+          "mrr": 0.979167,
+          "hits": 19,
+          "added": [
+            "abstractstems10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 8,
+          "parent": 3,
+          "generation": 2,
+          "hash": "9c307abae727707163dacc1e62daba96956bc85b5660c53d131c5dc472a7efe2",
+          "mrr": 0.930556,
+          "hits": 17,
+          "added": [
+            "abstracttrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 9,
+          "parent": 7,
+          "generation": 3,
+          "hash": "c01116474a3b55a83a691f3ea1a11c321ef2ee9635d93285a4d72f428a6e2f76",
+          "mrr": 0.845089,
+          "hits": 16,
+          "added": [
+            "abstracttokens01"
+          ],
+          "removed": [
+            "abstractstems10"
+          ]
+        },
+        {
+          "id": 10,
+          "parent": 1,
+          "generation": 3,
+          "hash": "fddecdeda83832fd1751d6f20812924229916e37294c9afa89a19c39a1e1a1f1",
+          "mrr": 0.944444,
+          "hits": 18,
+          "added": [
+            "titlepairs11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 11,
+          "parent": 6,
+          "generation": 3,
+          "hash": "cd5d1ba0a85d739633fa9e34a7ad95be50951c4f708fe742fe86cd9cfbfbd3ca",
+          "mrr": 0.850794,
+          "hits": 16,
+          "added": [
+            "abstracttokens00"
+          ],
+          "removed": []
+        },
+        {
+          "id": 12,
+          "parent": 5,
+          "generation": 3,
+          "hash": "e448186cc5b26f07a803eeea05a3101f90f0a563e0ea5345eadd1b83725f264c",
+          "mrr": 0.951389,
+          "hits": 18,
+          "added": [
+            "abstractstems11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 13,
+          "parent": 7,
+          "generation": 4,
+          "hash": "b8d01768f0618f127e7218e9ca46815132785e575a3dd827714a9f55fdc12c18",
+          "mrr": 0.916667,
+          "hits": 17,
+          "added": [
+            "titlepairs00"
+          ],
+          "removed": [
+            "abstractstems10"
+          ]
+        },
+        {
+          "id": 14,
+          "parent": 5,
+          "generation": 4,
+          "hash": "2614f92845892d83c996bfe8fb2af97f50e8daf130ce9aca45a233c9ee18055c",
+          "mrr": 0.930556,
+          "hits": 17,
+          "added": [
+            "abstracttrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 15,
+          "parent": 10,
+          "generation": 4,
+          "hash": "a870fd290dcce8442ebae47448307f68f8788d3ea516d6409d1e8f8318b7368d",
+          "mrr": 0.851786,
+          "hits": 16,
+          "added": [
+            "abstracttokens01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 16,
+          "parent": 9,
+          "generation": 4,
+          "hash": "94c7e0e5158b54ea8a2ee540ba6760b53a4728c37fe91e5a02befd0f6c111adc",
+          "mrr": 0.841667,
+          "hits": 15,
+          "added": [
+            "abstractstems01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 17,
+          "parent": 7,
+          "generation": 5,
+          "hash": "7e79715b1c87746461ae13917bf42ad5e616fd66f9c7f5baf381de17bc381ef6",
+          "mrr": 0.916667,
+          "hits": 17,
+          "added": [
+            "titlepairs10"
+          ],
+          "removed": [
+            "abstractstems10"
+          ]
+        },
+        {
+          "id": 18,
+          "parent": 10,
+          "generation": 5,
+          "hash": "4201ae012861708aa9ee85b775900f126f05173d3c2c224893eb7908558f775d",
+          "mrr": 0.944444,
+          "hits": 18,
+          "added": [
+            "abstractpairs11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 19,
+          "parent": 8,
+          "generation": 5,
+          "hash": "f3a635df87da385a12447ca258ca21963530de822ee7c7b2aecc6580841ed81e",
+          "mrr": 0.855324,
+          "hits": 15,
+          "added": [
+            "titletokens10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 20,
+          "parent": 12,
+          "generation": 5,
+          "hash": "62b2d76280f9081959c6513660d91f11264c1deb200f69088d957af7b8cdc56d",
+          "mrr": 0.892361,
+          "hits": 16,
+          "added": [
+            "abstracttokens11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 21,
+          "parent": 7,
+          "generation": 6,
+          "hash": "64cd83b71b21ef1d2d99299b7672706963256d7acbf6aa2a93d94633b706d30f",
+          "mrr": 0.839773,
+          "hits": 16,
+          "added": [
+            "abstracttokens01"
+          ],
+          "removed": [
+            "abstractstems10"
+          ]
+        },
+        {
+          "id": 22,
+          "parent": 11,
+          "generation": 6,
+          "hash": "4837d32c5840be4c52c2eaa022b3553ac7adf5dad42b26255f4639541131b2f3",
+          "mrr": 0.828869,
+          "hits": 15,
+          "added": [
+            "titletrigrams01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 23,
+          "parent": 8,
+          "generation": 6,
+          "hash": "cdff5c682a55e071a17eca23609432c3a213510fc17e670273a2f2a31884e794",
+          "mrr": 0.916667,
+          "hits": 17,
+          "added": [
+            "titletrigrams00"
+          ],
+          "removed": []
+        },
+        {
+          "id": 24,
+          "parent": 19,
+          "generation": 6,
+          "hash": "0367fb82bb911223a0580ec56f55d22a4a35618e8191af38307339cfa12af96f",
+          "mrr": 0.87037,
+          "hits": 16,
+          "added": [
+            "abstracttokens10"
+          ],
+          "removed": []
+        }
+      ],
+      "holdout": {
+        "selected": 7,
+        "seed": {
+          "mrr": 0.446031746031746,
+          "hits": 2,
+          "n": 6,
+          "topics": {
+            "research": 0.5416666666666666,
+            "systems": 0.5714285714285714,
+            "vla": 0.225
+          },
+          "ranks": [
+            {
+              "topic": "vla",
+              "ref": "2612.04387",
+              "rank": 4
+            },
+            {
+              "topic": "vla",
+              "ref": "2602.18397",
+              "rank": 5
+            },
+            {
+              "topic": "systems",
+              "ref": "2406.06282",
+              "rank": 1
+            },
+            {
+              "topic": "systems",
+              "ref": "2505.22954",
+              "rank": 7
+            },
+            {
+              "topic": "research",
+              "ref": "2509.23224",
+              "rank": 12
+            },
+            {
+              "topic": "research",
+              "ref": "2604.02965",
+              "rank": 1
+            }
+          ]
+        },
+        "champion": {
+          "mrr": 1.0,
+          "hits": 6,
+          "n": 6,
+          "topics": {
+            "research": 1.0,
+            "systems": 1.0,
+            "vla": 1.0
+          },
+          "ranks": [
+            {
+              "topic": "vla",
+              "ref": "2612.04387",
+              "rank": 1
+            },
+            {
+              "topic": "vla",
+              "ref": "2602.18397",
+              "rank": 1
+            },
+            {
+              "topic": "systems",
+              "ref": "2406.06282",
+              "rank": 1
+            },
+            {
+              "topic": "systems",
+              "ref": "2505.22954",
+              "rank": 1
+            },
+            {
+              "topic": "research",
+              "ref": "2509.23224",
+              "rank": 1
+            },
+            {
+              "topic": "research",
+              "ref": "2604.02965",
+              "rank": 1
+            }
+          ]
+        }
+      },
+      "rejected": []
+    },
+    {
+      "config": {
+        "seed": 41,
+        "engine": "local",
+        "width": 4,
+        "benchmark": "13cc1e34a1977e0f01bab9118b43c662b71535e3539116e5b1ee150d33210706",
+        "topics": [],
+        "seed_hash": "5399a1a89d4d930e74d4e5c9ff2a5250aa875cacaaffc03b54ff370e645f1dc6"
+      },
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "generation": 0,
+          "hash": "5399a1a89d4d930e74d4e5c9ff2a5250aa875cacaaffc03b54ff370e645f1dc6",
+          "mrr": 0.655412,
+          "hits": 11,
+          "added": [
+            "editor",
+            "survey"
+          ],
+          "removed": []
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "generation": 1,
+          "hash": "5aa302f991dbb8446289a570c53c99d1fa4ce688a0ead25687dd37a1b716de40",
+          "mrr": 0.938889,
+          "hits": 18,
+          "added": [
+            "abstractstems01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "generation": 1,
+          "hash": "413a7d49a87a94f599d83667941366728a0119d6cec18afec86df05b05b909b1",
+          "mrr": 0.930556,
+          "hits": 17,
+          "added": [
+            "abstracttrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 3,
+          "parent": 0,
+          "generation": 1,
+          "hash": "0958068d6df03580a009ea986c86e8d60dd0f1a3edb622225f8e8760de40c9f4",
+          "mrr": 0.902778,
+          "hits": 16,
+          "added": [
+            "abstracttrigrams10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 4,
+          "parent": 0,
+          "generation": 1,
+          "hash": "ad06784b49387ae5e288e372546c99c2cb1d575acc4cae8067a27953b4ec2853",
+          "mrr": 0.854167,
+          "hits": 14,
+          "added": [
+            "abstracttrigrams01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 5,
+          "parent": 1,
+          "generation": 2,
+          "hash": "f6b595bcedc7a40952f4cc7a40f92272b99205f8c90d2464c0bb1d73bb538793",
+          "mrr": 0.911111,
+          "hits": 17,
+          "added": [
+            "titlepairs00"
+          ],
+          "removed": []
+        },
+        {
+          "id": 6,
+          "parent": 4,
+          "generation": 2,
+          "hash": "2da4e20493e9e01834d700c710a970b043588764c362e330574f9ad757d41a2b",
+          "mrr": 0.923611,
+          "hits": 17,
+          "added": [
+            "titletokens11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 7,
+          "parent": 2,
+          "generation": 2,
+          "hash": "aa3884201d5f38851ecb0f490560a90d4465396625721928cda6a027a78641b7",
+          "mrr": 0.634578,
+          "hits": 10,
+          "added": [
+            "titletokens10"
+          ],
+          "removed": [
+            "abstracttrigrams11"
+          ]
+        },
+        {
+          "id": 8,
+          "parent": 3,
+          "generation": 2,
+          "hash": "2441e0498a9ac2dca761fbb2c3df965a6b28c3f2048c7aa8b89a1edb6f3e8e6d",
+          "mrr": 0.883333,
+          "hits": 16,
+          "added": [
+            "titletrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 9,
+          "parent": 1,
+          "generation": 3,
+          "hash": "0944e93494ed6e97e9caa4107b7eb151cc8da03f215e70d9738d4861072899ad",
+          "mrr": 0.911111,
+          "hits": 17,
+          "added": [
+            "titlepairs10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 10,
+          "parent": 5,
+          "generation": 3,
+          "hash": "8de144c56f1f83c5098650a40ce94b13e6fde8f0c6fdccd29c68bde25a04ec2c",
+          "mrr": 0.930556,
+          "hits": 17,
+          "added": [
+            "abstracttrigrams01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 11,
+          "parent": 3,
+          "generation": 3,
+          "hash": "672d2a7a73b62e4b5113850d822597d9c384a03119ebf13b0f354efac037866e",
+          "mrr": 0.67273,
+          "hits": 12,
+          "added": [
+            "titletrigrams00"
+          ],
+          "removed": [
+            "abstracttrigrams10"
+          ]
+        },
+        {
+          "id": 12,
+          "parent": 8,
+          "generation": 3,
+          "hash": "9049507cb302d0215e40d7d859486565d3a7f1e02270e0559dfc41b3c799c5fc",
+          "mrr": 0.920139,
+          "hits": 17,
+          "added": [
+            "abstracttrigrams00"
+          ],
+          "removed": []
+        },
+        {
+          "id": 13,
+          "parent": 1,
+          "generation": 4,
+          "hash": "79514dde6ba6a6e3551cb215485fc7f1ea5973543ddce778bcceb550362f0cc6",
+          "mrr": 0.930556,
+          "hits": 17,
+          "added": [
+            "abstracttrigrams10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 14,
+          "parent": 12,
+          "generation": 4,
+          "hash": "6f35795e5022faa80f729d99a4be6fbad4f0f0065c959587603c93d37f80f808",
+          "mrr": 0.871528,
+          "hits": 16,
+          "added": [
+            "abstracttokens11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 15,
+          "parent": 2,
+          "generation": 4,
+          "hash": "5eeb299c32dd1522b12a4cbb7f241ce89aedc98fd9ca1d869d4df24286aceaa5",
+          "mrr": 0.664631,
+          "hits": 11,
+          "added": [
+            "titletrigrams10"
+          ],
+          "removed": [
+            "abstracttrigrams11"
+          ]
+        },
+        {
+          "id": 16,
+          "parent": 12,
+          "generation": 4,
+          "hash": "f1705e4f8528798a3beb499c3af2d2dab152c85d2ccb173f53adf63f01c216c1",
+          "mrr": 0.958333,
+          "hits": 18,
+          "added": [
+            "abstractstems11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 17,
+          "parent": 16,
+          "generation": 5,
+          "hash": "670862c8e478ed9d109121f214c3bfeafd85c925bc1cbb57f22f761e1a4806a8",
+          "mrr": 0.930556,
+          "hits": 17,
+          "added": [
+            "titlepairs00"
+          ],
+          "removed": []
+        },
+        {
+          "id": 18,
+          "parent": 10,
+          "generation": 5,
+          "hash": "020a554593956db3664bb233cf28930647b0aa9144904505b982d9063d81e3ef",
+          "mrr": 0.875,
+          "hits": 15,
+          "added": [
+            "abstractpairs10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 19,
+          "parent": 6,
+          "generation": 5,
+          "hash": "1534a051a37191bd074dbbaaa0087c6c145b4dd2c86b8c82aa5c3bbc5316ffdd",
+          "mrr": 0.902778,
+          "hits": 16,
+          "added": [
+            "abstractstems01"
+          ],
+          "removed": [
+            "titletokens11"
+          ]
+        },
+        {
+          "id": 20,
+          "parent": 7,
+          "generation": 5,
+          "hash": "cb0e51ae82f5b70df0f9ecb36251fe8b9491abdd7f21f781f0e52d6118b727eb",
+          "mrr": 0.732955,
+          "hits": 11,
+          "added": [
+            "abstracttrigrams11"
+          ],
+          "removed": []
+        },
+        {
+          "id": 21,
+          "parent": 16,
+          "generation": 6,
+          "hash": "d9300b925ee7a36a5c594215dcb3c7656c1d4219312c458c7d9338a5a0816cff",
+          "mrr": 0.958333,
+          "hits": 18,
+          "added": [
+            "titlepairs10"
+          ],
+          "removed": []
+        },
+        {
+          "id": 22,
+          "parent": 19,
+          "generation": 6,
+          "hash": "a7c251f7f5242e0f5ed086a8e0811045ed2499bbc77632ca4f43d089d45e8d70",
+          "mrr": 0.951389,
+          "hits": 18,
+          "added": [
+            "titletrigrams01"
+          ],
+          "removed": []
+        },
+        {
+          "id": 23,
+          "parent": 11,
+          "generation": 6,
+          "hash": "01755f38c773134b8d9258e8f62d2dc97cb2714645fe0c4c49c3060cd7ba3585",
+          "mrr": 0.972222,
+          "hits": 19,
+          "added": [
+            "abstractstems01"
+          ],
+          "removed": [
+            "titletrigrams00"
+          ]
+        },
+        {
+          "id": 24,
+          "parent": 13,
+          "generation": 6,
+          "hash": "d42b88641bd9eaa79c0e8c64bdeec2be3fbe60e8b8845a6cd2bfa615d3a8bca0",
+          "mrr": 0.864583,
+          "hits": 15,
+          "added": [
+            "titletokens11"
+          ],
+          "removed": []
+        }
+      ],
+      "holdout": {
+        "selected": 23,
+        "seed": {
+          "mrr": 0.446031746031746,
+          "hits": 2,
+          "n": 6,
+          "topics": {
+            "research": 0.5416666666666666,
+            "systems": 0.5714285714285714,
+            "vla": 0.225
+          },
+          "ranks": [
+            {
+              "topic": "vla",
+              "ref": "2612.04387",
+              "rank": 4
+            },
+            {
+              "topic": "vla",
+              "ref": "2602.18397",
+              "rank": 5
+            },
+            {
+              "topic": "systems",
+              "ref": "2406.06282",
+              "rank": 1
+            },
+            {
+              "topic": "systems",
+              "ref": "2505.22954",
+              "rank": 7
+            },
+            {
+              "topic": "research",
+              "ref": "2509.23224",
+              "rank": 12
+            },
+            {
+              "topic": "research",
+              "ref": "2604.02965",
+              "rank": 1
+            }
+          ]
+        },
+        "champion": {
+          "mrr": 0.9166666666666666,
+          "hits": 5,
+          "n": 6,
+          "topics": {
+            "research": 0.75,
+            "systems": 1.0,
+            "vla": 1.0
+          },
+          "ranks": [
+            {
+              "topic": "vla",
+              "ref": "2612.04387",
+              "rank": 1
+            },
+            {
+              "topic": "vla",
+              "ref": "2602.18397",
+              "rank": 1
+            },
+            {
+              "topic": "systems",
+              "ref": "2406.06282",
+              "rank": 1
+            },
+            {
+              "topic": "systems",
+              "ref": "2505.22954",
+              "rank": 1
+            },
+            {
+              "topic": "research",
+              "ref": "2509.23224",
+              "rank": 2
+            },
+            {
+              "topic": "research",
+              "ref": "2604.02965",
+              "rank": 1
+            }
+          ]
+        }
+      },
+      "rejected": []
+    }
+  ]
+}
