@@ -100,7 +100,7 @@ def program(source, experiment=False):
     return env
 
 
-def velocity(x, t, c):
+def velocity(x, t, c, coupled=True):
     if not (
         0 <= t <= 1.000001
         and len(x) == len(c) == 3
@@ -109,30 +109,46 @@ def velocity(x, t, c):
         raise ValueError("Invalid flow argument")
     return [
         1.6 * (c[i] - x[i])
-        + 0.32 * math.sin(4 * t + c[i] + x[(i + 1) % 3])
-        + 0.27 * math.tanh(3 * (x[(i + 2) % 3] - x[i]) + 2 * t * c[i])
+        + 0.32 * math.sin(4 * t + c[i] + (x[(i + 1) % 3] if coupled else x[i]))
+        + 0.27
+        * math.tanh(3 * ((x[(i + 2) % 3] if coupled else x[i]) - x[i]) + 2 * t * c[i])
         for i in range(3)
     ]
 
 
-def solve_case(source, case):
+def solve_case(source, case, batch=False, coupled=True):
     p, z, g, b = case
     x = list(z)
     for j in range(10):
-        x = [a + 0.1 * v for a, v in zip(x, velocity(x, j / 10, g))]
-    calls = 0
+        x = [a + 0.1 * v for a, v in zip(x, velocity(x, j / 10, g, coupled))]
+    calls = lanes = 0
 
     def flow(y, t, c):
-        nonlocal calls
+        nonlocal calls, lanes
+        lanes += 1
         calls += 1
         if calls > 22:
             raise ValueError("Too many evaluations")
-        return velocity(y, t, c)
+        return velocity(y, t, c, coupled)
 
     BUILTINS["flow"] = flow
+
+    def pack(xs, t, cs):
+        nonlocal calls, lanes
+        if not 1 <= len(xs) == len(cs) <= 3:
+            raise ValueError("Invalid static batch")
+        calls += 1
+        lanes += len(xs)
+        if calls > 22:
+            raise ValueError("Too many graphs")
+        return [velocity(y, t, c, coupled) for y, c in zip(xs, cs)]
+
+    if batch:
+        BUILTINS["pack"] = pack
     env = program(source, experiment=True)
     cache = env["sample"](p[:], z[:], b)
     pre = calls
+    work = lanes
     if pre > b:
         raise ValueError("Exceeded prefix budget")
     packed = json.dumps(cache, allow_nan=False)
@@ -145,10 +161,27 @@ def solve_case(source, case):
         or not all(type(v) in (float, int) and abs(v) < 100 for v in out)
     ):
         raise ValueError("Invalid action")
-    return [pre, calls - pre, max(abs(v - y) for v, y in zip(x, out)), len(packed)]
+    result = [pre, calls - pre, max(abs(v - y) for v, y in zip(x, out)), len(packed)]
+    return result + [work, lanes - work] if batch else result
 
 
 def run(data):
+    if data["op"] == "packed":
+        return [
+            solve_case(data["agent"]["source"], case, True, coupled)
+            for coupled, case in data["cases"]
+        ]
+    if data["op"] == "factorial":
+        return [
+            [
+                program(data["agent"]["source"], experiment=True)["sample"](
+                    n, enabled, True, list(mask)
+                )
+                for mask in data["masks"]
+                for enabled in (True, False)
+            ]
+            for n in data["seeds"]
+        ]
     if data["op"] == "stream":
         return [solve_case(data["agent"]["source"], case) for case in data["cases"]]
     agent = data["agent"]

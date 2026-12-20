@@ -1,0 +1,1762 @@
+{
+  "paired": {
+    "v0.15": [
+      {
+        "line": 0,
+        "g": 1,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 2,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 3,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 4,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 5,
+        "old": {
+          "role": "explorer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 6,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 7,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 8,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 9,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 10,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 1,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 2,
+        "old": {
+          "role": "explorer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 3,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 4,
+        "old": {
+          "role": "explorer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 5,
+        "old": {
+          "role": "explorer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 6,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 7,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 8,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 9,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 10,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": false
+        }
+      }
+    ],
+    "v0.16": [
+      {
+        "line": 0,
+        "g": 1,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 2,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        }
+      },
+      {
+        "line": 0,
+        "g": 3,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 4,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 5,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        }
+      },
+      {
+        "line": 0,
+        "g": 6,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 7,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 8,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        }
+      },
+      {
+        "line": 0,
+        "g": 9,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 0,
+        "g": 10,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 1,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 2,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        }
+      },
+      {
+        "line": 1,
+        "g": 3,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 4,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 5,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        }
+      },
+      {
+        "line": 1,
+        "g": 6,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 7,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 8,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": true,
+          "beats4": true
+        }
+      },
+      {
+        "line": 1,
+        "g": 9,
+        "old": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "scientist",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      },
+      {
+        "line": 1,
+        "g": 10,
+        "old": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        },
+        "new": {
+          "role": "engineer",
+          "quality": true,
+          "supported": false,
+          "under10": false,
+          "beats4": false
+        }
+      }
+    ]
+  },
+  "controls": [
+    {
+      "line": 0,
+      "generation": 2,
+      "mode": "original",
+      "code": "\ndef dot(a,b):\n    return sum(x*y for x,y in zip(a,b))\ndef add(a,b,s):\n    return [x+s*y for x,y in zip(a,b)]\ndef unit(a):\n    return [x/max(0.00001,sqrt(dot(a,a))) for x in a]\ndef sample(p,z,b):\n    m,d=[p[0],p[1],0],[0,0,1]\n    c=[add(m,d,s) for s in [-1,0,1]]\n    return [m,d,pack([z,z,z],0,c)]\ndef finish(cache,p,z,g):\n    m,d,v=cache\n    w=add(g,m,-1)\n    r=min(1,max(-1,dot(w,d)/max(0.0000001,dot(d,d))))\n    err=add(w,d,-r)\n    slope=add(v[2],v[0],-1)\n    curve=add(add(v[2],v[0],1),v[1],-2)\n    first=add(add(v[1],slope,0.5*r),curve,0.5*r*r)\n    if sqrt(dot(err,err))>0.018 or max(abs(h*r*(1-r*r)) for h in curve)>0.14:\n        first=flow(z,0,g)\n    knots=[0, 4, 8]\n    values=[first]\n    frames=[]\n    point=z\n    for j in range(1,len(knots)):\n        dt=(knots[j]-knots[j-1])/10\n        prev=values[-1]\n        point=add(point,prev,dt/(1+0.75*dt))\n        a=unit(prev)\n        u=first if j>1 else slope\n        b=unit(add(u,a,-dot(u,a)))\n        h=0.07\n        base,f1,f2=pack([point,add(point,a,h),add(point,b,h)],knots[j]/10,[g,g,g])\n        frames.append([point,base,a,b,add(f1,base,-1),add(f2,base,-1)])\n        values.append(base)\n    for it in range(6):\n        y=z\n        nextv=[first]\n        for t in range(10):\n            if t in knots and t:\n                k=knots.index(t)\n                x,base,a,b,fa,fb=frames[k-1]\n                delta=add(y,x,-1)\n                qa=dot(a,delta)\n                qb=dot(b,delta)\n                rem=add(add(delta,a,-qa),b,-qb)\n                estimate=add(add(add(base,fa,qa/h),fb,qb/h),rem,-1.0)\n                nextv.append(add(values[k],add(estimate,values[k],-1),0.58))\n            for k in range(len(knots)):\n                mass=0.1\n                for q in knots:\n                    if q!=knots[k]:\n                        mass=mass*(t-q)/(knots[k]-q)\n                y=add(y,values[k],mass)\n        values=nextv\n    return y\n",
+      "result": {
+        "calls": 3,
+        "post": 2,
+        "pre": 1,
+        "bad": 0,
+        "mae": 0.013569864796652939,
+        "gain": 1,
+        "contribution": {
+          "npu": 6,
+          "vla": 0,
+          "input": 1
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0,
+          "npu \u00d7 input": 0,
+          "vla \u00d7 input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.013569864796652939
+          },
+          "npu": {
+            "calls": 9,
+            "post": 6,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.013569864796652939
+          },
+          "input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.013557654180405119
+          },
+          "npu+input": {
+            "calls": 10,
+            "post": 7,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.013557654180405119
+          },
+          "vla": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.010726079333952324
+          },
+          "npu+vla": {
+            "calls": 9,
+            "post": 6,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.010726079333952324
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.010599969901706651
+          },
+          "npu+vla+input": {
+            "calls": 10,
+            "post": 7,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.010599969901706651
+          }
+        },
+        "lanes": 9,
+        "ok": true
+      }
+    },
+    {
+      "line": 0,
+      "generation": 2,
+      "mode": "final_only",
+      "code": "\ndef dot(a,b):\n    return sum(x*y for x,y in zip(a,b))\ndef add(a,b,s):\n    return [x+s*y for x,y in zip(a,b)]\ndef unit(a):\n    return [x/max(0.00001,sqrt(dot(a,a))) for x in a]\ndef sample(p,z,b):\n    return []\ndef finish(cache,p,z,g):\n    first=flow(z,0,g)\n    slope=g\n    knots=[0, 4, 8]\n    values=[first]\n    frames=[]\n    point=z\n    for j in range(1,len(knots)):\n        dt=(knots[j]-knots[j-1])/10\n        prev=values[-1]\n        point=add(point,prev,dt/(1+0.75*dt))\n        a=unit(prev)\n        u=first if j>1 else slope\n        b=unit(add(u,a,-dot(u,a)))\n        h=0.07\n        base,f1,f2=pack([point,add(point,a,h),add(point,b,h)],knots[j]/10,[g,g,g])\n        frames.append([point,base,a,b,add(f1,base,-1),add(f2,base,-1)])\n        values.append(base)\n    for it in range(6):\n        y=z\n        nextv=[first]\n        for t in range(10):\n            if t in knots and t:\n                k=knots.index(t)\n                x,base,a,b,fa,fb=frames[k-1]\n                delta=add(y,x,-1)\n                qa=dot(a,delta)\n                qb=dot(b,delta)\n                rem=add(add(delta,a,-qa),b,-qb)\n                estimate=add(add(add(base,fa,qa/h),fb,qb/h),rem,-1.0)\n                nextv.append(add(values[k],add(estimate,values[k],-1),0.58))\n            for k in range(len(knots)):\n                mass=0.1\n                for q in knots:\n                    if q!=knots[k]:\n                        mass=mass*(t-q)/(knots[k]-q)\n                y=add(y,values[k],mass)\n        values=nextv\n    return y\n",
+      "result": {
+        "calls": 3,
+        "post": 3,
+        "pre": 0,
+        "bad": 0,
+        "mae": 0.013883745735824125,
+        "gain": 1,
+        "contribution": {
+          "npu": 4,
+          "vla": 0,
+          "input": 0
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0,
+          "npu \u00d7 input": 0,
+          "vla \u00d7 input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.013883745735824125
+          },
+          "npu": {
+            "calls": 7,
+            "post": 7,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.013883745735824125
+          },
+          "input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.013883745735824125
+          },
+          "npu+input": {
+            "calls": 7,
+            "post": 7,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.013883745735824125
+          },
+          "vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.00905593099564556
+          },
+          "npu+vla": {
+            "calls": 7,
+            "post": 7,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.00905593099564556
+          },
+          "vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.00905593099564556
+          },
+          "npu+vla+input": {
+            "calls": 7,
+            "post": 7,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.00905593099564556
+          }
+        },
+        "lanes": 7,
+        "ok": false
+      }
+    },
+    {
+      "line": 0,
+      "generation": 2,
+      "mode": "single_lane",
+      "code": "\ndef dot(a,b):\n    return sum(x*y for x,y in zip(a,b))\ndef add(a,b,s):\n    return [x+s*y for x,y in zip(a,b)]\ndef unit(a):\n    return [x/max(0.00001,sqrt(dot(a,a))) for x in a]\ndef sample(p,z,b):\n    m,d=[p[0],p[1],0],[0,0,1]\n    c=[add(m,d,s) for s in [-1,0,1]]\n    return [m,d,pack([z,z,z],0,c)]\ndef finish(cache,p,z,g):\n    m,d,v=cache\n    w=add(g,m,-1)\n    r=min(1,max(-1,dot(w,d)/max(0.0000001,dot(d,d))))\n    err=add(w,d,-r)\n    slope=add(v[2],v[0],-1)\n    curve=add(add(v[2],v[0],1),v[1],-2)\n    first=add(add(v[1],slope,0.5*r),curve,0.5*r*r)\n    if sqrt(dot(err,err))>0.018 or max(abs(h*r*(1-r*r)) for h in curve)>0.14:\n        first=flow(z,0,g)\n    knots=[0, 4, 8]\n    values=[first]\n    frames=[]\n    point=z\n    for j in range(1,len(knots)):\n        dt=(knots[j]-knots[j-1])/10\n        prev=values[-1]\n        point=add(point,prev,dt/(1+0.75*dt))\n        a=unit(prev)\n        u=first if j>1 else slope\n        b=unit(add(u,a,-dot(u,a)))\n        h=0.07\n        base=flow(point,knots[j]/10,g)\n        f1=base\n        f2=base\n        frames.append([point,base,a,b,add(f1,base,-1),add(f2,base,-1)])\n        values.append(base)\n    for it in range(6):\n        y=z\n        nextv=[first]\n        for t in range(10):\n            if t in knots and t:\n                k=knots.index(t)\n                x,base,a,b,fa,fb=frames[k-1]\n                delta=add(y,x,-1)\n                qa=dot(a,delta)\n                qb=dot(b,delta)\n                rem=add(add(delta,a,-qa),b,-qb)\n                estimate=add(add(add(base,fa,qa/h),fb,qb/h),rem,-1.0)\n                nextv.append(add(values[k],add(estimate,values[k],-1),0.58))\n            for k in range(len(knots)):\n                mass=0.1\n                for q in knots:\n                    if q!=knots[k]:\n                        mass=mass*(t-q)/(knots[k]-q)\n                y=add(y,values[k],mass)\n        values=nextv\n    return y\n",
+      "result": {
+        "calls": 3,
+        "post": 2,
+        "pre": 1,
+        "bad": 0.84375,
+        "mae": 0.07717139514913679,
+        "gain": -7.4375,
+        "contribution": {
+          "npu": 2.0,
+          "vla": -3.125,
+          "input": 1.0
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0.0,
+          "npu \u00d7 input": 0.0,
+          "vla \u00d7 input": 0.10416666666666607
+        },
+        "synergy": 0.10416666666666607,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0.84375,
+            "mae": 0.07717139514913679
+          },
+          "npu": {
+            "calls": 5,
+            "post": 2,
+            "pre": 3,
+            "bad": 0.84375,
+            "mae": 0.07717139514913679
+          },
+          "input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0.84375,
+            "mae": 0.07758437471573618
+          },
+          "npu+input": {
+            "calls": 6,
+            "post": 3,
+            "pre": 3,
+            "bad": 0.84375,
+            "mae": 0.07758437471573618
+          },
+          "vla": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0.53125,
+            "mae": 0.05115758984209262
+          },
+          "npu+vla": {
+            "calls": 5,
+            "post": 2,
+            "pre": 3,
+            "bad": 0.53125,
+            "mae": 0.05115758984209262
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0.5208333333333334,
+            "mae": 0.05128852990431987
+          },
+          "npu+vla+input": {
+            "calls": 6,
+            "post": 3,
+            "pre": 3,
+            "bad": 0.5208333333333334,
+            "mae": 0.05128852990431987
+          }
+        },
+        "lanes": 5,
+        "ok": false
+      }
+    },
+    {
+      "line": 0,
+      "generation": 2,
+      "mode": "delayed",
+      "code": "\ndef dot(a,b):\n    return sum(x*y for x,y in zip(a,b))\ndef add(a,b,s):\n    return [x+s*y for x,y in zip(a,b)]\ndef unit(a):\n    return [x/max(0.00001,sqrt(dot(a,a))) for x in a]\ndef prepare(p,z,b):\n    m,d=[p[0],p[1],0],[0,0,1]\n    c=[add(m,d,s) for s in [-1,0,1]]\n    return [m,d,pack([z,z,z],0,c)]\ndef sample(p,z,b):\n    return []\ndef finish(cache,p,z,g):\n    cache=prepare(g,z,3)\n    m,d,v=cache\n    w=add(g,m,-1)\n    r=min(1,max(-1,dot(w,d)/max(0.0000001,dot(d,d))))\n    err=add(w,d,-r)\n    slope=add(v[2],v[0],-1)\n    curve=add(add(v[2],v[0],1),v[1],-2)\n    first=add(add(v[1],slope,0.5*r),curve,0.5*r*r)\n    if sqrt(dot(err,err))>0.018 or max(abs(h*r*(1-r*r)) for h in curve)>0.14:\n        first=flow(z,0,g)\n    knots=[0, 4, 8]\n    values=[first]\n    frames=[]\n    point=z\n    for j in range(1,len(knots)):\n        dt=(knots[j]-knots[j-1])/10\n        prev=values[-1]\n        point=add(point,prev,dt/(1+0.75*dt))\n        a=unit(prev)\n        u=first if j>1 else slope\n        b=unit(add(u,a,-dot(u,a)))\n        h=0.07\n        base,f1,f2=pack([point,add(point,a,h),add(point,b,h)],knots[j]/10,[g,g,g])\n        frames.append([point,base,a,b,add(f1,base,-1),add(f2,base,-1)])\n        values.append(base)\n    for it in range(6):\n        y=z\n        nextv=[first]\n        for t in range(10):\n            if t in knots and t:\n                k=knots.index(t)\n                x,base,a,b,fa,fb=frames[k-1]\n                delta=add(y,x,-1)\n                qa=dot(a,delta)\n                qb=dot(b,delta)\n                rem=add(add(delta,a,-qa),b,-qb)\n                estimate=add(add(add(base,fa,qa/h),fb,qb/h),rem,-1.0)\n                nextv.append(add(values[k],add(estimate,values[k],-1),0.58))\n            for k in range(len(knots)):\n                mass=0.1\n                for q in knots:\n                    if q!=knots[k]:\n                        mass=mass*(t-q)/(knots[k]-q)\n                y=add(y,values[k],mass)\n        values=nextv\n    return y\n",
+      "result": {
+        "calls": 3,
+        "post": 3,
+        "pre": 0,
+        "bad": 0,
+        "mae": 0.013569864796652939,
+        "gain": 1,
+        "contribution": {
+          "npu": 6,
+          "vla": 0,
+          "input": 0
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0,
+          "npu \u00d7 input": 0,
+          "vla \u00d7 input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.013569864796652939
+          },
+          "npu": {
+            "calls": 9,
+            "post": 9,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.013569864796652939
+          },
+          "input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.013569864796652939
+          },
+          "npu+input": {
+            "calls": 9,
+            "post": 9,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.013569864796652939
+          },
+          "vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.010726079333952324
+          },
+          "npu+vla": {
+            "calls": 9,
+            "post": 9,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.010726079333952324
+          },
+          "vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.010726079333952324
+          },
+          "npu+vla+input": {
+            "calls": 9,
+            "post": 9,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.010726079333952324
+          }
+        },
+        "lanes": 9,
+        "ok": false
+      }
+    },
+    {
+      "line": 0,
+      "generation": 2,
+      "mode": "corrected4",
+      "code": "def sample(p,z,b):\n    return []\ndef finish(cache,p,z,g):\n    x=z\n    dt=1/4\n    old=[]\n    for j in range(4):\n        v=flow(x,j*dt,g)\n        if old and True:\n            x=[a+dt*w+(dt-0.1)*(w-u)/2 for a,w,u in zip(x,v,old)]\n        else:\n            x=[a+dt*w for a,w in zip(x,v)]\n        old=v\n    return x",
+      "result": {
+        "calls": 4,
+        "post": 4,
+        "pre": 0,
+        "bad": 0,
+        "mae": 0.018752350288760787,
+        "gain": 0,
+        "contribution": {
+          "npu": 0,
+          "vla": 0,
+          "input": 0
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0,
+          "npu \u00d7 input": 0,
+          "vla \u00d7 input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.018752350288760787
+          },
+          "npu": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.018752350288760787
+          },
+          "input": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.018752350288760787
+          },
+          "npu+input": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.018752350288760787
+          },
+          "vla": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01649656501814337
+          },
+          "npu+vla": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01649656501814337
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01649656501814337
+          },
+          "npu+vla+input": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01649656501814337
+          }
+        },
+        "lanes": 4,
+        "ok": false
+      }
+    },
+    {
+      "line": 0,
+      "generation": 2,
+      "mode": "corrected3",
+      "code": "def sample(p,z,b):\n    return []\ndef finish(cache,p,z,g):\n    x=z\n    dt=1/3\n    old=[]\n    for j in range(3):\n        v=flow(x,j*dt,g)\n        if old and True:\n            x=[a+dt*w+(dt-0.1)*(w-u)/2 for a,w,u in zip(x,v,old)]\n        else:\n            x=[a+dt*w for a,w in zip(x,v)]\n        old=v\n    return x",
+      "result": {
+        "calls": 3,
+        "post": 3,
+        "pre": 0,
+        "bad": 0.21875,
+        "mae": 0.03571531433601522,
+        "gain": -1.1875,
+        "contribution": {
+          "npu": 0.0,
+          "vla": 0.10416666666666607,
+          "input": 0.0
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0.0,
+          "npu \u00d7 input": 0.0,
+          "vla \u00d7 input": 0.0
+        },
+        "synergy": 0.0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.21875,
+            "mae": 0.03571531433601522
+          },
+          "npu": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.21875,
+            "mae": 0.03571531433601522
+          },
+          "input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.21875,
+            "mae": 0.03571531433601522
+          },
+          "npu+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.21875,
+            "mae": 0.03571531433601522
+          },
+          "vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.22916666666666666,
+            "mae": 0.03812694864363393
+          },
+          "npu+vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.22916666666666666,
+            "mae": 0.03812694864363393
+          },
+          "vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.22916666666666666,
+            "mae": 0.03812694864363393
+          },
+          "npu+vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.22916666666666666,
+            "mae": 0.03812694864363393
+          }
+        },
+        "lanes": 3,
+        "ok": false
+      }
+    },
+    {
+      "line": 1,
+      "generation": 2,
+      "mode": "original",
+      "code": "\ndef dot(a,b):\n    return sum(x*y for x,y in zip(a,b))\ndef add(a,b,s):\n    return [x+s*y for x,y in zip(a,b)]\ndef unit(a):\n    return [x/max(0.00001,sqrt(dot(a,a))) for x in a]\ndef sample(p,z,b):\n    m,d=[0,0,0],p\n    c=[add(m,d,s) for s in [-1,0,1]]\n    return [m,d,pack([z,z,z],0,c)]\ndef finish(cache,p,z,g):\n    m,d,v=cache\n    w=add(g,m,-1)\n    r=min(1,max(-1,dot(w,d)/max(0.0000001,dot(d,d))))\n    err=add(w,d,-r)\n    slope=add(v[2],v[0],-1)\n    curve=add(add(v[2],v[0],1),v[1],-2)\n    first=add(add(v[1],slope,0.5*r),curve,0.5*r*r)\n    if sqrt(dot(err,err))>0.018 or max(abs(h*r*(1-r*r)) for h in curve)>0.14:\n        first=flow(z,0,g)\n    knots=[0, 4, 8]\n    values=[first]\n    frames=[]\n    point=z\n    for j in range(1,len(knots)):\n        dt=(knots[j]-knots[j-1])/10\n        prev=values[-1]\n        point=add(point,prev,dt/(1+0.75*dt))\n        a=unit(prev)\n        u=first if j>1 else slope\n        b=unit(add(u,a,-dot(u,a)))\n        h=0.07\n        base,f1,f2=pack([point,add(point,a,h),add(point,b,h)],knots[j]/10,[g,g,g])\n        frames.append([point,base,a,b,add(f1,base,-1),add(f2,base,-1)])\n        values.append(base)\n    for it in range(6):\n        y=z\n        nextv=[first]\n        for t in range(10):\n            if t in knots and t:\n                k=knots.index(t)\n                x,base,a,b,fa,fb=frames[k-1]\n                delta=add(y,x,-1)\n                qa=dot(a,delta)\n                qb=dot(b,delta)\n                rem=add(add(delta,a,-qa),b,-qb)\n                estimate=add(add(add(base,fa,qa/h),fb,qb/h),rem,-1.0)\n                nextv.append(add(values[k],add(estimate,values[k],-1),0.58))\n            for k in range(len(knots)):\n                mass=0.1\n                for q in knots:\n                    if q!=knots[k]:\n                        mass=mass*(t-q)/(knots[k]-q)\n                y=add(y,values[k],mass)\n        values=nextv\n    return y\n",
+      "result": {
+        "calls": 3,
+        "post": 2,
+        "pre": 1,
+        "bad": 0,
+        "mae": 0.012805920139135878,
+        "gain": 1,
+        "contribution": {
+          "npu": 6,
+          "vla": 0,
+          "input": 1
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0,
+          "npu \u00d7 input": 0,
+          "vla \u00d7 input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.012805920139135878
+          },
+          "npu": {
+            "calls": 9,
+            "post": 6,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.012805920139135878
+          },
+          "input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.0117563471424196
+          },
+          "npu+input": {
+            "calls": 10,
+            "post": 7,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.0117563471424196
+          },
+          "vla": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.0094048471823336
+          },
+          "npu+vla": {
+            "calls": 9,
+            "post": 6,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.0094048471823336
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.009877216740537488
+          },
+          "npu+vla+input": {
+            "calls": 10,
+            "post": 7,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.009877216740537488
+          }
+        },
+        "lanes": 9,
+        "ok": true
+      }
+    },
+    {
+      "line": 1,
+      "generation": 2,
+      "mode": "final_only",
+      "code": "\ndef dot(a,b):\n    return sum(x*y for x,y in zip(a,b))\ndef add(a,b,s):\n    return [x+s*y for x,y in zip(a,b)]\ndef unit(a):\n    return [x/max(0.00001,sqrt(dot(a,a))) for x in a]\ndef sample(p,z,b):\n    return []\ndef finish(cache,p,z,g):\n    first=flow(z,0,g)\n    slope=g\n    knots=[0, 4, 8]\n    values=[first]\n    frames=[]\n    point=z\n    for j in range(1,len(knots)):\n        dt=(knots[j]-knots[j-1])/10\n        prev=values[-1]\n        point=add(point,prev,dt/(1+0.75*dt))\n        a=unit(prev)\n        u=first if j>1 else slope\n        b=unit(add(u,a,-dot(u,a)))\n        h=0.07\n        base,f1,f2=pack([point,add(point,a,h),add(point,b,h)],knots[j]/10,[g,g,g])\n        frames.append([point,base,a,b,add(f1,base,-1),add(f2,base,-1)])\n        values.append(base)\n    for it in range(6):\n        y=z\n        nextv=[first]\n        for t in range(10):\n            if t in knots and t:\n                k=knots.index(t)\n                x,base,a,b,fa,fb=frames[k-1]\n                delta=add(y,x,-1)\n                qa=dot(a,delta)\n                qb=dot(b,delta)\n                rem=add(add(delta,a,-qa),b,-qb)\n                estimate=add(add(add(base,fa,qa/h),fb,qb/h),rem,-1.0)\n                nextv.append(add(values[k],add(estimate,values[k],-1),0.58))\n            for k in range(len(knots)):\n                mass=0.1\n                for q in knots:\n                    if q!=knots[k]:\n                        mass=mass*(t-q)/(knots[k]-q)\n                y=add(y,values[k],mass)\n        values=nextv\n    return y\n",
+      "result": {
+        "calls": 3,
+        "post": 3,
+        "pre": 0,
+        "bad": 0,
+        "mae": 0.012720780080209337,
+        "gain": 1,
+        "contribution": {
+          "npu": 4,
+          "vla": 0,
+          "input": 0
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0,
+          "npu \u00d7 input": 0,
+          "vla \u00d7 input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.012720780080209337
+          },
+          "npu": {
+            "calls": 7,
+            "post": 7,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.012720780080209337
+          },
+          "input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.012720780080209337
+          },
+          "npu+input": {
+            "calls": 7,
+            "post": 7,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.012720780080209337
+          },
+          "vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009360097010054386
+          },
+          "npu+vla": {
+            "calls": 7,
+            "post": 7,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009360097010054386
+          },
+          "vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009360097010054386
+          },
+          "npu+vla+input": {
+            "calls": 7,
+            "post": 7,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009360097010054386
+          }
+        },
+        "lanes": 7,
+        "ok": false
+      }
+    },
+    {
+      "line": 1,
+      "generation": 2,
+      "mode": "single_lane",
+      "code": "\ndef dot(a,b):\n    return sum(x*y for x,y in zip(a,b))\ndef add(a,b,s):\n    return [x+s*y for x,y in zip(a,b)]\ndef unit(a):\n    return [x/max(0.00001,sqrt(dot(a,a))) for x in a]\ndef sample(p,z,b):\n    m,d=[0,0,0],p\n    c=[add(m,d,s) for s in [-1,0,1]]\n    return [m,d,pack([z,z,z],0,c)]\ndef finish(cache,p,z,g):\n    m,d,v=cache\n    w=add(g,m,-1)\n    r=min(1,max(-1,dot(w,d)/max(0.0000001,dot(d,d))))\n    err=add(w,d,-r)\n    slope=add(v[2],v[0],-1)\n    curve=add(add(v[2],v[0],1),v[1],-2)\n    first=add(add(v[1],slope,0.5*r),curve,0.5*r*r)\n    if sqrt(dot(err,err))>0.018 or max(abs(h*r*(1-r*r)) for h in curve)>0.14:\n        first=flow(z,0,g)\n    knots=[0, 4, 8]\n    values=[first]\n    frames=[]\n    point=z\n    for j in range(1,len(knots)):\n        dt=(knots[j]-knots[j-1])/10\n        prev=values[-1]\n        point=add(point,prev,dt/(1+0.75*dt))\n        a=unit(prev)\n        u=first if j>1 else slope\n        b=unit(add(u,a,-dot(u,a)))\n        h=0.07\n        base=flow(point,knots[j]/10,g)\n        f1=base\n        f2=base\n        frames.append([point,base,a,b,add(f1,base,-1),add(f2,base,-1)])\n        values.append(base)\n    for it in range(6):\n        y=z\n        nextv=[first]\n        for t in range(10):\n            if t in knots and t:\n                k=knots.index(t)\n                x,base,a,b,fa,fb=frames[k-1]\n                delta=add(y,x,-1)\n                qa=dot(a,delta)\n                qb=dot(b,delta)\n                rem=add(add(delta,a,-qa),b,-qb)\n                estimate=add(add(add(base,fa,qa/h),fb,qb/h),rem,-1.0)\n                nextv.append(add(values[k],add(estimate,values[k],-1),0.58))\n            for k in range(len(knots)):\n                mass=0.1\n                for q in knots:\n                    if q!=knots[k]:\n                        mass=mass*(t-q)/(knots[k]-q)\n                y=add(y,values[k],mass)\n        values=nextv\n    return y\n",
+      "result": {
+        "calls": 3,
+        "post": 2,
+        "pre": 1,
+        "bad": 0.8229166666666666,
+        "mae": 0.07895706774489998,
+        "gain": -7.229166666666666,
+        "contribution": {
+          "npu": 2.0,
+          "vla": -2.604166666666666,
+          "input": 0.2708333333333339
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0.0,
+          "npu \u00d7 input": 0.0,
+          "vla \u00d7 input": 1.041666666666667
+        },
+        "synergy": 1.041666666666667,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0.8229166666666666,
+            "mae": 0.07895706774489998
+          },
+          "npu": {
+            "calls": 5,
+            "post": 2,
+            "pre": 3,
+            "bad": 0.8229166666666666,
+            "mae": 0.07895706774489998
+          },
+          "input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0.75,
+            "mae": 0.07109320533421037
+          },
+          "npu+input": {
+            "calls": 6,
+            "post": 3,
+            "pre": 3,
+            "bad": 0.75,
+            "mae": 0.07109320533421037
+          },
+          "vla": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0.5625,
+            "mae": 0.05066088688361551
+          },
+          "npu+vla": {
+            "calls": 5,
+            "post": 2,
+            "pre": 3,
+            "bad": 0.5625,
+            "mae": 0.05066088688361551
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0.3854166666666667,
+            "mae": 0.0416740084171069
+          },
+          "npu+vla+input": {
+            "calls": 6,
+            "post": 3,
+            "pre": 3,
+            "bad": 0.3854166666666667,
+            "mae": 0.0416740084171069
+          }
+        },
+        "lanes": 5,
+        "ok": false
+      }
+    },
+    {
+      "line": 1,
+      "generation": 2,
+      "mode": "delayed",
+      "code": "\ndef dot(a,b):\n    return sum(x*y for x,y in zip(a,b))\ndef add(a,b,s):\n    return [x+s*y for x,y in zip(a,b)]\ndef unit(a):\n    return [x/max(0.00001,sqrt(dot(a,a))) for x in a]\ndef prepare(p,z,b):\n    m,d=[0,0,0],p\n    c=[add(m,d,s) for s in [-1,0,1]]\n    return [m,d,pack([z,z,z],0,c)]\ndef sample(p,z,b):\n    return []\ndef finish(cache,p,z,g):\n    cache=prepare(g,z,3)\n    m,d,v=cache\n    w=add(g,m,-1)\n    r=min(1,max(-1,dot(w,d)/max(0.0000001,dot(d,d))))\n    err=add(w,d,-r)\n    slope=add(v[2],v[0],-1)\n    curve=add(add(v[2],v[0],1),v[1],-2)\n    first=add(add(v[1],slope,0.5*r),curve,0.5*r*r)\n    if sqrt(dot(err,err))>0.018 or max(abs(h*r*(1-r*r)) for h in curve)>0.14:\n        first=flow(z,0,g)\n    knots=[0, 4, 8]\n    values=[first]\n    frames=[]\n    point=z\n    for j in range(1,len(knots)):\n        dt=(knots[j]-knots[j-1])/10\n        prev=values[-1]\n        point=add(point,prev,dt/(1+0.75*dt))\n        a=unit(prev)\n        u=first if j>1 else slope\n        b=unit(add(u,a,-dot(u,a)))\n        h=0.07\n        base,f1,f2=pack([point,add(point,a,h),add(point,b,h)],knots[j]/10,[g,g,g])\n        frames.append([point,base,a,b,add(f1,base,-1),add(f2,base,-1)])\n        values.append(base)\n    for it in range(6):\n        y=z\n        nextv=[first]\n        for t in range(10):\n            if t in knots and t:\n                k=knots.index(t)\n                x,base,a,b,fa,fb=frames[k-1]\n                delta=add(y,x,-1)\n                qa=dot(a,delta)\n                qb=dot(b,delta)\n                rem=add(add(delta,a,-qa),b,-qb)\n                estimate=add(add(add(base,fa,qa/h),fb,qb/h),rem,-1.0)\n                nextv.append(add(values[k],add(estimate,values[k],-1),0.58))\n            for k in range(len(knots)):\n                mass=0.1\n                for q in knots:\n                    if q!=knots[k]:\n                        mass=mass*(t-q)/(knots[k]-q)\n                y=add(y,values[k],mass)\n        values=nextv\n    return y\n",
+      "result": {
+        "calls": 3,
+        "post": 3,
+        "pre": 0,
+        "bad": 0,
+        "mae": 0.012792011033138246,
+        "gain": 1,
+        "contribution": {
+          "npu": 6,
+          "vla": 0,
+          "input": 0
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0,
+          "npu \u00d7 input": 0,
+          "vla \u00d7 input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.012792011033138246
+          },
+          "npu": {
+            "calls": 9,
+            "post": 9,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.012792011033138246
+          },
+          "input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.012792011033138246
+          },
+          "npu+input": {
+            "calls": 9,
+            "post": 9,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.012792011033138246
+          },
+          "vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009386532746481557
+          },
+          "npu+vla": {
+            "calls": 9,
+            "post": 9,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009386532746481557
+          },
+          "vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009386532746481557
+          },
+          "npu+vla+input": {
+            "calls": 9,
+            "post": 9,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009386532746481557
+          }
+        },
+        "lanes": 9,
+        "ok": false
+      }
+    },
+    {
+      "line": 1,
+      "generation": 2,
+      "mode": "corrected4",
+      "code": "def sample(p,z,b):\n    return []\ndef finish(cache,p,z,g):\n    x=z\n    dt=1/4\n    old=[]\n    for j in range(4):\n        v=flow(x,j*dt,g)\n        if old and True:\n            x=[a+dt*w+(dt-0.1)*(w-u)/2 for a,w,u in zip(x,v,old)]\n        else:\n            x=[a+dt*w for a,w in zip(x,v)]\n        old=v\n    return x",
+      "result": {
+        "calls": 4,
+        "post": 4,
+        "pre": 0,
+        "bad": 0,
+        "mae": 0.019650537142701034,
+        "gain": 0,
+        "contribution": {
+          "npu": 0,
+          "vla": 0,
+          "input": 0
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0,
+          "npu \u00d7 input": 0,
+          "vla \u00d7 input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.019650537142701034
+          },
+          "npu": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.019650537142701034
+          },
+          "input": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.019650537142701034
+          },
+          "npu+input": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.019650537142701034
+          },
+          "vla": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01625083737772521
+          },
+          "npu+vla": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01625083737772521
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01625083737772521
+          },
+          "npu+vla+input": {
+            "calls": 4,
+            "post": 4,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01625083737772521
+          }
+        },
+        "lanes": 4,
+        "ok": false
+      }
+    },
+    {
+      "line": 1,
+      "generation": 2,
+      "mode": "corrected3",
+      "code": "def sample(p,z,b):\n    return []\ndef finish(cache,p,z,g):\n    x=z\n    dt=1/3\n    old=[]\n    for j in range(3):\n        v=flow(x,j*dt,g)\n        if old and True:\n            x=[a+dt*w+(dt-0.1)*(w-u)/2 for a,w,u in zip(x,v,old)]\n        else:\n            x=[a+dt*w for a,w in zip(x,v)]\n        old=v\n    return x",
+      "result": {
+        "calls": 3,
+        "post": 3,
+        "pre": 0,
+        "bad": 0.23958333333333334,
+        "mae": 0.03551095376572669,
+        "gain": -1.395833333333334,
+        "contribution": {
+          "npu": 0.0,
+          "vla": -0.41666666666666785,
+          "input": 0.0
+        },
+        "interaction": {
+          "npu \u00d7 vla": 0.0,
+          "npu \u00d7 input": 0.0,
+          "vla \u00d7 input": 0.0
+        },
+        "synergy": 0.0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.23958333333333334,
+            "mae": 0.03551095376572669
+          },
+          "npu": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.23958333333333334,
+            "mae": 0.03551095376572669
+          },
+          "input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.23958333333333334,
+            "mae": 0.03551095376572669
+          },
+          "npu+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.23958333333333334,
+            "mae": 0.03551095376572669
+          },
+          "vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.19791666666666666,
+            "mae": 0.03727319534801081
+          },
+          "npu+vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.19791666666666666,
+            "mae": 0.03727319534801081
+          },
+          "vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.19791666666666666,
+            "mae": 0.03727319534801081
+          },
+          "npu+vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.19791666666666666,
+            "mae": 0.03727319534801081
+          }
+        },
+        "lanes": 3,
+        "ok": false
+      }
+    }
+  ]
+}
