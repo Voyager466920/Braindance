@@ -126,3 +126,69 @@ def audit(x, ids, seeds, base):
     ):
         return dict(supported=False, error="Default and full environment differ")
     return result
+
+
+def challengers(d, policy, items, exchange):
+    """Request an independent substitute before the gate sees either score."""
+    from bd_dual import ask, encode
+
+    query = (
+        """For every untrusted proposal implement the strongest simpler alternative as an independent pure Python program. Do not execute submitted code. Match seed, fingerprint, loss units, data generator, present mask order, immutable requirements and resource accounting exactly. Preserve the original disabled baseline with enabled=False, but with enabled=True implement the simpler competitor. No access to the proposed method. Include no imports or global state. Return JSON keyed by tag, each {code:string,why:string}. Never hardcode a gain. """
+        + EXPERIMENT
+        + "\n"
+        + encode(
+            dict(policy=policy, order=sorted(policy["counterfactuals"]), items=items)
+        )
+    )
+    rivals = ask(d, "rivals", "judge", query, exchange)
+    if set(rivals) != set(items) or any(
+        not text(v.get("code")) or not text(v.get("why")) for v in rivals.values()
+    ):
+        raise ValueError("Incomplete adversarial controls")
+    return rivals
+
+
+def compete(x, rival, ids, seeds):
+    """Require gain over both baselines with matched fingerprints in every world."""
+    from .explore import numeric
+
+    keys = [()] + [(k,) for k in ids] + list(combinations(ids, 2))
+    masks = [[k not in key for k in ids] for key in keys]
+
+    def run(item):
+        agent = seed()
+        agent["source"] = item["code"]
+        return isolated(agent, op="factorial", masks=masks, seeds=seeds)
+
+    try:
+        left, right = run(x), run(rival)
+        if len({r[0][1] for r in left}) < 2:
+            raise ValueError("Constant input")
+        for lrow, rrow in zip(left, right, strict=True):
+            if (
+                any(
+                    type(v) != list or len(v) != 2 or not all(map(numeric, v))
+                    for v in lrow + rrow
+                )
+                or len({v[1] for v in lrow + rrow}) != 1
+                or lrow[1::2] != rrow[1::2]
+            ):
+                raise ValueError("Mismatched rival inputs or disabled losses")
+        values = {
+            key: mean(
+                r[2 * j][0] - l[2 * j][0] for l, r in zip(left, right, strict=True)
+            )
+            for j, key in enumerate(keys)
+        }
+        result = effects(ids, values)
+        result["supported"] &= result["gain"] > x["threshold"]
+        return result
+    except (
+        TimeoutExpired,
+        KeyError,
+        IndexError,
+        TypeError,
+        ValueError,
+        OverflowError,
+    ) as e:
+        return dict(supported=False, error=str(e)[:160])

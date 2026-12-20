@@ -129,6 +129,7 @@ def main():
         a.policy = cfg["policy"] = scope.validate(read(a.contract))
     if a.traits:
         cfg["traits"] = True
+        a.rivals = cfg["rivals"] = True
     with (a.run / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if a.traits and not a.contract:
@@ -235,6 +236,7 @@ def select(a, d, i, g, pair, agent):
     if policy:
         identity["contract"] = digest(policy)
     causal = getattr(a, "traits", False)
+    strict = causal and getattr(a, "rivals", False)
     if causal:
         ids = sorted(policy["counterfactuals"])
         identity["inventory"] = digest(read(d / "inventory.json"))
@@ -289,6 +291,14 @@ def select(a, d, i, g, pair, agent):
             if causal
             else ""
         )
+        if strict:
+            rivals = traits.challengers(d, policy, items, a.exchange)
+            identity["rivals"] = digest(rivals)
+            extra += (
+                "Reject proposals with unfair, mismatched, artificially weak or unfaithful substitutes. "
+                + encode(rivals)
+                + "\n"
+            )
         gate = ask(
             d, "gate", "judge", extra + scope.review_prompt(policy, items), a.exchange
         )
@@ -324,6 +334,17 @@ def select(a, d, i, g, pair, agent):
                     factors=factors,
                     attack_factors=attack_factors,
                 )
+                if strict:
+                    rival = rivals[tag]
+                    controls = [
+                        traits.compete(x, rival, ids, z)
+                        for z in (split(i, g, "dev"), seeds)
+                    ]
+                    trials[key].update(rival=rival, controls=controls)
+                    if not all(v["supported"] for v in controls):
+                        reasons.append("simpler_alternative")
+                    if min(rating["N"], rating["F"]) < 60:
+                        reasons.append("score_floor")
                 if not factors["supported"] or not attack_factors["supported"]:
                     reasons.append("unsupported_trait")
             reuse = pair[key]["reuse"]
@@ -337,7 +358,13 @@ def select(a, d, i, g, pair, agent):
         t = trials[key]
         r = t["rating"]
         if causal:
-            return (t["ok"], r["N"], t["factors"]["synergy"] > 0, r["F"])
+            return (
+                t["ok"],
+                min(r["N"], r["F"]),
+                r["N"] + r["F"],
+                t["factors"]["synergy"] > 0,
+                r["F"],
+            )
         return (t["ok"], r["valid"] and "error" not in t["dev"], r["N"], r["F"])
 
     if causal:
@@ -461,13 +488,30 @@ def finish(a, cfg, lines):
                         test,
                     )
                     test.update(factors=f, passed=test["passed"] and f["supported"])
+                    if cfg.get("rivals"):
+                        rival = r["trials"][method]["rival"]
+                        challenge = traits.compete(
+                            x,
+                            rival,
+                            sorted(cfg["policy"]["counterfactuals"]),
+                            split(i, g, "test"),
+                        )
+                        test.update(
+                            control=challenge,
+                            passed=test["passed"] and challenge["supported"],
+                        )
                 valid = all(t["valid"] for t in reports)
+                if new and cfg.get("rivals"):
+                    valid = valid and all(
+                        min(report["N"], report["F"]) >= 60 for report in reports
+                    )
                 records.append(
                     dict(
                         line=i,
                         generation=g,
                         method=method,
-                        selected=method == r["winner"],
+                        selected=method == r["winner"]
+                        and (not cfg.get("rivals") or (valid and test["passed"])),
                         proposal=x,
                         reviews=reports,
                         N=mean(t["N"] for t in reports),
