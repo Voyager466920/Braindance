@@ -1,0 +1,343 @@
+{
+  "task": "Invent a genuinely non-obvious research mechanism for mobile NPU VLA (SmolVLA or pi0.5). Open problem selection. One HTP graph at a time. Do not assume HMX/HVX/DMA run concurrently. CPU and Adreno allowed. Current observations only. No device access. Seek consequential new mechanisms, not tuning. Identify closest primary work and a falsifiable delta. State boundaries for eventual camera-to-first-applied-action p95, quality and failure cases. No unmeasured hardware claims. A null or negative result is useful.\n",
+  "papers": [
+    {
+      "title": "Deploying and Optimizing SmolVLA Base on AMD XDNA 2",
+      "abstract": "We adapted a first-generation AMD XDNA deployment to run the pretrained SmolVLA Base 450M policy on XDNA 2. Getting the model to execute required correcting kernel interfaces, data layouts, and memory allocation for AIE2P. The first working versions still submitted many small kernels and repeatedly moved intermediate results. We reorganized Vision into persistent layer programs, completed the Connector reduction within one device graph, and reused buffers and weights across the Backbone and Action Expert. Tests with varying observations also exposed errors in cache reuse, normalization precision, and nonlinear evaluation. After these corrections, all core forward arithmetic runs on the NPU with a representative end-to-end latency of 1.461 s, compared with 0.516 s for PyTorch on the same host CPU. Final actions pass the fixed PyTorch elementwise tolerance in all 25 synthetic, 100 DROID replay, and eight additional cases. Some internal twelve-layer Vision tensors still exceed that tolerance.",
+      "url": "https://arxiv.org/abs/2612.04387"
+    },
+    {
+      "title": "RealtimeWAM: One-Step Asynchronous World Action Models",
+      "abstract": "World Action Models (WAMs) incorporate visual representations from video generation backbones to guide action prediction. Recent efficient WAMs adopt Mixture-of-Transformers (MoT) architectures and compute video representations once for reuse by the action expert. However, intra-expert iteration (\\ie, multi-step action denoising) and inter-expert waiting (\\ie, sequential execution of the video and action experts) still limit inference efficiency. To this end, we present RealtimeWAM, an extremely efficient WAM variant with one-step action generation and asynchronous inference, addressing these two bottlenecks. To reduce intra-expert iteration, we propose Teacher-Anchored Consistency Distillation (TACD) to address a local-global error gap: low local consistency error alone does not guarantee accurate final actions. TACD supplements local consistency with explicit supervision from the frozen teacher's multi-step rollout endpoint, enabling accurate one-step action generation. Additionally, we propose Cross-Expert Wavefront Pipelining (CEWP) to eliminate unnecessary expert-level waiting. It overlaps the two experts through block-wise sharing of the video KV cache, synchronizing only immediately before the corresponding action attention consumes it. Extensive experiments across diverse benchmarks (\\eg, LIBERO, LIBERO-Plus and RoboTwin) and model variants (\\eg, Fast-WAM and Faster-WAM) demonstrate the superiority of RealtimeWAM. Notably, RealtimeWAM maintains near-lossless performance (\\ie, $<1\\%$ drop) across these benchmarks while delivering significant end-to-end speedup (\\eg, $\\sim25\\times$ on H100). Our code and checkpoints are available via this \\href{https://github.com/ModelTC/LightX2V/tree/main/scripts/realtimewam}{link}.",
+      "url": "https://arxiv.org/abs/2610.06617"
+    },
+    {
+      "title": "Real-Time Execution of Action Chunking Flow Policies",
+      "abstract": "Modern AI systems, especially those interacting with the physical world, increasingly require real-time performance. However, the high latency of state-of-the-art generalist models, including recent vision-language action models (VLAs), poses a significant challenge. While action chunking has enabled temporal consistency in high-frequency control tasks, it does not fully address the latency problem, leading to pauses or out-of-distribution jerky movements at chunk boundaries. This paper presents a novel inference-time algorithm that enables smooth asynchronous execution of action chunking policies. Our method, real-time chunking (RTC), is applicable to any diffusion- or flow-based VLA out of the box with no re-training. It generates the next action chunk while executing the current one, \"freezing\" actions guaranteed to execute and \"inpainting\" the rest. To test RTC, we introduce a new benchmark of 12 highly dynamic tasks in the Kinetix simulator, as well as evaluate 6 challenging real-world bimanual manipulation tasks. Results demonstrate that RTC is fast, performant, and uniquely robust to inference delay, significantly improving task throughput and enabling high success rates in precise tasks $\\unicode{x2013}$ such as lighting a match $\\unicode{x2013}$ even in the presence of significant latency. See https://pi.website/research/real_time_chunking for videos.",
+      "url": "https://arxiv.org/abs/2506.07339"
+    },
+    {
+      "title": "How Fast Can I Run My VLA? Demystifying VLA Inference Performance with VLA-Perf",
+      "abstract": "Vision-Language-Action (VLA) models have recently demonstrated impressive capabilities across various embodied AI tasks. While deploying VLA models on real-world robots imposes strict real-time inference constraints, the inference performance landscape of VLA remains poorly understood due to the large combinatorial space of model architectures and inference systems. In this paper, we ask a fundamental research question: How should we design future VLA models and systems to support real-time inference? To address this question, we first introduce VLA-Perf, an analytical performance model that can analyze inference performance for arbitrary combinations of VLA models and inference systems. Using VLA-Perf, we conduct the first systematic study of the VLA inference performance landscape. From a model-design perspective, we examine how inference performance is affected by model scaling, model architectural choices, long-context video inputs, asynchronous inference, and dual-system model pipelines. From the deployment perspective, we analyze where VLA inference should be executed -- on-device, on edge servers, or in the cloud -- and how hardware capability and network performance jointly determine end-to-end latency. By distilling 15 key takeaways from our comprehensive evaluation, we hope this work can provide practical guidance for the design of future VLA models and inference systems.",
+      "url": "https://arxiv.org/abs/2602.18397"
+    },
+    {
+      "title": "VLALagBench: Understanding When and Why VLA Inference Latency Matters",
+      "abstract": "Vision-language-action (VLA) models offer a promising path toward general-purpose robot manipulation. While inference latency can affect task success in a constantly evolving physical world, the relationship between latency and task success rate remains poorly understood. In this paper, we introduce VLALagBench, a comprehensive benchmark for studying VLA inference latency sensitivity across task types, object speeds, execution modes (synchronous and asynchronous), and VLA policies. Using VLALagBench, we find that even a modest inference latency of 100 ms can nearly halve task success on moving targets, with sensitivity varying substantially across tasks and policies. These differences reflect task-specific requirements for precision and continuous motion. By overlapping inference with action execution, asynchronous execution can recover some of the lost success at the cost of more frequent inference requests. Building on these findings, we develop an empirical model that predicts task success from limited calibration data, achieving root-mean-square prediction errors of only 5.7-7.8% across various VLA policies. Given an inference system's latency and per-robot throughput, these predictions guide the selection of system-specific VLA algorithm configurations to maximize task success. We believe VLALagBench and these findings provide a solid foundation for future robotics algorithm-system co-design.",
+      "url": "https://arxiv.org/abs/2611.03103"
+    },
+    {
+      "title": "SR-VLA: Stall-Reduced VLA Execution via Predicted-Input Lookahead and Selective KV Cache Repair",
+      "abstract": "Vision-language-action (VLA) policies incur control stalls when inference blocks the next action chunk. Asynchronous early inference can hide latency, but its results may be inconsistent with the arriving actual inputs. Unconditional reuse risks acting on mismatched inputs, whereas full recomputation discards useful precomputation. We propose SR-VLA, combining predicted-input lookahead with selective KV cache repair. During current chunk execution, a lightweight action-conditioned predictor generates next-boundary visual observations and proprioceptive state. These predictions, together with the task instruction, drive the frozen VLA to precompute a speculative KV cache and action chunk. After real inputs are available to VLA, predicted--real differences and task conditions determine whether to accept the action chunk or trigger selective KV repair. On LIBERO, SR-VLA achieves $2.67\\times$ and $1.27\\times$ query speedups over the respective synchronous $π_{0.5}$ and OpenVLA-OFT baselines, while maintaining competitive average task success rates. Under target-motion perturbation, success remains baseline-comparable, with $1.52\\times$--$1.93\\times$ query speedup.",
+      "url": "https://arxiv.org/abs/2611.22356"
+    },
+    {
+      "title": "EagleVLA: Towards Onboard Real-Time Robot Control via Foresight-Aligned Asynchronous Inference",
+      "abstract": "Vision-Language-Action (VLA) models have achieved impressive performance on diverse embodied tasks. However, deploying VLA models on low-power onboard devices, such as the Jetson Orin, remains challenging due to their high computational complexity, which leads to substantial inference latency and low control frequency. Asynchronous inference can partially mask this latency by parallelizing action execution and subsequent inference, but it introduces two critical issues: perception-execution misalignment and long reaction time. In this paper, we propose EagleVLA, a method for efficient VLA deployment on onboard devices via Foresight-Aligned Asynchronous Correction. To address misalignment, we train a lightweight future correction module that predicts future environment representations, allowing the action expert to predict actions from the future time step. To reduce reaction time, we introduce confidence-based scheduling optimization that adaptively balances VLM and action expert invocations. We also build a llama.cpp-based inference engine tailored for onboard VLA deployment, with system-level optimizations including CUDA graph reuse, GPU-resident intermediate buffering, and flow unrolling. Extensive experiments demonstrate that EagleVLA achieves 14.71x and 9.20x improvements in control frequency compared with naive PyTorch and vla.cpp on Jetson Orin, while outperforming VLASH by 14.8% in success rate on LIBERO benchmark. The code of our asynchronous algorithm is available on https://github.com/PKU-SEC-Lab/EagleVLA, and our efficient llama.cpp-based inference engine is available on https://github.com/PKU-SEC-Lab/EagleVLA-Edge.",
+      "url": "https://arxiv.org/abs/2607.12659"
+    },
+    {
+      "title": "Recursive Attention",
+      "abstract": "Merge disjoint attention states per query using logsumexp and weighted partial outputs.",
+      "url": "https://docs.flashinfer.ai/tutorials/recursive_attention.html"
+    }
+  ],
+  "responses": {
+    "r1/niches.json": {
+      "r1/s1": {
+        "niche": "new1",
+        "description": "입력의 중복 색 정보를 첫 패치 투영 가중치에 합치고 예외 성분만 희소 보정해 곱누산을 줄인다."
+      },
+      "r1/s2": {
+        "niche": "new1",
+        "description": "입력의 중복 색 정보를 첫 패치 투영 가중치에 합치고 예외 성분만 희소 보정해 곱누산을 줄인다."
+      },
+      "r1/s3": {
+        "niche": "new1",
+        "description": "입력의 중복 색 정보를 첫 패치 투영 가중치에 합치고 예외 성분만 희소 보정해 곱누산을 줄인다."
+      }
+    },
+    "r2/niches.json": {
+      "r2/s1": {
+        "niche": "c1-1",
+        "description": "입력의 중복 색 정보를 첫 패치 투영 가중치에 합치고 예외 성분만 희소 보정해 곱누산을 줄인다."
+      },
+      "r2/s2": {
+        "niche": "new1",
+        "description": "첫 동작의 계산 의존성을 역추적해 최종 층의 불필요한 행을 제거한다."
+      },
+      "r2/s3": {
+        "niche": "new2",
+        "description": "질의 간 양자화 주의 계수의 희소 차분으로 값 벡터 누산을 재사용한다."
+      }
+    },
+    "r3/niches.json": {
+      "r3/s1": {
+        "niche": "new1",
+        "description": "여러 질의에서 양자화 계수 열이 같은 토큰의 값 벡터를 미리 합쳐 곱셈을 공유한다."
+      },
+      "r3/s2": {
+        "niche": "c1-1",
+        "description": "입력의 중복 색 정보를 첫 패치 투영 가중치에 합치고 예외 성분만 희소 보정해 곱누산을 줄인다."
+      },
+      "r3/s3": {
+        "niche": "new2",
+        "description": "첫 동작의 계산 의존성을 역추적해 최종 층의 불필요한 행을 제거한다."
+      }
+    },
+    "r1/s1/idea-author.json": {
+      "title": "로봇 열화상 패치 투영에서 색상 표식만 따로 계산하기",
+      "mechanism": "단색 센서 화면에 경고색을 덧그리면 패치 전체가 컬러로 분류돼도 색차는 몇 픽셀에만 남는다. 첫 선형층의 세 채널 가중치를 미리 합쳐 녹색 평면에 적용하고, 빨강과 파랑의 녹색 대비 차이가 있는 위치만 원래 가중치로 보정한다.",
+      "delta": "장치 내 버퍼 재사용과 별개로 화면 표식이 만드는 희소성을 활용한다. 표식이 패치마다 흩어져도 효과를 기대할 수 있다.",
+      "nearest": "https://arxiv.org/abs/2612.04387",
+      "assumptions": "회색조를 세 채널로 복제한 고정 카메라 입력과 고정 패치 투영층을 가정한다. 채널별 정규화는 가중치와 편향에 흡수한다.",
+      "experiment": "같은 화면에 조밀한 투영과 색차 보정을 적용한다. 표식이 없을 때부터 전면 착색까지 비교한다. 출력 오차가 0.00001을 넘거나 희소 표식에서 연산량이 줄지 않으면 기각한다. 실제 로봇 영상으로 신경망 가속기의 색차 추출 포함 지연을 측정한다.",
+      "metric": "곱누산, 뺄셈, 영 비교를 각각 한 번으로 세며 합이 작을수록 산술 부담이 낮다. 가중치 합산은 배포 전에 끝난다. 분기와 불규칙 메모리 접근 비용은 반영하지 않는다.",
+      "code": "def sample(seed):\n    density = [0, 1, 2, 4, 8, 32][seed % 6]\n    pixels = []\n    for i in range(32):\n        g = (seed * 71 + i * 47 + i * i) % 256\n        mark = (i * 13 + seed) % 32 < density\n        pixels.append((255 if mark else g, g, 0 if mark else g))\n    residual = []\n    for i, pixel in enumerate(pixels):\n        for c in [0, 2]:\n            diff = pixel[c] - pixel[1]\n            if diff:\n                residual.append((i, c, diff))\n    ref = []\n    alt = []\n    for j in range(24):\n        w = [[((i * 19 + c * 7 + j * 23 + i * j * (c + 1)) % 61 - 30) / 1024 for c in range(3)] for i in range(32)]\n        merged = [sum(row) for row in w]\n        ref.append(sum(w[i][c] * pixels[i][c] for i in range(32) for c in range(3)))\n        value = sum(merged[i] * pixels[i][1] for i in range(32))\n        for i, c, diff in residual:\n            value += w[i][c] * diff\n        alt.append(value)\n    return [ref, alt, len(ref) * len(pixels) * 3, len(pixels) * 4 + len(alt) * (len(pixels) + len(residual))]\n"
+    },
+    "r1/s2/idea-author.json": {
+      "title": "카메라 색역을 벗어난 성분만 되돌리는 스몰비전언어행동 패치 투영",
+      "mechanism": "색차를 네 화소가 공유해도 색역 절단은 화소마다 다르다. 색 변환과 패치 가중치를 미리 합쳐 휘도와 저해상도 색차를 직접 투영하고 절단된 성분만 원래 가중치 열로 보정한다.",
+      "delta": "상주형 비전 계층의 첫 밀집 투영을 센서 좌표계로 옮기고 비선형 오차만 분리한다. 현재 프레임으로 단일 그래프에서 순차 실행한다.",
+      "nearest": "https://arxiv.org/abs/2612.04387",
+      "assumptions": "색차 최근접 복제와 반올림 없는 단순 색 변환을 가정한다. 실제 리사이즈와 정수 반올림은 보정량을 키울 수 있다.",
+      "experiment": "같은 패치의 색역 절단 후 밀집 투영과 비교한다. 고채도에서 보정량이 이득을 지우는지 본다. 실기에서 보정 수집까지 포함해 카메라 노출부터 첫 행동 적용까지의 95백분위와 조작 성공률을 비교하고 지연 개선이 없거나 성공률이 낮아지면 기각한다.",
+      "metric": "출력 전체의 곱누산 횟수가 작을수록 투영 산술량이 적다. 사전 합성, 절단 검출, 두 가중치 저장과 불규칙 접근은 제외해 실제 지연을 예측하지 않는다.",
+      "code": "def sample(seed):\n    state = seed % 65521\n    data = []\n    for i in range(96):\n        state = (state * 137 + 187) % 65521\n        data.append(state % 256 if i < 64 else (state % (241 if seed % 5 == 0 else 33)) - (120 if seed % 5 == 0 else 16))\n    rgb, fixes = [], []\n    for i in range(64):\n        u, v = data[64+i//4], data[80+i//4]\n        for shift in [v, -0.25*u-0.5*v, 1.75*u]:\n            raw = data[i] + shift\n            val = max(0,min(255,raw))\n            if raw != val:\n                fixes.append((len(rgb),val-raw))\n            rgb.append(val)\n    ref, alt = [], []\n    for h in range(16):\n        w = [((j*j*17+j*29+h*31+j*h*7)%103-51)/64 for j in range(192)]\n        folded = [sum(w[3*i:3*i+3]) for i in range(64)]\n        for coeff in [[0,-0.25,1.75],[1,-0.5,0]]:\n            for g in range(16):\n                folded.append(sum(w[j]*coeff[j%3] for j in range(12*g,12*g+12)))\n        ref.append(sum(a*b for a,b in zip(rgb,w)))\n        alt.append(sum(a*b for a,b in zip(data,folded))+sum(w[j]*d for j,d in fixes))\n    return [ref,alt,len(ref)*len(rgb),len(alt)*(len(data)+len(fixes))]\n"
+    },
+    "r1/s3/idea-author.json": {
+      "title": "색 포화 오차만 따로 투영하는 스몰VLA 카메라 입력",
+      "mechanism": "카메라의 4:2:0 색차 한 쌍이 네 픽셀에 복제되면 패치 투영도 같은 정보를 반복해서 곱한다. 색 변환과 복제를 패치 가중치에 미리 합치고 범위를 벗어난 채널만 원래 가중치 열에 잘림 차이를 곱해 더한다.",
+      "delta": "시각망 버퍼 재사용과 달리 첫 투영의 입력 차원을 줄인다. 이득을 결정하는 것은 장면 움직임보다 포화 채널 수다.",
+      "nearest": "https://arxiv.org/abs/2612.04387",
+      "assumptions": "짝수 정렬 패치와 최근접 색차 복원, 중간 반올림 없는 고정 변환을 가정한다. 모형은 단순 정수 색 행렬을 쓴다. 보간과 양자화로 등가성이 깨질 수 있다.",
+      "experiment": "현재 프레임의 일반 색 변환 후 밀집 투영과 결합 투영 후 희소 보정을 저채도부터 극단 채도까지 비교한다. 출력 불일치나 평균 연산 감소 실패 시 기각한다. 기기에서는 CPU 보정 준비와 HTP 단일 그래프, 보정 합산을 직렬로 실행한다. 카메라 노출부터 첫 동작 적용까지 95백분위 시간이 줄지 않거나 작업 성공률이 떨어지면 채택하지 않는다.",
+      "metric": "패치당 투영 곱누산 횟수가 낮을수록 산술량이 적다. 오프라인 가중치 변환, 포화 검출, 전송 및 불규칙 접근 비용은 제외하므로 지연을 예측하지 않는다.",
+      "code": "def sample(seed):\n    state = seed % 2147483647\n    w = [[(i*17+j*29+i*j*7)%41-20 for i in range(48)] for j in range(24)]\n    rgb, raw, fixes = [], [], []\n    for b in range(4):\n        vals = []\n        for k in range(6):\n            state = (48271*state+1)%2147483647\n            vals.append(state%256)\n        u,v = [(x-128)//(1+seed%5) for x in vals[4:]]\n        raw.extend(vals[:4]+[u,v])\n        for y in vals[:4]:\n            for z in [y+v,y-u-v,y+2*u]:\n                c = min(255,max(0,z))\n                if c!=z:\n                    fixes.append((len(rgb),c-z))\n                rgb.append(c)\n    ref = [sum(a*x for a,x in zip(row,rgb)) for row in w]\n    out = []\n    for row in w:\n        folded = []\n        for b in range(4):\n            r = row[12*b:12*b+12]\n            folded.extend([sum(r[i:i+3]) for i in range(0,12,3)])\n            folded.extend([2*sum(r[2::3])-sum(r[1::3]),sum(r[0::3])-sum(r[1::3])])\n        out.append(sum(a*x for a,x in zip(folded,raw))+sum(row[i]*d for i,d in fixes))\n    return [ref,out,len(w)*len(rgb),len(w)*(len(raw)+len(fixes))]"
+    },
+    "r2/s1/idea-author.json": {
+      "title": "절단 후 녹색 기준 색차의 최빈값으로 스몰비전언어행동 패치 투영 줄이기",
+      "mechanism": "정수 반올림과 포화를 마친 녹색을 각 화소의 공통값으로 삼는다. 네 화소마다 적색과 청색에서 녹색을 뺀 두 차이의 최빈값을 각각 묶어 가중치 합으로 투영한다. 최빈값에서 벗어난 위치만 차액을 더한다.",
+      "delta": "센서 선형식의 오차를 고치던 방식을 버리고 변환이 끝난 화소에서 반복되는 차이를 찾는다. 세 채널이 함께 포화돼도 차이가 같으면 보정이 사라진다.",
+      "nearest": "https://arxiv.org/abs/2612.04387",
+      "assumptions": "전 범위 8비트 휘도와 2×2 공유 색차에 정수 근사 변환을 적용한다. 가중치는 ±31 이내여서 네 열의 합도 부호 있는 한 바이트에 든다.",
+      "experiment": "동일한 정수 영상의 밀집 투영과 비교한다. 색차 폭을 넓히고 밝은 고채도 패치에서 손익 역전을 확인한다. 실기에서는 카메라 리사이즈까지 적용한 뒤 센서 직접 투영도 대조한다. 출력 불일치나 노출부터 첫 행동까지 지연의 95백분위 개선 실패 시 기각한다.",
+      "metric": "패치당 가중치와 보정 목록의 논리적 읽기 바이트가 작을수록 유리하다. 보정마다 열 16바이트와 위치 1바이트, 차액 2바이트를 센다. 81건부터 손해다. 합성표 저장은 1536바이트 추가되며 최빈값 계산과 캐시는 제외한다.",
+      "code": "def sample(seed):\n    state = seed % 65521\n    rgb, green, diff, fixes = [], [], [], []\n    for block in range(16):\n        data = []\n        for i in range(6):\n            state = (state * 137 + 187) % 65521\n            data.append(state % 256)\n        span = [128,12,40,80,128][seed % 5]\n        u,v = [127 if seed % 5 == 0 else x % (2*span)-span for x in data[:2]]\n        for y in data[2:]:\n            if seed % 5 == 0:\n                y = 150 + y % 106\n            pixel = [max(0,min(255,(256*y+t+128)//256)) for t in [359*v,-88*u-183*v,454*u]]\n            rgb.extend(pixel)\n            green.append(pixel[1])\n        for c in [0,2]:\n            d = [rgb[3*i+c]-green[i] for i in range(4*block,4*block+4)]\n            base = max((d.count(x),x) for x in d)[1]\n            diff.append(base)\n            for i,x in enumerate(d):\n                if x != base:\n                    fixes.append((12*block+3*i+c,x-base))\n    ref,alt = [],[]\n    for h in range(16):\n        w = [(17*j*j+29*j+31*h+7*j*h)%63-31 for j in range(192)]\n        folded = [sum(w[j:j+3]) for j in range(0,192,3)]\n        folded.extend(sum(w[j+c:j+12:3]) for j in range(0,192,12) for c in [0,2])\n        ref.append(sum(a*b for a,b in zip(rgb,w)))\n        alt.append(sum(a*b for a,b in zip(green+diff,folded))+sum(w[j]*x for j,x in fixes))\n    return [ref,alt,16*len(rgb),16*len(folded)+19*len(fixes)]\n"
+    },
+    "r2/s2/idea-author.json": {
+      "title": "첫 동작에 필요한 마지막 주의층의 행만 역추적하기",
+      "mechanism": "스몰VLA의 양방향 행동 청크에서도 마지막 흐름 갱신의 마지막 주의층을 지나면 행 간 경로가 닫힌다. 뒤 동작의 키·값은 모두 남기되 첫 질의만 계산하고 이후 잔차·순전파망·출력 투영도 첫 행만 실행한다.",
+      "delta": "실시간 청크 실행 연구와 행동 일부를 고정한다는 발상이 닮았지만, 실행될 동작을 예측하지 않고 출력 의존성으로 계산을 삭제한다. 이전 갱신에서는 미래 행도 반드시 갱신한다.",
+      "nearest": "https://arxiv.org/abs/2506.07339",
+      "assumptions": "매번 첫 동작만 적용하는 제어기와 행별 정규화·후처리를 가정한다. 청크 평균이나 후속 동작 실행에는 부적합하다.",
+      "experiment": "같은 현재 관측과 잡음에서 전 행 계산과 마지막 층 절단을 비교한다. 긴 청크와 큰 꼬리 입력도 넣는다. 첫 출력 오차가 0.00001을 넘으면 기각한다. 실기에서는 단일 HTP 그래프별로 카메라 노출부터 최초 동작 적용까지 95백분위와 과제 성공률을 비교한다. 한 행 정렬 비용으로 지연이 줄지 않으면 이득이 없다.",
+      "metric": "축소 모형에서 내적의 곱누산 횟수가 낮을수록 산술량이 작다. 지수·메모리·비전부는 제외하며 절감은 마지막 한 층에 국한된다.",
+      "code": "def sample(seed):\n    n = 8 + seed % 17\n    d = 8\n    state = seed % 65537\n    data = []\n    for i in range((n+3)*d + 6*d*d):\n        state = (state*75+41)%65537\n        data.append((state%101-50)/125)\n    x = [data[i*d:i*d+d] for i in range(n+3)]\n    w = [data[(n+3+i)*d:(n+4+i)*d] for i in range(6*d)]\n    if seed%4 == 0:\n        x[-1] = [5*t for t in x[-1]]\n    def run(first):\n        cost = [0]\n        def dot(a,b):\n            cost[0] += len(a)\n            return sum(i*j for i,j in zip(a,b))\n        def proj(a,k):\n            return [dot(a,b) for b in w[k*d:k*d+d]]\n        y = x[3:]\n        for step in range(3):\n            h = y\n            for layer in range(3):\n                keys = [proj(a,0) for a in x[:3]+h]\n                vals = [proj(a,1) for a in x[:3]+h]\n                out = []\n                for a in (h[:1] if first and step==2 and layer==2 else h):\n                    q = proj(a,2)\n                    s = [dot(q,b)/sqrt(d) for b in keys]\n                    m = max(s)\n                    p = [exp(t-m) for t in s]\n                    z = sum(p)\n                    r = [u+dot(p,[v[j] for v in vals])/z for j,u in enumerate(a)]\n                    f = proj([tanh(t) for t in proj(r,3)],4)\n                    out.append([u+v for u,v in zip(r,f)])\n                h = out\n            y = [[u-v/3 for u,v in zip(a,proj(b,5))] for a,b in zip(y,h)]\n        return [y[0],cost[0]]\n    a,c = run(False)\n    b,e = run(True)\n    return [a,b,c,e]"
+    },
+    "r2/s3/idea-author.json": {
+      "title": "행동 시점 간 양자화 주의 가중치의 차분 부호화",
+      "mechanism": "영상 압축의 프레임 차분을 행동 청크 내부에 적용한다. 질의가 달라도 반올림 뒤 같은 계수가 많다면 이전 시점의 정수 누산값에 계수가 변한 토큰의 값 벡터만 가감한다. 변화가 크면 직접 합산한다.",
+      "delta": "재귀적 주의의 부분 출력 병합과 달리 한 관측 안에서 서로 다른 행동 질의 사이의 부호 있는 차를 이용한다. 과거 관측이나 예측 캐시는 필요 없다.",
+      "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+      "assumptions": "스몰브이엘에이 행동 헤드에서 값 행렬과 확률 양자화 척도를 공유하며 정수 누산이 넘치지 않는다.",
+      "experiment": "같은 양자화 확률에서 영 계수를 건너뛰는 직접 합과 차분 합을 비교한다. 급격한 주의 이동도 넣는다. 실제 로그에서 차분이 조밀하거나 출력이 다르면 기각한다. 단일 그래프에서 직렬 의존과 색인 비용을 포함해 카메라 노출부터 첫 구동까지 95백분위 지연과 원본 대비 과제 성공률을 확인한다.",
+      "metric": "비용은 영 검사와 뺄셈 및 스칼라 곱누산의 횟수다. 작을수록 산술량이 적다. 공통 확률 계산과 메모리 접근 및 병렬성 손실은 제외해 지연을 예측하지 못한다.",
+      "code": "def sample(seed):\n    n, d = 96, 8\n    state = seed % 65521\n    values, scores = [], []\n    for i in range(n):\n        state = (251 * state + 17) % 65521\n        scores.append(state % 17)\n        values.append([(state * (j + 3) % 251) - 125 for j in range(d)])\n    ref, out = [], []\n    prev, acc = [0] * n, [0] * d\n    base, cost = 0, 0\n    for t in range(12):\n        row = []\n        for i in range(n):\n            state = (251 * state + 17) % 65521\n            shift = state % 17 if seed % 5 == 0 else int((i - t) % 19 == 0)\n            row.append(exp((scores[i] + shift - 16) / 4))\n        total = sum(row)\n        weight = [round(255 * x / total) for x in row]\n        delta = [x - y for x, y in zip(weight, prev)]\n        direct = [(i,x) for i,x in enumerate(weight) if x]\n        changes = [(i,x) for i,x in enumerate(delta) if x]\n        ref.extend([sum(x * values[i][j] for i,x in direct) / 255 for j in range(d)])\n        base += n + d * len(direct)\n        cost += 3 * n + d * min(len(changes), len(direct))\n        if len(changes) >= len(direct):\n            changes = direct\n            acc = [0] * d\n        for i,x in changes:\n            acc = [a + x * v for a,v in zip(acc,values[i])]\n        out.extend([a / 255 for a in acc])\n        prev = weight\n    return [ref, out, base, cost]"
+    },
+    "r3/s1/idea-author.json": {
+      "title": "행동 질의 네 개의 양자화 확률 열을 묶는 주의 연산",
+      "mechanism": "현재 관측에서 행동 질의 네 개에 대한 토큰별 확률을 네 바이트 키로 묶는다. 같은 키의 값 벡터를 한 번 더한 뒤 네 출력에 분배한다. 질의 순서와 무관하게 독립 블록으로 처리한다.",
+      "delta": "룩업 테이블 행렬곱의 조합 재사용을 뒤집어 실제로 관측한 확률 열에만 값 합계를 만든다. 시점 간 차분과 달리 인접 행이 달라도 열 중복이 있으면 이득이다.",
+      "nearest": "https://arxiv.org/abs/2206.09557",
+      "assumptions": "스몰브이엘에이 행동 헤드가 같은 값 행렬과 고정 확률 척도를 쓰고 정수 누산이 넘치지 않는다.",
+      "experiment": "독립 생성한 질의와 키의 내적으로 주의를 만들고 집중도가 높은 경우도 포함한다. 영 계수를 건너뛴 직접 합과 비교한다. 별도 드로이드 재생 자료에서 머리별 중복률과 손익 분기점을 대조한다. 출력이 다르거나 합산 비용이 줄지 않으면 기각한다. 단일 그래프에서 해시 충돌과 전송을 포함해 카메라 노출부터 첫 구동까지 지연의 95백분위와 원본 대비 성공률을 검증한다.",
+      "metric": "영 검사, 키 묶기, 사전 접근, 스칼라 덧셈과 곱누산을 각각 한 회로 센다. 작을수록 연산이 적다. 공통 확률 계산과 불규칙 메모리 접근 지연은 제외한다.",
+      "code": "def sample(seed):\n    n, d = 256, 16\n    state = seed % 2147483646 + 1\n    data = []\n    for i in range(n * 2 + 8):\n        row = []\n        for j in range(d):\n            state = 48271 * state % 2147483647\n            row.append(state % 31 - 15)\n        data.append(row)\n    keys, vals = data[:n], data[n:2*n]\n    ref, out, base, cost = [], [], 0, 0\n    for start in [2*n, 2*n+4]:\n        weights, groups = [], {}\n        for q in data[start:start+4]:\n            scores = [exp(sum(a*b for a,b in zip(q,k)) / (80 if seed % 5 == 0 else 320)) for k in keys]\n            total = sum(scores)\n            w = [round(255*s/total) for s in scores]\n            weights.append(w)\n            active = [(x,v) for x,v in zip(w,vals) if x]\n            ref.extend([sum(x*v[j] for x,v in active)/255 for j in range(d)])\n            base += n + d*len(active)\n        for key,v in zip(zip(*weights),vals):\n            cost += 2\n            if key != (0,0,0,0):\n                old = groups.get(key, [])\n                groups[key] = v if not old else [a+b for a,b in zip(old,v)]\n                cost += 3 + (0 if not old else d)\n        for t in range(4):\n            active = [(key[t],v) for key,v in groups.items() if key[t]]\n            cost += len(groups) + d*len(active)\n            out.extend([sum(x*v[j] for x,v in active)/255 for j in range(d)])\n    return [ref,out,base,cost]"
+    },
+    "r3/s2/idea-author.json": {
+      "title": "공유 색차 블록의 동일 증분을 묶는 스몰비전언어행동 패치 투영",
+      "mechanism": "현재 2×2 블록의 첫 화소를 채널별 기준으로 잡고 네 위치의 가중치 합에 곱한다. 나머지 각 화소에서 기준 대비 변화가 같은 채널은 비트마스크 하나로 묶어 해당 채널 가중치 합을 한 번만 읽는다. 포화로 증분이 갈라지면 별도 항으로 남긴다.",
+      "delta": "정밀도 관리에 집중한 기존 배포와 달리 공유 색차가 소거되는 공간 차분을 쓴다. 최빈값 탐색을 없애고 0인 증분은 생략한다.",
+      "nearest": "https://arxiv.org/abs/2612.04387",
+      "assumptions": "합성 전 범위 부호 8비트 가중치, 무부호 8비트 색, 32비트 누산이다. 증분은 부호와 크기로 나눠 더하거나 뺀다. 가중치 합은 부호 10비트로 무손실 밀집 저장한다.",
+      "experiment": "동일 정수 변환을 융합한 밀집 투영과 비교하고 고채도 잡음에서 손익 역전을 살핀다. 실기에서는 실제 양자화 가중치와 리사이즈를 넣고 센서 직접 투영도 비교한다. 단일 그래프에서 표 해제와 마스크 생성을 포함해 노출부터 첫 행동 적용까지 95백분위 지연이 줄지 않거나 출력 불일치 또는 성공률 하락 시 기각한다.",
+      "metric": "패치당 센서 읽기와 출력 쓰기, 가중치 읽기 및 항당 주소·부호·크기 3바이트의 쓰기와 읽기를 합산한다. 작을수록 논리적 전송량이 적다. 표는 블록당 888바이트로 늘며 캐시와 산술 비용은 제외한다.",
+      "code": "def sample(seed):\n    s = seed % 65521\n    ref, alt = [0]*32, [0]*32\n    dense, sparse = 128, 128\n    for b in range(16):\n        raw = []\n        for i in range(6):\n            s = (173*s+371)%65521\n            raw.append(s%256)\n        span = [128,8,24,48,96][seed%5]\n        u,v = [x%(2*span)-span for x in raw[:2]]\n        shifts = [359*v,-88*u-183*v,454*u]\n        pixels = [[min(255,max(0,y+(t+128)//256)) for t in shifts] for y in raw[2:]]\n        terms = [(list(range(c,12,3)),x) for c,x in enumerate(pixels[0]) if x]\n        for i in range(1,4):\n            change = [x-y for x,y in zip(pixels[i],pixels[0])]\n            for d in set(change):\n                if d:\n                    terms.append(([3*i+c for c in range(3) if change[c]==d],d))\n        dense += 6+12*32\n        sparse += 6+sum(6+(32 if len(cols)==1 else 40) for cols,d in terms)\n        for h in range(32):\n            w = [((j+12*b+1)*(31*h+97)+h*h*13+17*j*j)%256-128 for j in range(12)]\n            ref[h] += sum(w[j]*pixels[j//3][j%3] for j in range(12))\n            for cols,d in terms:\n                value = abs(d)*sum(w[j] for j in cols)\n                alt[h] += value if d>0 else -value\n    return [ref,alt,dense,sparse]\n"
+    },
+    "r3/s3/idea-author.json": {
+      "title": "첫 행동의 역방향 의존성으로 마지막 유동 단계 절삭",
+      "mechanism": "스몰브이엘에이에서 매번 첫 행동만 적용한다면 마지막 잡음 제거 단계의 최후 자기주의까지는 모든 위치의 키와 값이 필요하나 질의는 첫 위치만 필요하다. 그 뒤 교차주의와 전방층도 한 행만 남긴 정적 그래프를 만든다.",
+      "delta": "실시간 행동 묶음 연구와 행동 묶음 실행이라는 표현은 겹치나 이웃 연구는 실행 중 일부 행동을 고정한다. 여기서는 출력 소비 범위로 계산 자체를 제거한다.",
+      "nearest": "https://arxiv.org/abs/2506.07339",
+      "assumptions": "현재 관측, 순차 단일 그래프, 최후 혼합 뒤 위치별 연산만 허용한다. 여러 행동을 쓰면 해당 행을 모두 보존한다.",
+      "experiment": "두 단계 합성 유동에서 마지막 출력 투영만 자른 대조군과 최후 자기주의 질의부터 자른 군을 비교한다. 전 행 소비도 시험한다. 실기에서 복사와 제어 대기를 포함해 촬영부터 첫 행동 적용까지 지연의 95백분위가 줄지 않거나 첫 행동 오차가 0.00001을 넘거나 폐루프 성공률이 하락하면 기각한다.",
+      "metric": "곱누산 횟수가 작으면 행렬 연산이 적다. 정규화와 메모리 이동, 한 행의 장치 이용률 및 앞 단계 지배 효과는 별도 확인한다.",
+      "code": "def sample(seed):\n    n = 16\n    d = 6\n    keep = n if seed % 5 == 0 else 1\n    data = []\n    for i in range(n*d+4*d*d):\n        seed = (48271*seed+31)%2147483647\n        data.append((seed%101-50)/100)\n    weights = [[data[n*d+(k*d+j)*d:n*d+(k*d+j+1)*d] for j in range(d)] for k in range(4)]\n    outputs = []\n    costs = []\n    for cut in [0,1]:\n        x = [data[i*d:(i+1)*d] for i in range(n)]\n        count = 0\n        for step in range(2):\n            m = keep if cut and step else n\n            keys = [[sum(a*b for a,b in zip(row,w)) for w in weights[0]] for row in x]\n            vals = [[sum(a*b for a,b in zip(row,w)) for w in weights[1]] for row in x]\n            count += 2*n*d*d\n            updated = []\n            for row in x[:m]:\n                q = [sum(a*b for a,b in zip(row,w)) for w in weights[2]]\n                scores = [exp(sum(a*b for a,b in zip(q,key))/sqrt(d)) for key in keys]\n                z = sum(scores)\n                mixed = [sum(s*v[j] for s,v in zip(scores,vals))/z for j in range(d)]\n                updated.append([r+0.5*tanh(sum(a*b for a,b in zip(mixed,w))) for r,w in zip(row,weights[3])])\n                count += 2*d*d+2*n*d\n            x = updated\n        outputs.append([a for row in x[:keep] for a in row])\n        costs.append(count)\n    return outputs+costs"
+    },
+    "r1/s1/idea-judge.json": {
+      "N": 31,
+      "S": 77,
+      "F": 39,
+      "V": 82,
+      "critique": "이진 분수 가중치로 만든 작은 예에서는 선형 항등식과 명시한 산술 수를 확인했다. 정규화·양자화 후에도 일치한다는 근거는 없다. 희소 색차 분해와 직접 비교할 선행 연구가 없고, 첫 투영의 절감이 불규칙한 보정과 그래프 전환 비용을 상쇄할지도 불분명하다. 실제 입력의 색차 분포와 전체 경로에서 절감 가능한 비중을 먼저 확인하라.",
+      "strategy": "직접 경쟁하는 방법을 찾고 전체 시스템에서 기여할 수 있는 상한을 도출하라."
+    },
+    "r1/s2/idea-judge.json": {
+      "N": 48,
+      "S": 79,
+      "F": 42,
+      "V": 85,
+      "critique": "절단 보정 자체는 모의 색 변환에서 검증됐다. 그러나 24건 모두 이겨 손익분기점을 검증하지 못했다. 실제 변환의 정수 반올림까지 일치시키면 거의 모든 성분에 보정이 필요할 수 있다. 센서 좌표계 직접 투영 연구와 대조하고 실제 전처리를 재현해 보정 밀도와 추가 메모리를 보고하라.",
+      "strategy": "이상화한 가정을 하나씩 제거해 성립 범위와 손익분기점을 검증하라."
+    },
+    "r1/s3/idea-judge.json": {
+      "N": 47,
+      "S": 79,
+      "F": 45,
+      "V": 86,
+      "critique": "모의 정수 행렬에서 두 투영이 정확히 일치하지만 최악의 경우 48개 중 곱누산 한 번만 줄어든다. 포화 검출과 전송 비용이 이를 넘을 수 있다. 색차 공유를 이용하는 직접 투영과의 차이를 밝히고, 실제 리사이즈·반올림을 포함한 입력에서 패치별 보정 비용의 상위 꼬리를 확인하라.",
+      "strategy": "가장 가까운 기준선과 같은 경계에서 모든 부대 비용을 포함해 비교하라."
+    },
+    "r2/s1/idea-judge.json": {
+      "N": 55,
+      "S": 80,
+      "F": 43,
+      "V": 81,
+      "critique": "정수 변환 뒤의 최빈값을 이용해 반올림 문제를 피했고 논리적 바이트 역전도 관측했다. 다만 차이 자체가 ±255라 8비트 부호 입력에 맞지 않으며 가중치를 ±31로 제한했다. 동일 정밀도의 실제 가중치로 입력 확장과 최빈값 산출까지 세고 직접 투영 방식과 비교하라.",
+      "strategy": "대안 사이의 표현 정밀도와 데이터 이동 경계를 일치시킨 뒤 손익을 검증하라."
+    },
+    "r2/s2/idea-judge.json": {
+      "N": 33,
+      "S": 84,
+      "F": 57,
+      "V": 0,
+      "critique": "값 행렬의 접근을 바꿨지만 여전히 호출 거부로 결과가 없다. 최종 층 의존성은 타당하나 일반적인 출력 역추적과의 차이가 작다. 사용자 정의 보조 함수와 수학 함수의 허용 여부를 각각 확인한 뒤 같은 입력으로 기준선을 다시 실행하라.",
+      "strategy": "가장 작은 재현 사례로 실행 실패의 원인을 분리한 뒤 비교 실험을 확장하라."
+    },
+    "r2/s3/idea-judge.json": {
+      "N": 63,
+      "S": 81,
+      "F": 39,
+      "V": 79,
+      "critique": "직접 희소 합과 정수 누산 결과가 일치하며 급변 시 손실도 드러났다. 다만 대부분의 입력은 점수 일부만 바꾸도록 설계돼 실제 질의 간 유사성을 뒷받침하지 않는다. 재귀적 주의 튜토리얼보다는 차분 행렬곱 원 논문과 비교하고, 실제 머리별 변화율과 행 직렬화 비용을 확인하라.",
+      "strategy": "유리한 입력 구조를 직접 가정하지 말고 독립 자료에서 그 빈도와 실패 조건을 검증하라."
+    },
+    "r3/s1/idea-judge.json": {
+      "N": 61,
+      "S": 82,
+      "F": 38,
+      "V": 76,
+      "critique": "독립 질의에서 동일한 열을 묶는 합의 등가성은 확인됐다. 최악의 이득은 0.32% 미만으로 키 묶기와 사전 연산의 단가에 민감하다. 실제 확률 정밀도에서 열 중복률과 누산 폭을 기록하고, 같은 계수별로 행마다 따로 합산하는 기준선 및 관련 원 논문과 비교하라.",
+      "strategy": "경쟁 대안을 직접 구현하고 비용 가정의 변화에 따라 결론이 뒤집히는 범위를 보고하라."
+    },
+    "r3/s2/idea-judge.json": {
+      "N": 51,
+      "S": 81,
+      "F": 37,
+      "V": 77,
+      "critique": "정수 등가성과 논리적 표 크기는 일관된다. 코드는 열 합을 즉석에서 구하고 10비트 표 해제나 주소 부호화를 재현하지 않아 바이트 이득은 저장 형식 가정에 달려 있다. 실제 표를 만들어 접근 순서대로 읽고, 정렬을 반영한 크기를 직접 투영 및 최빈값 방식과 비교하라. 인용한 배포 연구만으로 차분 방식의 독창성을 판단하기 어렵다.",
+      "strategy": "저장 형식과 접근 순서를 재현한 구현에서 추정 비용과 실제 접근량을 대조하라."
+    },
+    "r3/s3/idea-judge.json": {
+      "N": 34,
+      "S": 81,
+      "F": 56,
+      "V": 49,
+      "critique": "두 단계의 자기주의에서 출력 일치는 확인됐다. 그러나 대조군은 마지막 투영을 모든 행에 적용한 뒤 결과를 잘라 명시한 투영 절단 대조군과 다르다. 교차주의와 별도 행동 투영도 없다. 같은 행만 최종 투영하는 기준선을 구현하고 실제 층수와 갱신 수에서 절감 상한을 제시하라. 선행 비교에는 출력 역추적도 필요하다.",
+      "strategy": "주장한 비교군과 코드의 연산 경계를 대조한 뒤 개별 변경의 순효과를 분리하라."
+    }
+  },
+  "expected": {
+    "r1/s1": [
+      "7367b71273370903e5876251ea7f7894abe4e084ac15f6eff16bd4d60fa2e9d3",
+      null,
+      "c1-1",
+      "collision"
+    ],
+    "r1/s2": [
+      "bdb206ec073b2f2d7e249f8ea1a9dfcc1e12e725cfc4c55845a40acff5fe72b2",
+      null,
+      "c1-1",
+      "founded"
+    ],
+    "r1/s3": [
+      "6b6e7c1a11f92e4b6aa2640c513844eff3b82257b6f05988d6e0650c4b656627",
+      null,
+      "c1-1",
+      "collision"
+    ],
+    "r2/s1": [
+      "b43d5b4817b63886223b9d853e8ee3d3cad3e0d6b0be54dacbfd37a24b1058a0",
+      "r1/s2",
+      "c1-1",
+      "improved"
+    ],
+    "r2/s2": [
+      "3816f63a1b883e7739d9192d11a528901c4bad67515784f06918ea68f5dd973d",
+      null,
+      "c2-1",
+      "invalid"
+    ],
+    "r2/s3": [
+      "85382a26b2405e2a6217b40f606c8ce6305237b1cc9e5073042aa9546ee66141",
+      null,
+      "c2-2",
+      "founded"
+    ],
+    "r3/s1": [
+      "0e296d5c380734969420a6d8ee3a25e8ed382162a31b6419e8dc0a905e16d8c2",
+      "r2/s3",
+      "c3-1",
+      "founded"
+    ],
+    "r3/s2": [
+      "a742aecc6896664674f59d25c0cd2d39f48600de6377f06f1577872889c08335",
+      "r2/s1",
+      "c1-1",
+      "retained-parent"
+    ],
+    "r3/s3": [
+      "2b1a776a2498eeaba0a50abcc4cd171bd18652f8e833456537dec3ae81b917c1",
+      null,
+      "c3-2",
+      "founded"
+    ]
+  },
+  "metrics": [
+    {
+      "round": 1,
+      "coverage": 1,
+      "qd_score": 64.6433,
+      "qualified": 0,
+      "targets": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "round": 2,
+      "coverage": 2,
+      "qd_score": 135.5126,
+      "qualified": 0,
+      "targets": [
+        "c1-1",
+        null,
+        null
+      ]
+    },
+    {
+      "round": 3,
+      "coverage": 4,
+      "qd_score": 259.0581,
+      "qualified": 0,
+      "targets": [
+        "c2-2",
+        "c1-1",
+        null
+      ]
+    }
+  ],
+  "shortlist": {}
+}
