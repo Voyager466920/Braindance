@@ -1,0 +1,14 @@
+{
+ "subject":"Premover-style instruction streaming into a mobile HTP flow VLA (SmolVLA or pi0.5)",
+ "objective":"Reduce TOTAL action-expert denoising evaluations including prefix probes, failed speculation and fallback for first-chunk inference, relative to a ten-evaluation Euler policy. Also reduce calls after instruction end. No physical action before full instruction.",
+ "requirements":{
+ "prefix":"Use only available instruction prefix during input, then final semantics. Handle late changes. Simply hiding steps or caching a previous chunk is insufficient.",
+ "quality":"Use identical observation and initial noise. State quality control, rejection on ambiguity, measured proxy boundary and real-system test.",
+ "hardware":"One static HTP graph at a time, no HMX/HVX/DMA concurrency. Account for graph shapes, host work and state traffic."
+ },
+ "counterfactuals":{
+ "npu":"Why would flexible GPU scheduling materially change the advantage?",
+ "vla":"Why does this need a conditioned action flow rather than a text Transformer?",
+ "input":"What mechanism is lost if the partial instruction stream is withheld?"
+ }
+}

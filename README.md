@@ -1,5 +1,7 @@
 # Braindance
 
+**v0.15** · [세 연구자의 탐색 전략 진화와 Premover 실험](COUNCIL.md)
+
 **v0.14** · [연구 전제 설정](SCOPE.md) · [NPU VLA 예제](npu_vla.json) · [오디오 예제](audio_contract.json)
 
 연구 아이디어를 제안하고, 별도 에이전트가 만든 반례로 검증하며, 후속 실험에서 유용했던 조상 아이디어를 다시 사용하는 연구 자동화 CLI다. [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) 스킬과 [Darwin Gödel Machine](https://arxiv.org/abs/2505.22954)의 아이디어를 활용한다.
@@ -32,6 +34,7 @@ braindance skills
 | 계약 변경, 독립 반례, 조상 보상 | `braindance evolve` | [v0.12 실험](EVOLVE.md) |
 | 독립 탐색과 문제·평가법 생성 | `braindance explore` | [v0.13 실험](EXPLORE.md) |
 | 고정 전제 안에서 연구 탐색 | `braindance explore --contract` | [v0.14 제약 설정과 결과](SCOPE.md) |
+| 세 연구자의 독립 전략 진화 | `braindance council` | [v0.15 실험](COUNCIL.md) |
 
 ## 저장소 구조
 

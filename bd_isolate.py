@@ -100,7 +100,57 @@ def program(source, experiment=False):
     return env
 
 
+def velocity(x, t, c):
+    if not (
+        0 <= t <= 1.000001
+        and len(x) == len(c) == 3
+        and all(type(s) in (float, int) and abs(s) < 100 for s in [*x, *c])
+    ):
+        raise ValueError("Invalid flow argument")
+    return [
+        1.6 * (c[i] - x[i])
+        + 0.32 * math.sin(4 * t + c[i] + x[(i + 1) % 3])
+        + 0.27 * math.tanh(3 * (x[(i + 2) % 3] - x[i]) + 2 * t * c[i])
+        for i in range(3)
+    ]
+
+
+def solve_case(source, case):
+    p, z, g, b = case
+    x = list(z)
+    for j in range(10):
+        x = [a + 0.1 * v for a, v in zip(x, velocity(x, j / 10, g))]
+    calls = 0
+
+    def flow(y, t, c):
+        nonlocal calls
+        calls += 1
+        if calls > 22:
+            raise ValueError("Too many evaluations")
+        return velocity(y, t, c)
+
+    BUILTINS["flow"] = flow
+    env = program(source, experiment=True)
+    cache = env["sample"](p[:], z[:], b)
+    pre = calls
+    if pre > b:
+        raise ValueError("Exceeded prefix budget")
+    packed = json.dumps(cache, allow_nan=False)
+    if len(packed) > 32768:
+        raise ValueError("Excess state")
+    out = env["finish"](cache, p[:], z[:], g[:])
+    if (
+        not isinstance(out, list)
+        or len(out) != 3
+        or not all(type(v) in (float, int) and abs(v) < 100 for v in out)
+    ):
+        raise ValueError("Invalid action")
+    return [pre, calls - pre, max(abs(v - y) for v, y in zip(x, out)), len(packed)]
+
+
 def run(data):
+    if data["op"] == "stream":
+        return [solve_case(data["agent"]["source"], case) for case in data["cases"]]
     agent = data["agent"]
     if data["op"] in ("paired", "ablate"):
         # Separate namespaces, fresh inputs. The host owns reference, timer and order.
