@@ -336,6 +336,18 @@ def main():
     p.add_argument("--generations", type=int, default=3)
     p.add_argument("--capacity", type=int, default=12)
     p.add_argument("--panel", type=int, default=5)
+    p.add_argument("--experiment", help="vla or trusted operator JSON specification")
+    p.add_argument(
+        "--confirm",
+        action="store_true",
+        help="Recheck eligible plans on an independent input after search",
+    )
+    p.add_argument(
+        "--inspect-proxy",
+        action="store_true",
+        help="Send built-in CPU evaluator source to authors and reviewers for mechanism verification",
+    )
+    p.add_argument("--replicates", type=int, default=40)
     p.add_argument("--exchange", action="store_true")
     p.add_argument("--engine", choices=["local", "claude"], default="local")
     p.add_argument(
@@ -351,6 +363,12 @@ def main():
         a.run.mkdir(exist_ok=True, parents=True)
         with (a.run / ".lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if a.experiment:
+                from bd_lab import search
+
+                if a.replicates < 20:
+                    p.error("Need at least 20 timed samples")
+                return search(a)
             run(a)
     except (ValueError, KeyError, OSError, RuntimeError) as e:
         sys.exit(str(e))
