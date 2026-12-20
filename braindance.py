@@ -91,10 +91,19 @@ def inspect_code(session, topic, files):
 
 def propose(session, policy, brief, history, code, logs, survey_only=False):
     def ask(stage, **kw):
-        return session.ask(stage, dict(brief=brief, **kw), policy.get(stage, ""))
+        return session.ask(
+            stage,
+            dict(brief={k: v for k, v in brief.items() if k != "agent"}, **kw),
+            policy.get(stage, ""),
+        )
 
     def search(q):
-        return collect(q, session.s, session.checkpoint, session.remaining)
+        docs = collect(q, session.s, session.checkpoint, session.remaining)
+        if docs and "agent" in brief:
+            from bd_dgm import rank_for_research
+
+            return rank_for_research(brief["agent"], brief["topic"], docs)
+        return docs
 
     q = queries(ask("landscape")["queries"])[:3]
     initial = search(q)
@@ -117,7 +126,12 @@ def propose(session, policy, brief, history, code, logs, survey_only=False):
     plan = ask("plan", proposal=idea, novelty=n, code=code)
     original = plan
     critique = None
-    if policy["critique"]:
+    if "agent" in brief:
+        from bd_dgm import council
+
+        critique = council(brief["agent"], ask, idea, papers)
+        plan = ask("revise", proposal=idea, novelty=n, plan=plan, objection=critique)
+    elif policy["critique"]:
         critique = ask("challenge", proposal=idea, novelty=n, plan=plan, code=code)
         plan = ask("revise", proposal=idea, novelty=n, plan=plan, objection=critique)
     v = ask("validate", proposal=idea, plan=plan, code=code, pilot_logs=logs)
@@ -297,6 +311,10 @@ def numbered(paths):
 def main():
     from bd_skills import SKILLS
 
+    if sys.argv[1:2] == ["dgm"]:
+        from bd_dgm import main as evolve_code
+
+        return evolve_code()
     command = "overnight"
     if len(sys.argv) > 1:
         aliases = {
@@ -343,9 +361,12 @@ def main():
             sys.argv.extend(["--candidates", "1"])
     ap = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Commands: discover, overnight, novelty-check, deep-research, adversarial-review, idea-validation, code-review, skills, status, doctor",
+        epilog="Commands: dgm, discover, overnight, novelty-check, deep-research, adversarial-review, idea-validation, code-review, skills, status, doctor",
     )
     ap.add_argument("topic")
+    ap.add_argument(
+        "--agent", type=Path, help="DGM champion.json for live retrieval and council"
+    )
     ap.add_argument("--idea", default="")
     ap.add_argument(
         "--run", help="Persistent run name (default: command plus topic hash)"
@@ -383,6 +404,10 @@ def main():
     session = Session(root, a.calls, a.hours)
     files, logs = numbered(a.code), numbered(a.logs)
     brief = dict(topic=a.topic, fixed_idea=a.idea)
+    if a.agent:
+        from bd_dgm import check
+
+        brief["agent"] = check(json.loads(a.agent.read_text()))
     fingerprint = digest([brief, files, logs, a.seed, a.width, a.code_only, command])
     require(
         session.s.setdefault("job", fingerprint) == fingerprint,
