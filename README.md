@@ -1,5 +1,7 @@
 # Braindance
 
+**v0.17** · [필수 특성 선발, 적대적 검증과 Premover 4개 방식 비교](STRICT.md)
+
 **v0.16** · [연구 대상의 고유 특성 검증과 3개 방식 비교](TRAITS.md)
 
 **v0.15** · [세 연구자의 탐색 전략 진화와 Premover 실험](COUNCIL.md)
@@ -38,7 +40,7 @@ braindance skills
 | 고정 전제 안에서 연구 탐색 | `braindance explore --contract` | [v0.14 제약 설정과 결과](SCOPE.md) |
 | 세 연구자의 독립 전략 진화 | `braindance council` | [v0.15 실험](COUNCIL.md) |
 | 주제별 특성 발견과 제거 실험 | `braindance explore --traits` | [특성 검증](TRAITS.md) |
-| Premover 공통 조건 비교 | `braindance specialize` | [대조 실험](TRAITS.md) |
+| Premover 필수 조건과 대조 실험 | `braindance specialize` | [4개 방식 비교](STRICT.md) |
 
 ## 저장소 구조
 

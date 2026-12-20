@@ -2,6 +2,7 @@
 
 import ast
 import ctypes as C
+from functools import lru_cache
 import json
 import math
 import resource
@@ -70,7 +71,8 @@ def restrict():
         raise RuntimeError("Filter failed")
 
 
-def program(source, experiment=False):
+@lru_cache(maxsize=1)
+def checked_code(source, experiment):
     tree = ast.parse(source)
     funcs = {x.name for x in tree.body if isinstance(x, ast.FunctionDef)}
     if experiment:
@@ -95,8 +97,14 @@ def program(source, experiment=False):
             and (x.func.id in funcs or x.func.id in BUILTINS)
         ):
             raise ValueError("Forbidden call")
+    return compile(tree, "candidate.py", "exec")
+
+
+def program(source, experiment=False):
+    # Cache only validated bytecode inside this single-use worker.
+    code = checked_code(source, experiment)
     env = {"__builtins__": BUILTINS.copy()}
-    exec(compile(tree, "candidate.py", "exec"), env)
+    exec(code, env)
     return env
 
 

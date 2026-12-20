@@ -11,7 +11,7 @@
 ## Premover 비교
 
 ```bash
-braindance specialize --task premover.txt --contract premover.json \
+braindance specialize --legacy --task premover.txt --contract premover.json \
   --papers premover_papers.json --rounds 10 --run runs/comparison
 ```
 

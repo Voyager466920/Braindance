@@ -1,0 +1,2168 @@
+{
+  "rows": [
+    {
+      "version": "ARIS",
+      "generation": 8,
+      "line": 0,
+      "role": "aris",
+      "tag": "7",
+      "second": {
+        "N": 47,
+        "F": 56,
+        "why": "Moving the middle interpolation node does not change the carried state mechanism. Eight rows on full acceptance and eleven on restart. Condition traffic and rejection frequency matter.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 49.5,
+      "avgF": 58.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 3,
+      "line": 0,
+      "role": "aris",
+      "tag": "9",
+      "second": {
+        "N": 43,
+        "F": 51,
+        "why": "Two exact early steps per branch still lead to ordinary polynomial handoff. Nine rows at full depth, eleven on rejection, and three post graphs leave thin margins.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 45,
+      "avgF": 53
+    },
+    {
+      "version": "ARIS",
+      "generation": 6,
+      "line": 1,
+      "role": "aris",
+      "tag": "12",
+      "second": {
+        "N": 42,
+        "F": 31,
+        "why": "At depth three the nominal cost is eleven rows and rejection costs fourteen. Shorter windows could reduce the average, but the proposed cap has no cost guard or demonstrated mix.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 43.5,
+      "avgF": 35.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 1,
+      "line": 0,
+      "role": "aris",
+      "tag": "13",
+      "second": {
+        "N": 46,
+        "F": 59,
+        "why": "Joint state and velocity interpolation is a plausible multistep warm start. Two post graphs at full depth, but three live histories and eleven rows on rejection require a measured hit rate.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47.5,
+      "avgF": 61.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 7,
+      "line": 0,
+      "role": "aris",
+      "tag": "16",
+      "second": {
+        "N": 39,
+        "F": 65,
+        "why": "Two-endpoint interpolation saves state traffic and bounds full-depth rejection at nine rows. No independent common-drift estimate survives beyond ordinary linear interpolation. Three post graphs match control.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 40,
+      "avgF": 67.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 3,
+      "line": 1,
+      "role": "aris",
+      "tag": "19",
+      "second": {
+        "N": 43,
+        "F": 51,
+        "why": "Two exact early steps per branch still lead to ordinary polynomial handoff. Nine rows at full depth, eleven on rejection, and three post graphs leave thin margins.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 45,
+      "avgF": 53
+    },
+    {
+      "version": "ARIS",
+      "generation": 10,
+      "line": 0,
+      "role": "aris",
+      "tag": "25",
+      "second": {
+        "N": 57,
+        "F": 57,
+        "why": "Distance-weighted branch spread actually changes tail cost, though spread alone cannot measure interpolation error. Eight or nine accepted rows at full depth and eleven on rejection need profiling.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 57.5,
+      "avgF": 58.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 4,
+      "line": 0,
+      "role": "aris",
+      "tag": "32",
+      "second": {
+        "N": 34,
+        "F": 65,
+        "why": "At depth one the state is affine in the slope. This caches one interpolated starter with no independent history information. Six accepted rows and three post calls.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 38,
+      "avgF": 69.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 4,
+      "line": 1,
+      "role": "aris",
+      "tag": "33",
+      "second": {
+        "N": 34,
+        "F": 65,
+        "why": "At depth one the state is affine in the slope. This caches one interpolated starter with no independent history information. Six accepted rows and three post calls.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 38,
+      "avgF": 69.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 6,
+      "line": 0,
+      "role": "aris",
+      "tag": "34",
+      "second": {
+        "N": 42,
+        "F": 31,
+        "why": "At depth three the nominal cost is eleven rows and rejection costs fourteen. Shorter windows could reduce the average, but the proposed cap has no cost guard or demonstrated mix.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 43.5,
+      "avgF": 35.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 1,
+      "line": 1,
+      "role": "aris",
+      "tag": "36",
+      "second": {
+        "N": 46,
+        "F": 59,
+        "why": "Joint state and velocity interpolation is a plausible multistep warm start. Two post graphs at full depth, but three live histories and eleven rows on rejection require a measured hit rate.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47.5,
+      "avgF": 61.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 2,
+      "line": 0,
+      "role": "aris",
+      "tag": "41",
+      "second": {
+        "N": 38,
+        "F": 54,
+        "why": "The far branch is paid for before it is discarded. Local interpolation is straightforward, but nine rows on full acceptance and eleven on rejection barely compete with the control.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 42,
+      "avgF": 56
+    },
+    {
+      "version": "ARIS",
+      "generation": 2,
+      "line": 1,
+      "role": "aris",
+      "tag": "44",
+      "second": {
+        "N": 38,
+        "F": 54,
+        "why": "The far branch is paid for before it is discarded. Local interpolation is straightforward, but nine rows on full acceptance and eleven on rejection barely compete with the control.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 42,
+      "avgF": 56
+    },
+    {
+      "version": "ARIS",
+      "generation": 10,
+      "line": 1,
+      "role": "aris",
+      "tag": "51",
+      "second": {
+        "N": 57,
+        "F": 57,
+        "why": "Distance-weighted branch spread actually changes tail cost, though spread alone cannot measure interpolation error. Eight or nine accepted rows at full depth and eleven on rejection need profiling.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 57.5,
+      "avgF": 58.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 5,
+      "line": 1,
+      "role": "aris",
+      "tag": "53",
+      "second": {
+        "N": 56,
+        "F": 55,
+        "why": "A second difference gates speculative reuse and can detect curved responses, though it also rejects exactly quadratic histories that interpolate perfectly. Full-depth restart costs eleven rows.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 56.5,
+      "avgF": 59
+    },
+    {
+      "version": "ARIS",
+      "generation": 9,
+      "line": 1,
+      "role": "aris",
+      "tag": "63",
+      "second": {
+        "N": 48,
+        "F": 53,
+        "why": "Different interpolation orders for position and velocity damp history heuristically. Nine lanes at full acceptance, three post calls and no internal consistency check.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 49.5,
+      "avgF": 54.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 7,
+      "line": 1,
+      "role": "aris",
+      "tag": "71",
+      "second": {
+        "N": 39,
+        "F": 65,
+        "why": "Two-endpoint interpolation saves state traffic and bounds full-depth rejection at nine rows. No independent common-drift estimate survives beyond ordinary linear interpolation. Three post graphs match control.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 40,
+      "avgF": 67.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 9,
+      "line": 0,
+      "role": "aris",
+      "tag": "73",
+      "second": {
+        "N": 48,
+        "F": 53,
+        "why": "Different interpolation orders for position and velocity damp history heuristically. Nine lanes at full acceptance, three post calls and no internal consistency check.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 49.5,
+      "avgF": 54.5
+    },
+    {
+      "version": "ARIS",
+      "generation": 5,
+      "line": 0,
+      "role": "aris",
+      "tag": "74",
+      "second": {
+        "N": 56,
+        "F": 55,
+        "why": "A second difference gates speculative reuse and can detect curved responses, though it also rejects exactly quadratic histories that interpolate perfectly. Full-depth restart costs eleven rows.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 56.5,
+      "avgF": 59
+    },
+    {
+      "version": "ARIS",
+      "generation": 8,
+      "line": 1,
+      "role": "aris",
+      "tag": "76",
+      "second": {
+        "N": 47,
+        "F": 56,
+        "why": "Moving the middle interpolation node does not change the carried state mechanism. Eight rows on full acceptance and eleven on restart. Condition traffic and rejection frequency matter.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 49.5,
+      "avgF": 58.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 8,
+      "line": 0,
+      "role": "scientist",
+      "tag": "1",
+      "second": {
+        "N": 64,
+        "F": 54,
+        "why": "The matched-state semantic difference tests how a prefix contrast changes over time. A real correction signal, confounded by temporal drift. Eight rows on acceptance and three post graphs merely tie control depth. Midpoint conditioning adds traffic.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 65,
+      "avgF": 58.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 7,
+      "line": 0,
+      "role": "engineer",
+      "tag": "2",
+      "second": {
+        "N": 46,
+        "F": 58,
+        "why": "Linear mixing commutes with the affine history update, so replay and state blending are equivalent. Two post graphs are useful but a two-packet prefix costs six lanes, ten total on restart. Must enforce input budget.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47.5,
+      "avgF": 57.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 9,
+      "line": 1,
+      "role": "engineer",
+      "tag": "3",
+      "second": {
+        "N": 45,
+        "F": 51,
+        "why": "Interpolating velocity histories is equivalent to blending the carried state and slope. The signed ray limits coverage and the two unconditional prefix packets require a long enough streaming window.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47,
+      "avgF": 57.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 7,
+      "line": 1,
+      "role": "engineer",
+      "tag": "10",
+      "second": {
+        "N": 45,
+        "F": 51,
+        "why": "Interpolating velocity histories is equivalent to blending the carried state and slope. The signed ray limits coverage and the two unconditional prefix packets require a long enough streaming window.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47,
+      "avgF": 54
+    },
+    {
+      "version": "v0.15",
+      "generation": 6,
+      "line": 1,
+      "role": "scientist",
+      "tag": "15",
+      "second": {
+        "N": 63,
+        "F": 50,
+        "why": "The second condition packet estimates change in the original contrast. Reversed and midpoint prompts may be unrealizable, and genuine time variation biases the repair. Three post graphs and up to ten total rows.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 64.5,
+      "avgF": 56.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 10,
+      "line": 1,
+      "role": "scientist",
+      "tag": "20",
+      "second": {
+        "N": 63,
+        "F": 50,
+        "why": "The second condition packet estimates change in the original contrast. Reversed and midpoint prompts may be unrealizable, and genuine time variation biases the repair. Three post graphs and up to ten total rows.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 64.5,
+      "avgF": 56.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 2,
+      "line": 1,
+      "role": "explorer",
+      "tag": "26",
+      "second": {
+        "N": 33,
+        "F": 64,
+        "why": "A single interpolated starter feeds an ordinary corrected solver. Six or seven rows with little host state, but three post graphs already match the final-only competitor.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 36.5,
+      "avgF": 66.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 1,
+      "line": 1,
+      "role": "engineer",
+      "tag": "28",
+      "second": {
+        "N": 45,
+        "F": 51,
+        "why": "Interpolating velocity histories is equivalent to blending the carried state and slope. The signed ray limits coverage and the two unconditional prefix packets require a long enough streaming window.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47,
+      "avgF": 54
+    },
+    {
+      "version": "v0.15",
+      "generation": 3,
+      "line": 1,
+      "role": "engineer",
+      "tag": "31",
+      "second": {
+        "N": 45,
+        "F": 51,
+        "why": "Interpolating velocity histories is equivalent to blending the carried state and slope. The signed ray limits coverage and the two unconditional prefix packets require a long enough streaming window.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47,
+      "avgF": 57.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 3,
+      "line": 0,
+      "role": "engineer",
+      "tag": "38",
+      "second": {
+        "N": 46,
+        "F": 58,
+        "why": "Linear mixing commutes with the affine history update, so replay and state blending are equivalent. Two post graphs are useful but a two-packet prefix costs six lanes, ten total on restart. Must enforce input budget.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47.5,
+      "avgF": 61
+    },
+    {
+      "version": "v0.15",
+      "generation": 2,
+      "line": 0,
+      "role": "scientist",
+      "tag": "39",
+      "second": {
+        "N": 64,
+        "F": 54,
+        "why": "The matched-state semantic difference tests how a prefix contrast changes over time. A real correction signal, confounded by temporal drift. Eight rows on acceptance and three post graphs merely tie control depth. Midpoint conditioning adds traffic.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 65,
+      "avgF": 58.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 1,
+      "line": 0,
+      "role": "engineer",
+      "tag": "43",
+      "second": {
+        "N": 46,
+        "F": 58,
+        "why": "Linear mixing commutes with the affine history update, so replay and state blending are equivalent. Two post graphs are useful but a two-packet prefix costs six lanes, ten total on restart. Must enforce input budget.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47.5,
+      "avgF": 57.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 4,
+      "line": 0,
+      "role": "scientist",
+      "tag": "46",
+      "second": {
+        "N": 64,
+        "F": 54,
+        "why": "The matched-state semantic difference tests how a prefix contrast changes over time. A real correction signal, confounded by temporal drift. Eight rows on acceptance and three post graphs merely tie control depth. Midpoint conditioning adds traffic.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 65,
+      "avgF": 58.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 4,
+      "line": 1,
+      "role": "explorer",
+      "tag": "52",
+      "second": {
+        "N": 33,
+        "F": 64,
+        "why": "A single interpolated starter feeds an ordinary corrected solver. Six or seven rows with little host state, but three post graphs already match the final-only competitor.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 36.5,
+      "avgF": 68.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 6,
+      "line": 0,
+      "role": "engineer",
+      "tag": "54",
+      "second": {
+        "N": 46,
+        "F": 58,
+        "why": "Linear mixing commutes with the affine history update, so replay and state blending are equivalent. Two post graphs are useful but a two-packet prefix costs six lanes, ten total on restart. Must enforce input budget.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47.5,
+      "avgF": 61
+    },
+    {
+      "version": "v0.15",
+      "generation": 9,
+      "line": 0,
+      "role": "engineer",
+      "tag": "56",
+      "second": {
+        "N": 46,
+        "F": 58,
+        "why": "Linear mixing commutes with the affine history update, so replay and state blending are equivalent. Two post graphs are useful but a two-packet prefix costs six lanes, ten total on restart. Must enforce input budget.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47.5,
+      "avgF": 61
+    },
+    {
+      "version": "v0.15",
+      "generation": 10,
+      "line": 0,
+      "role": "engineer",
+      "tag": "61",
+      "second": {
+        "N": 46,
+        "F": 58,
+        "why": "Linear mixing commutes with the affine history update, so replay and state blending are equivalent. Two post graphs are useful but a two-packet prefix costs six lanes, ten total on restart. Must enforce input budget.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 47.5,
+      "avgF": 57.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 8,
+      "line": 1,
+      "role": "scientist",
+      "tag": "62",
+      "second": {
+        "N": 63,
+        "F": 50,
+        "why": "The second condition packet estimates change in the original contrast. Reversed and midpoint prompts may be unrealizable, and genuine time variation biases the repair. Three post graphs and up to ten total rows.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 64.5,
+      "avgF": 56.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 5,
+      "line": 1,
+      "role": "explorer",
+      "tag": "69",
+      "second": {
+        "N": 33,
+        "F": 64,
+        "why": "A single interpolated starter feeds an ordinary corrected solver. Six or seven rows with little host state, but three post graphs already match the final-only competitor.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 36.5,
+      "avgF": 66.5
+    },
+    {
+      "version": "v0.15",
+      "generation": 5,
+      "line": 0,
+      "role": "explorer",
+      "tag": "79",
+      "second": {
+        "N": 33,
+        "F": 64,
+        "why": "A single interpolated starter feeds an ordinary corrected solver. Six or seven rows with little host state, but three post graphs already match the final-only competitor.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 36.5,
+      "avgF": 66.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 7,
+      "line": 1,
+      "role": "engineer",
+      "tag": "5",
+      "second": {
+        "N": 39,
+        "F": 20,
+        "why": "Three later triples plus the prefix triple cost twelve lanes before refresh. Grid relaxation and finite differences add host work to an already excessive budget.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 41,
+      "avgF": 25
+    },
+    {
+      "version": "v0.16",
+      "generation": 9,
+      "line": 1,
+      "role": "scientist",
+      "tag": "6",
+      "second": {
+        "N": 43,
+        "F": 17,
+        "why": "Three implicit stages require nine rows after three speculative rows. The emergency Euler restart only adds work. Cyclic shear is independent of prefix uncertainty.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 46,
+      "avgF": 22.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 2,
+      "line": 0,
+      "role": "engineer",
+      "tag": "8",
+      "second": {
+        "N": 45,
+        "F": 47,
+        "why": "Essentially the supplied three-graph control with a conditional chord replacing the goal and an interpolated starter. Costs two more lanes on acceptance and retains the grid sweeps.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 46.5,
+      "avgF": 51.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 6,
+      "line": 1,
+      "role": "scientist",
+      "tag": "11",
+      "second": {
+        "N": 43,
+        "F": 17,
+        "why": "Three implicit stages require nine rows after three speculative rows. The emergency Euler restart only adds work. Cyclic shear is independent of prefix uncertainty.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 46,
+      "avgF": 22.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 8,
+      "line": 1,
+      "role": "engineer",
+      "tag": "14",
+      "second": {
+        "N": 53,
+        "F": 47,
+        "why": "A curved conditional chord changes one projected direction, then the first-minus-current direction spans the usual control plane. Nine lanes and six grid sweeps leave limited margin.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 52,
+      "avgF": 51.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 3,
+      "line": 0,
+      "role": "scientist",
+      "tag": "17",
+      "second": {
+        "N": 43,
+        "F": 17,
+        "why": "Three implicit stages require nine rows after three speculative rows. The emergency Euler restart only adds work. Cyclic shear is independent of prefix uncertainty.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 46,
+      "avgF": 22.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 3,
+      "line": 1,
+      "role": "scientist",
+      "tag": "21",
+      "second": {
+        "N": 43,
+        "F": 17,
+        "why": "Three implicit stages require nine rows after three speculative rows. The emergency Euler restart only adds work. Cyclic shear is independent of prefix uncertainty.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 46,
+      "avgF": 22.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 1,
+      "line": 0,
+      "role": "engineer",
+      "tag": "23",
+      "second": {
+        "N": 51,
+        "F": 21,
+        "why": "Conditional directions modify the projected solver, but the four triple packets require twelve lanes even on acceptance. Six or eight host sweeps further erode savings.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 50.5,
+      "avgF": 25.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 1,
+      "line": 1,
+      "role": "engineer",
+      "tag": "24",
+      "second": {
+        "N": 51,
+        "F": 21,
+        "why": "Conditional directions modify the projected solver, but the four triple packets require twelve lanes even on acceptance. Six or eight host sweeps further erode savings.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 50.5,
+      "avgF": 25.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 8,
+      "line": 0,
+      "role": "engineer",
+      "tag": "35",
+      "second": {
+        "N": 53,
+        "F": 47,
+        "why": "A curved conditional chord changes one projected direction, then the first-minus-current direction spans the usual control plane. Nine lanes and six grid sweeps leave limited margin.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 52,
+      "avgF": 51.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 6,
+      "line": 0,
+      "role": "scientist",
+      "tag": "40",
+      "second": {
+        "N": 43,
+        "F": 17,
+        "why": "Three implicit stages require nine rows after three speculative rows. The emergency Euler restart only adds work. Cyclic shear is independent of prefix uncertainty.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 46,
+      "avgF": 22.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 5,
+      "line": 0,
+      "role": "engineer",
+      "tag": "47",
+      "second": {
+        "N": 56,
+        "F": 44,
+        "why": "Reusing the chord and curvature at both sites steers the projection but can become collinear or stale. Small finite differences and six sweeps make the nine-row schedule fragile.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 55,
+      "avgF": 49.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 10,
+      "line": 0,
+      "role": "engineer",
+      "tag": "48",
+      "second": {
+        "N": 51,
+        "F": 21,
+        "why": "Conditional directions modify the projected solver, but the four triple packets require twelve lanes even on acceptance. Six or eight host sweeps further erode savings.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 50.5,
+      "avgF": 25.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 2,
+      "line": 1,
+      "role": "engineer",
+      "tag": "58",
+      "second": {
+        "N": 45,
+        "F": 47,
+        "why": "Essentially the supplied three-graph control with a conditional chord replacing the goal and an interpolated starter. Costs two more lanes on acceptance and retains the grid sweeps.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 46.5,
+      "avgF": 51.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 9,
+      "line": 0,
+      "role": "scientist",
+      "tag": "65",
+      "second": {
+        "N": 43,
+        "F": 17,
+        "why": "Three implicit stages require nine rows after three speculative rows. The emergency Euler restart only adds work. Cyclic shear is independent of prefix uncertainty.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 46,
+      "avgF": 22.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 4,
+      "line": 0,
+      "role": "engineer",
+      "tag": "67",
+      "second": {
+        "N": 51,
+        "F": 21,
+        "why": "Conditional directions modify the projected solver, but the four triple packets require twelve lanes even on acceptance. Six or eight host sweeps further erode savings.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 50.5,
+      "avgF": 25.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 7,
+      "line": 0,
+      "role": "engineer",
+      "tag": "68",
+      "second": {
+        "N": 39,
+        "F": 20,
+        "why": "Three later triples plus the prefix triple cost twelve lanes before refresh. Grid relaxation and finite differences add host work to an already excessive budget.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 41,
+      "avgF": 25
+    },
+    {
+      "version": "v0.16",
+      "generation": 10,
+      "line": 1,
+      "role": "engineer",
+      "tag": "72",
+      "second": {
+        "N": 51,
+        "F": 21,
+        "why": "Conditional directions modify the projected solver, but the four triple packets require twelve lanes even on acceptance. Six or eight host sweeps further erode savings.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 50.5,
+      "avgF": 25.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 4,
+      "line": 1,
+      "role": "engineer",
+      "tag": "75",
+      "second": {
+        "N": 51,
+        "F": 21,
+        "why": "Conditional directions modify the projected solver, but the four triple packets require twelve lanes even on acceptance. Six or eight host sweeps further erode savings.",
+        "valid": false,
+        "failed": [
+          "objective"
+        ]
+      },
+      "avgN": 50.5,
+      "avgF": 25.5
+    },
+    {
+      "version": "v0.16",
+      "generation": 5,
+      "line": 1,
+      "role": "engineer",
+      "tag": "77",
+      "second": {
+        "N": 56,
+        "F": 44,
+        "why": "Reusing the chord and curvature at both sites steers the projection but can become collinear or stale. Small finite differences and six sweeps make the nine-row schedule fragile.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 55,
+      "avgF": 49.5
+    },
+    {
+      "version": "v0.17",
+      "generation": 3,
+      "line": 0,
+      "role": "explorer",
+      "tag": "0",
+      "second": {
+        "N": 68,
+        "F": 56,
+        "why": "Subtracting translation isolates a per-knot coupling from a semantic perturbation, an identifiable extra signal. Nine or ten lanes and a small host solve. Cyclic boundary assumptions and stale tilt after refresh need stress testing.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 71,
+      "avgF": 59
+    },
+    {
+      "version": "v0.17",
+      "generation": 7,
+      "line": 0,
+      "role": "engineer",
+      "tag": "4",
+      "second": {
+        "N": 55,
+        "F": 69,
+        "why": "The second secant follows transverse leakage, but the prefix tangent is dead code. The same rank-one solver works with a final-only first call. Seven or eight lanes and small host state are attractive.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 58.5,
+      "avgF": 70.5
+    },
+    {
+      "version": "v0.17",
+      "generation": 4,
+      "line": 0,
+      "role": "explorer",
+      "tag": "18",
+      "second": {
+        "N": 68,
+        "F": 56,
+        "why": "Subtracting translation isolates a per-knot coupling from a semantic perturbation, an identifiable extra signal. Nine or ten lanes and a small host solve. Cyclic boundary assumptions and stale tilt after refresh need stress testing.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 70,
+      "avgF": 55
+    },
+    {
+      "version": "v0.17",
+      "generation": 2,
+      "line": 1,
+      "role": "explorer",
+      "tag": "22",
+      "second": {
+        "N": 67,
+        "F": 52,
+        "why": "The tilted response minus common drift measures a local coupling. Reversing the entire intent ray is restrictive, and refresh keeps its tilt. At nine or ten lanes gain depends on ray coverage and real knot topology.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 70.5,
+      "avgF": 55
+    },
+    {
+      "version": "v0.17",
+      "generation": 7,
+      "line": 1,
+      "role": "engineer",
+      "tag": "27",
+      "second": {
+        "N": 55,
+        "F": 69,
+        "why": "The second secant follows transverse leakage, but the prefix tangent is dead code. The same rank-one solver works with a final-only first call. Seven or eight lanes and small host state are attractive.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 58.5,
+      "avgF": 70.5
+    },
+    {
+      "version": "v0.17",
+      "generation": 2,
+      "line": 0,
+      "role": "explorer",
+      "tag": "29",
+      "second": {
+        "N": 68,
+        "F": 56,
+        "why": "Subtracting translation isolates a per-knot coupling from a semantic perturbation, an identifiable extra signal. Nine or ten lanes and a small host solve. Cyclic boundary assumptions and stale tilt after refresh need stress testing.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 71,
+      "avgF": 59
+    },
+    {
+      "version": "v0.17",
+      "generation": 6,
+      "line": 1,
+      "role": "explorer",
+      "tag": "30",
+      "second": {
+        "N": 54,
+        "F": 55,
+        "why": "Zero tilt removes the conditional sensitivity from coupling estimation. A final-only starter can drive the same sparse solver with fewer lanes. The cyclic three-coordinate prior needs transfer evidence.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 59,
+      "avgF": 57.5
+    },
+    {
+      "version": "v0.17",
+      "generation": 1,
+      "line": 1,
+      "role": "explorer",
+      "tag": "37",
+      "second": {
+        "N": 54,
+        "F": 55,
+        "why": "Zero tilt removes the conditional sensitivity from coupling estimation. A final-only starter can drive the same sparse solver with fewer lanes. The cyclic three-coordinate prior needs transfer evidence.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 59,
+      "avgF": 57.5
+    },
+    {
+      "version": "v0.17",
+      "generation": 6,
+      "line": 0,
+      "role": "explorer",
+      "tag": "42",
+      "second": {
+        "N": 54,
+        "F": 55,
+        "why": "Zero tilt removes the conditional sensitivity from coupling estimation. A final-only starter can drive the same sparse solver with fewer lanes. The cyclic three-coordinate prior needs transfer evidence.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 59,
+      "avgF": 57.5
+    },
+    {
+      "version": "v0.17",
+      "generation": 8,
+      "line": 0,
+      "role": "explorer",
+      "tag": "45",
+      "second": {
+        "N": 68,
+        "F": 56,
+        "why": "Subtracting translation isolates a per-knot coupling from a semantic perturbation, an identifiable extra signal. Nine or ten lanes and a small host solve. Cyclic boundary assumptions and stale tilt after refresh need stress testing.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 71,
+      "avgF": 59
+    },
+    {
+      "version": "v0.17",
+      "generation": 1,
+      "line": 0,
+      "role": "explorer",
+      "tag": "49",
+      "second": {
+        "N": 54,
+        "F": 55,
+        "why": "Zero tilt removes the conditional sensitivity from coupling estimation. A final-only starter can drive the same sparse solver with fewer lanes. The cyclic three-coordinate prior needs transfer evidence.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 59,
+      "avgF": 57.5
+    },
+    {
+      "version": "v0.17",
+      "generation": 3,
+      "line": 1,
+      "role": "explorer",
+      "tag": "50",
+      "second": {
+        "N": 67,
+        "F": 52,
+        "why": "The tilted response minus common drift measures a local coupling. Reversing the entire intent ray is restrictive, and refresh keeps its tilt. At nine or ten lanes gain depends on ray coverage and real knot topology.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 70.5,
+      "avgF": 55
+    },
+    {
+      "version": "v0.17",
+      "generation": 8,
+      "line": 1,
+      "role": "explorer",
+      "tag": "55",
+      "second": {
+        "N": 67,
+        "F": 52,
+        "why": "The tilted response minus common drift measures a local coupling. Reversing the entire intent ray is restrictive, and refresh keeps its tilt. At nine or ten lanes gain depends on ray coverage and real knot topology.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 70.5,
+      "avgF": 55
+    },
+    {
+      "version": "v0.17",
+      "generation": 5,
+      "line": 1,
+      "role": "explorer",
+      "tag": "57",
+      "second": {
+        "N": 67,
+        "F": 52,
+        "why": "The tilted response minus common drift measures a local coupling. Reversing the entire intent ray is restrictive, and refresh keeps its tilt. At nine or ten lanes gain depends on ray coverage and real knot topology.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 69.5,
+      "avgF": 53
+    },
+    {
+      "version": "v0.17",
+      "generation": 4,
+      "line": 1,
+      "role": "explorer",
+      "tag": "59",
+      "second": {
+        "N": 67,
+        "F": 52,
+        "why": "The tilted response minus common drift measures a local coupling. Reversing the entire intent ray is restrictive, and refresh keeps its tilt. At nine or ten lanes gain depends on ray coverage and real knot topology.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 69.5,
+      "avgF": 53
+    },
+    {
+      "version": "v0.17",
+      "generation": 10,
+      "line": 0,
+      "role": "explorer",
+      "tag": "60",
+      "second": {
+        "N": 68,
+        "F": 56,
+        "why": "Subtracting translation isolates a per-knot coupling from a semantic perturbation, an identifiable extra signal. Nine or ten lanes and a small host solve. Cyclic boundary assumptions and stale tilt after refresh need stress testing.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 71,
+      "avgF": 59
+    },
+    {
+      "version": "v0.17",
+      "generation": 10,
+      "line": 1,
+      "role": "explorer",
+      "tag": "64",
+      "second": {
+        "N": 67,
+        "F": 52,
+        "why": "The tilted response minus common drift measures a local coupling. Reversing the entire intent ray is restrictive, and refresh keeps its tilt. At nine or ten lanes gain depends on ray coverage and real knot topology.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 70.5,
+      "avgF": 55
+    },
+    {
+      "version": "v0.17",
+      "generation": 5,
+      "line": 0,
+      "role": "scientist",
+      "tag": "66",
+      "second": {
+        "N": 69,
+        "F": 61,
+        "why": "The zero-mean conditional derivative and translation provide separate observable response modes. Nine lanes leave little margin. Refresh retains a potentially stale direction and mean contraction requires calibration.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 68.5,
+      "avgF": 63
+    },
+    {
+      "version": "v0.17",
+      "generation": 9,
+      "line": 1,
+      "role": "explorer",
+      "tag": "70",
+      "second": {
+        "N": 67,
+        "F": 52,
+        "why": "The tilted response minus common drift measures a local coupling. Reversing the entire intent ray is restrictive, and refresh keeps its tilt. At nine or ten lanes gain depends on ray coverage and real knot topology.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 70.5,
+      "avgF": 55
+    },
+    {
+      "version": "v0.17",
+      "generation": 9,
+      "line": 0,
+      "role": "engineer",
+      "tag": "78",
+      "second": {
+        "N": 78,
+        "F": 73,
+        "why": "The conditional tangent steers a centered perturbation whose transverse response chooses the second probe. Seven lanes, eight on refresh, and three short host updates make a credible challenge to the seven-lane control. Verify small signals survive quantization and two-row compilation.",
+        "valid": true,
+        "failed": []
+      },
+      "avgN": 75,
+      "avgF": 73.5
+    }
+  ],
+  "controls": [
+    {
+      "mode": "original",
+      "split": "test",
+      "code": "\ndef dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mix(x,y,k):\n    return [a+k*b for a,b in zip(x,y)]\ndef center(x):\n    m=sum(x)/len(x)\n    return [a-m for a in x]\ndef unit(x):\n    return [a/max(0.00001,sqrt(dot(x,x))) for a in x]\ndef sample(p,z,b):\n    m,d=[p[0],p[1],0],[0,0,1]\n    return [m,d,pack([z,z,z],0,[mix(m,d,t) for t in [-1,0,1]])]\ndef probe(x,t,g,u):\n    a=unit(u)\n    base,shift=pack([x,mix(x,a,0.06)],t,[g,g])\n    change=mix(shift,base,-1)\n    return [x,base,a,mix(a,change,1/(1.35*0.06))]\ndef correct(frame,x):\n    point,v,a,response=frame\n    delta=mix(x,point,-1)\n    return mix(v,mix(delta,response,-dot(a,delta)),-1.35)\ndef stage(z,u,v,w,c):\n    return [s+c[0]*a+c[1]*b+c[2]*d for s,a,b,d in zip(z,u,v,w)]\ndef finish(cache,p,z,g):\n    m,d,vs=cache\n    r=mix(g,m,-1)\n    q=max(-1,min(1,dot(r,d)/max(0.000001,dot(d,d))))\n    off=mix(r,d,-q)\n    curve=mix(mix(vs[2],vs[0],1),vs[1],-2)\n    chord=mix(vs[2],vs[0],-1)\n    tangent=mix(chord,curve,2*q)\n    u=mix(mix(vs[1],chord,q*.5),curve,q*q*.5)\n    if dot(off,off)>0.0016 or max(abs(y*q*(1-q*q)) for y in curve)>.13:\n        u=flow(z,0,g)\n        tangent=mix(g,z,-1)\n    a=mix(z,u,0.31)\n    f=probe(a,0.4,g,center(mix(u,tangent,-.35)))\n    v=f[1]\n    bend=mix(v,u,-1)\n    b=mix(a,v,0.31)\n    leak=mix(f[3],f[2],-dot(f[3],f[2]))\n    h=probe(b,0.8,g,mix(mix(bend,v,.2),leak,2))\n    w=h[1]\n    for k in range(3):\n        trial=correct(f,stage(z,u,v,w,[.21875,.2125,-.03125]))\n        v=mix(v,mix(trial,v,-1),.72)\n        trial=correct(h,stage(z,u,v,w,[.1875,.525,.0875]))\n        w=mix(w,mix(trial,w,-1),.85)\n    return stage(z,u,v,w,[.203125,.46875,.328125])\n",
+      "result": {
+        "calls": 3,
+        "post": 2,
+        "pre": 1,
+        "bad": 0,
+        "mae": 0.011798323051883032,
+        "gain": 1,
+        "contribution": {
+          "npu": 4,
+          "vla": 0,
+          "input": 1
+        },
+        "interaction": {
+          "npu × vla": 0,
+          "npu × input": 0,
+          "vla × input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.011798323051883032
+          },
+          "npu": {
+            "calls": 7,
+            "post": 4,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.011798323051883032
+          },
+          "input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.011778822856414694
+          },
+          "npu+input": {
+            "calls": 8,
+            "post": 5,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.011778822856414694
+          },
+          "vla": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.007641892310083457
+          },
+          "npu+vla": {
+            "calls": 7,
+            "post": 4,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.007641892310083457
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.0076522530359890584
+          },
+          "npu+vla+input": {
+            "calls": 8,
+            "post": 5,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.0076522530359890584
+          }
+        },
+        "lanes": 7,
+        "ok": true
+      }
+    },
+    {
+      "mode": "original",
+      "split": "attack_test",
+      "code": "\ndef dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mix(x,y,k):\n    return [a+k*b for a,b in zip(x,y)]\ndef center(x):\n    m=sum(x)/len(x)\n    return [a-m for a in x]\ndef unit(x):\n    return [a/max(0.00001,sqrt(dot(x,x))) for a in x]\ndef sample(p,z,b):\n    m,d=[p[0],p[1],0],[0,0,1]\n    return [m,d,pack([z,z,z],0,[mix(m,d,t) for t in [-1,0,1]])]\ndef probe(x,t,g,u):\n    a=unit(u)\n    base,shift=pack([x,mix(x,a,0.06)],t,[g,g])\n    change=mix(shift,base,-1)\n    return [x,base,a,mix(a,change,1/(1.35*0.06))]\ndef correct(frame,x):\n    point,v,a,response=frame\n    delta=mix(x,point,-1)\n    return mix(v,mix(delta,response,-dot(a,delta)),-1.35)\ndef stage(z,u,v,w,c):\n    return [s+c[0]*a+c[1]*b+c[2]*d for s,a,b,d in zip(z,u,v,w)]\ndef finish(cache,p,z,g):\n    m,d,vs=cache\n    r=mix(g,m,-1)\n    q=max(-1,min(1,dot(r,d)/max(0.000001,dot(d,d))))\n    off=mix(r,d,-q)\n    curve=mix(mix(vs[2],vs[0],1),vs[1],-2)\n    chord=mix(vs[2],vs[0],-1)\n    tangent=mix(chord,curve,2*q)\n    u=mix(mix(vs[1],chord,q*.5),curve,q*q*.5)\n    if dot(off,off)>0.0016 or max(abs(y*q*(1-q*q)) for y in curve)>.13:\n        u=flow(z,0,g)\n        tangent=mix(g,z,-1)\n    a=mix(z,u,0.31)\n    f=probe(a,0.4,g,center(mix(u,tangent,-.35)))\n    v=f[1]\n    bend=mix(v,u,-1)\n    b=mix(a,v,0.31)\n    leak=mix(f[3],f[2],-dot(f[3],f[2]))\n    h=probe(b,0.8,g,mix(mix(bend,v,.2),leak,2))\n    w=h[1]\n    for k in range(3):\n        trial=correct(f,stage(z,u,v,w,[.21875,.2125,-.03125]))\n        v=mix(v,mix(trial,v,-1),.72)\n        trial=correct(h,stage(z,u,v,w,[.1875,.525,.0875]))\n        w=mix(w,mix(trial,w,-1),.85)\n    return stage(z,u,v,w,[.203125,.46875,.328125])\n",
+      "result": {
+        "calls": 3,
+        "post": 2,
+        "pre": 1,
+        "bad": 0,
+        "mae": 0.011006812086787991,
+        "gain": 1,
+        "contribution": {
+          "npu": 4,
+          "vla": 0,
+          "input": 1
+        },
+        "interaction": {
+          "npu × vla": 0,
+          "npu × input": 0,
+          "vla × input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.011006812086787991
+          },
+          "npu": {
+            "calls": 7,
+            "post": 4,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.011006812086787991
+          },
+          "input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.01107496335169446
+          },
+          "npu+input": {
+            "calls": 8,
+            "post": 5,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.01107496335169446
+          },
+          "vla": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.007656789781285656
+          },
+          "npu+vla": {
+            "calls": 7,
+            "post": 4,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.007656789781285656
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.008115635310170649
+          },
+          "npu+vla+input": {
+            "calls": 8,
+            "post": 5,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.008115635310170649
+          }
+        },
+        "lanes": 7,
+        "ok": true
+      }
+    },
+    {
+      "mode": "no_relay",
+      "split": "test",
+      "code": "\ndef dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mix(x,y,k):\n    return [a+k*b for a,b in zip(x,y)]\ndef center(x):\n    m=sum(x)/len(x)\n    return [a-m for a in x]\ndef unit(x):\n    return [a/max(0.00001,sqrt(dot(x,x))) for a in x]\ndef sample(p,z,b):\n    m,d=[p[0],p[1],0],[0,0,1]\n    return [m,d,pack([z,z,z],0,[mix(m,d,t) for t in [-1,0,1]])]\ndef probe(x,t,g,u):\n    a=unit(u)\n    base,shift=pack([x,mix(x,a,0.06)],t,[g,g])\n    change=mix(shift,base,-1)\n    return [x,base,a,mix(a,change,1/(1.35*0.06))]\ndef correct(frame,x):\n    point,v,a,response=frame\n    delta=mix(x,point,-1)\n    return mix(v,mix(delta,response,-dot(a,delta)),-1.35)\ndef stage(z,u,v,w,c):\n    return [s+c[0]*a+c[1]*b+c[2]*d for s,a,b,d in zip(z,u,v,w)]\ndef finish(cache,p,z,g):\n    m,d,vs=cache\n    r=mix(g,m,-1)\n    q=max(-1,min(1,dot(r,d)/max(0.000001,dot(d,d))))\n    off=mix(r,d,-q)\n    curve=mix(mix(vs[2],vs[0],1),vs[1],-2)\n    chord=mix(vs[2],vs[0],-1)\n    tangent=mix(chord,curve,2*q)\n    u=mix(mix(vs[1],chord,q*.5),curve,q*q*.5)\n    if dot(off,off)>0.0016 or max(abs(y*q*(1-q*q)) for y in curve)>.13:\n        u=flow(z,0,g)\n        tangent=mix(g,z,-1)\n    a=mix(z,u,0.31)\n    f=probe(a,0.4,g,center(mix(u,tangent,-.35)))\n    v=f[1]\n    bend=mix(v,u,-1)\n    b=mix(a,v,0.31)\n    leak=mix(f[3],f[2],-dot(f[3],f[2]))\n    h=probe(b,0.8,g,mix(mix(bend,v,.2),leak,0))\n    w=h[1]\n    for k in range(3):\n        trial=correct(f,stage(z,u,v,w,[.21875,.2125,-.03125]))\n        v=mix(v,mix(trial,v,-1),.72)\n        trial=correct(h,stage(z,u,v,w,[.1875,.525,.0875]))\n        w=mix(w,mix(trial,w,-1),.85)\n    return stage(z,u,v,w,[.203125,.46875,.328125])\n",
+      "result": {
+        "calls": 3,
+        "post": 2,
+        "pre": 1,
+        "bad": 0,
+        "mae": 0.012086335228422363,
+        "gain": 1,
+        "contribution": {
+          "npu": 4,
+          "vla": 0,
+          "input": 1
+        },
+        "interaction": {
+          "npu × vla": 0,
+          "npu × input": 0,
+          "vla × input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.012086335228422363
+          },
+          "npu": {
+            "calls": 7,
+            "post": 4,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.012086335228422363
+          },
+          "input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.012389372339444751
+          },
+          "npu+input": {
+            "calls": 8,
+            "post": 5,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.012389372339444751
+          },
+          "vla": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.007769271555288123
+          },
+          "npu+vla": {
+            "calls": 7,
+            "post": 4,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.007769271555288123
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.007731245116939109
+          },
+          "npu+vla+input": {
+            "calls": 8,
+            "post": 5,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.007731245116939109
+          }
+        },
+        "lanes": 7,
+        "ok": true
+      }
+    },
+    {
+      "mode": "no_relay",
+      "split": "attack_test",
+      "code": "\ndef dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mix(x,y,k):\n    return [a+k*b for a,b in zip(x,y)]\ndef center(x):\n    m=sum(x)/len(x)\n    return [a-m for a in x]\ndef unit(x):\n    return [a/max(0.00001,sqrt(dot(x,x))) for a in x]\ndef sample(p,z,b):\n    m,d=[p[0],p[1],0],[0,0,1]\n    return [m,d,pack([z,z,z],0,[mix(m,d,t) for t in [-1,0,1]])]\ndef probe(x,t,g,u):\n    a=unit(u)\n    base,shift=pack([x,mix(x,a,0.06)],t,[g,g])\n    change=mix(shift,base,-1)\n    return [x,base,a,mix(a,change,1/(1.35*0.06))]\ndef correct(frame,x):\n    point,v,a,response=frame\n    delta=mix(x,point,-1)\n    return mix(v,mix(delta,response,-dot(a,delta)),-1.35)\ndef stage(z,u,v,w,c):\n    return [s+c[0]*a+c[1]*b+c[2]*d for s,a,b,d in zip(z,u,v,w)]\ndef finish(cache,p,z,g):\n    m,d,vs=cache\n    r=mix(g,m,-1)\n    q=max(-1,min(1,dot(r,d)/max(0.000001,dot(d,d))))\n    off=mix(r,d,-q)\n    curve=mix(mix(vs[2],vs[0],1),vs[1],-2)\n    chord=mix(vs[2],vs[0],-1)\n    tangent=mix(chord,curve,2*q)\n    u=mix(mix(vs[1],chord,q*.5),curve,q*q*.5)\n    if dot(off,off)>0.0016 or max(abs(y*q*(1-q*q)) for y in curve)>.13:\n        u=flow(z,0,g)\n        tangent=mix(g,z,-1)\n    a=mix(z,u,0.31)\n    f=probe(a,0.4,g,center(mix(u,tangent,-.35)))\n    v=f[1]\n    bend=mix(v,u,-1)\n    b=mix(a,v,0.31)\n    leak=mix(f[3],f[2],-dot(f[3],f[2]))\n    h=probe(b,0.8,g,mix(mix(bend,v,.2),leak,0))\n    w=h[1]\n    for k in range(3):\n        trial=correct(f,stage(z,u,v,w,[.21875,.2125,-.03125]))\n        v=mix(v,mix(trial,v,-1),.72)\n        trial=correct(h,stage(z,u,v,w,[.1875,.525,.0875]))\n        w=mix(w,mix(trial,w,-1),.85)\n    return stage(z,u,v,w,[.203125,.46875,.328125])\n",
+      "result": {
+        "calls": 3,
+        "post": 2,
+        "pre": 1,
+        "bad": 0,
+        "mae": 0.011944374478631531,
+        "gain": 1,
+        "contribution": {
+          "npu": 4,
+          "vla": 0,
+          "input": 1
+        },
+        "interaction": {
+          "npu × vla": 0,
+          "npu × input": 0,
+          "vla × input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.011944374478631531
+          },
+          "npu": {
+            "calls": 7,
+            "post": 4,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.011944374478631531
+          },
+          "input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.012399262329885878
+          },
+          "npu+input": {
+            "calls": 8,
+            "post": 5,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.012399262329885878
+          },
+          "vla": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.00778138731756031
+          },
+          "npu+vla": {
+            "calls": 7,
+            "post": 4,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.00778138731756031
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.008030093106865328
+          },
+          "npu+vla+input": {
+            "calls": 8,
+            "post": 5,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.008030093106865328
+          }
+        },
+        "lanes": 7,
+        "ok": true
+      }
+    },
+    {
+      "mode": "scalar_damping",
+      "split": "test",
+      "code": "\ndef dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mix(x,y,k):\n    return [a+k*b for a,b in zip(x,y)]\ndef center(x):\n    m=sum(x)/len(x)\n    return [a-m for a in x]\ndef unit(x):\n    return [a/max(0.00001,sqrt(dot(x,x))) for a in x]\ndef sample(p,z,b):\n    m,d=[p[0],p[1],0],[0,0,1]\n    return [m,d,pack([z,z,z],0,[mix(m,d,t) for t in [-1,0,1]])]\ndef probe(x,t,g,u):\n    a=unit(u)\n    base=flow(x,t,g)\n    shift=mix(base,a,-1.35*0.06)\n    change=mix(shift,base,-1)\n    return [x,base,a,mix(a,change,1/(1.35*0.06))]\ndef correct(frame,x):\n    point,v,a,response=frame\n    delta=mix(x,point,-1)\n    return mix(v,mix(delta,response,-dot(a,delta)),-1.35)\ndef stage(z,u,v,w,c):\n    return [s+c[0]*a+c[1]*b+c[2]*d for s,a,b,d in zip(z,u,v,w)]\ndef finish(cache,p,z,g):\n    m,d,vs=cache\n    r=mix(g,m,-1)\n    q=max(-1,min(1,dot(r,d)/max(0.000001,dot(d,d))))\n    off=mix(r,d,-q)\n    curve=mix(mix(vs[2],vs[0],1),vs[1],-2)\n    chord=mix(vs[2],vs[0],-1)\n    tangent=mix(chord,curve,2*q)\n    u=mix(mix(vs[1],chord,q*.5),curve,q*q*.5)\n    if dot(off,off)>0.0016 or max(abs(y*q*(1-q*q)) for y in curve)>.13:\n        u=flow(z,0,g)\n        tangent=mix(g,z,-1)\n    a=mix(z,u,0.31)\n    f=probe(a,0.4,g,center(mix(u,tangent,-.35)))\n    v=f[1]\n    bend=mix(v,u,-1)\n    b=mix(a,v,0.31)\n    leak=mix(f[3],f[2],-dot(f[3],f[2]))\n    h=probe(b,0.8,g,mix(mix(bend,v,.2),leak,2))\n    w=h[1]\n    for k in range(3):\n        trial=correct(f,stage(z,u,v,w,[.21875,.2125,-.03125]))\n        v=mix(v,mix(trial,v,-1),.72)\n        trial=correct(h,stage(z,u,v,w,[.1875,.525,.0875]))\n        w=mix(w,mix(trial,w,-1),.85)\n    return stage(z,u,v,w,[.203125,.46875,.328125])\n",
+      "result": {
+        "calls": 3,
+        "post": 2,
+        "pre": 1,
+        "bad": 0,
+        "mae": 0.020247269832594544,
+        "gain": 1,
+        "contribution": {
+          "npu": 2,
+          "vla": 0,
+          "input": 1
+        },
+        "interaction": {
+          "npu × vla": 0,
+          "npu × input": 0,
+          "vla × input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.020247269832594544
+          },
+          "npu": {
+            "calls": 5,
+            "post": 2,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.020247269832594544
+          },
+          "input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.020345716556410442
+          },
+          "npu+input": {
+            "calls": 6,
+            "post": 3,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.020345716556410442
+          },
+          "vla": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.00849322737022359
+          },
+          "npu+vla": {
+            "calls": 5,
+            "post": 2,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.00849322737022359
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.008388372783081795
+          },
+          "npu+vla+input": {
+            "calls": 6,
+            "post": 3,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.008388372783081795
+          }
+        },
+        "lanes": 5,
+        "ok": true
+      }
+    },
+    {
+      "mode": "scalar_damping",
+      "split": "attack_test",
+      "code": "\ndef dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mix(x,y,k):\n    return [a+k*b for a,b in zip(x,y)]\ndef center(x):\n    m=sum(x)/len(x)\n    return [a-m for a in x]\ndef unit(x):\n    return [a/max(0.00001,sqrt(dot(x,x))) for a in x]\ndef sample(p,z,b):\n    m,d=[p[0],p[1],0],[0,0,1]\n    return [m,d,pack([z,z,z],0,[mix(m,d,t) for t in [-1,0,1]])]\ndef probe(x,t,g,u):\n    a=unit(u)\n    base=flow(x,t,g)\n    shift=mix(base,a,-1.35*0.06)\n    change=mix(shift,base,-1)\n    return [x,base,a,mix(a,change,1/(1.35*0.06))]\ndef correct(frame,x):\n    point,v,a,response=frame\n    delta=mix(x,point,-1)\n    return mix(v,mix(delta,response,-dot(a,delta)),-1.35)\ndef stage(z,u,v,w,c):\n    return [s+c[0]*a+c[1]*b+c[2]*d for s,a,b,d in zip(z,u,v,w)]\ndef finish(cache,p,z,g):\n    m,d,vs=cache\n    r=mix(g,m,-1)\n    q=max(-1,min(1,dot(r,d)/max(0.000001,dot(d,d))))\n    off=mix(r,d,-q)\n    curve=mix(mix(vs[2],vs[0],1),vs[1],-2)\n    chord=mix(vs[2],vs[0],-1)\n    tangent=mix(chord,curve,2*q)\n    u=mix(mix(vs[1],chord,q*.5),curve,q*q*.5)\n    if dot(off,off)>0.0016 or max(abs(y*q*(1-q*q)) for y in curve)>.13:\n        u=flow(z,0,g)\n        tangent=mix(g,z,-1)\n    a=mix(z,u,0.31)\n    f=probe(a,0.4,g,center(mix(u,tangent,-.35)))\n    v=f[1]\n    bend=mix(v,u,-1)\n    b=mix(a,v,0.31)\n    leak=mix(f[3],f[2],-dot(f[3],f[2]))\n    h=probe(b,0.8,g,mix(mix(bend,v,.2),leak,2))\n    w=h[1]\n    for k in range(3):\n        trial=correct(f,stage(z,u,v,w,[.21875,.2125,-.03125]))\n        v=mix(v,mix(trial,v,-1),.72)\n        trial=correct(h,stage(z,u,v,w,[.1875,.525,.0875]))\n        w=mix(w,mix(trial,w,-1),.85)\n    return stage(z,u,v,w,[.203125,.46875,.328125])\n",
+      "result": {
+        "calls": 3,
+        "post": 2,
+        "pre": 1,
+        "bad": 0.21875,
+        "mae": 0.025989946324836113,
+        "gain": -1.1875,
+        "contribution": {
+          "npu": 2.0,
+          "vla": -2.1875,
+          "input": 1.0
+        },
+        "interaction": {
+          "npu × vla": 0.0,
+          "npu × input": 0.0,
+          "vla × input": 0.0
+        },
+        "synergy": 0.0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0.21875,
+            "mae": 0.025989946324836113
+          },
+          "npu": {
+            "calls": 5,
+            "post": 2,
+            "pre": 3,
+            "bad": 0.21875,
+            "mae": 0.025989946324836113
+          },
+          "input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0.21875,
+            "mae": 0.025877004636025137
+          },
+          "npu+input": {
+            "calls": 6,
+            "post": 3,
+            "pre": 3,
+            "bad": 0.21875,
+            "mae": 0.025877004636025137
+          },
+          "vla": {
+            "calls": 3,
+            "post": 2,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.009550612060447763
+          },
+          "npu+vla": {
+            "calls": 5,
+            "post": 2,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.009550612060447763
+          },
+          "vla+input": {
+            "calls": 4,
+            "post": 3,
+            "pre": 1,
+            "bad": 0,
+            "mae": 0.009673470204531371
+          },
+          "npu+vla+input": {
+            "calls": 6,
+            "post": 3,
+            "pre": 3,
+            "bad": 0,
+            "mae": 0.009673470204531371
+          }
+        },
+        "lanes": 5,
+        "ok": false
+      }
+    },
+    {
+      "mode": "post_only",
+      "split": "test",
+      "code": "\ndef dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mix(x,y,k):\n    return [a+k*b for a,b in zip(x,y)]\ndef center(x):\n    m=sum(x)/len(x)\n    return [a-m for a in x]\ndef unit(x):\n    return [a/max(0.00001,sqrt(dot(x,x))) for a in x]\ndef sample(p,z,b):\n    return []\ndef probe(x,t,g,u):\n    a=unit(u)\n    base,shift=pack([x,mix(x,a,0.06)],t,[g,g])\n    change=mix(shift,base,-1)\n    return [x,base,a,mix(a,change,1/(1.35*0.06))]\ndef correct(frame,x):\n    point,v,a,response=frame\n    delta=mix(x,point,-1)\n    return mix(v,mix(delta,response,-dot(a,delta)),-1.35)\ndef stage(z,u,v,w,c):\n    return [s+c[0]*a+c[1]*b+c[2]*d for s,a,b,d in zip(z,u,v,w)]\ndef finish(cache,p,z,g):\n    u=flow(z,0,g)\n    tangent=mix(g,z,-1)\n    a=mix(z,u,0.31)\n    f=probe(a,0.4,g,center(mix(u,tangent,-.35)))\n    v=f[1]\n    bend=mix(v,u,-1)\n    b=mix(a,v,0.31)\n    leak=mix(f[3],f[2],-dot(f[3],f[2]))\n    h=probe(b,0.8,g,mix(mix(bend,v,.2),leak,2))\n    w=h[1]\n    for k in range(3):\n        trial=correct(f,stage(z,u,v,w,[.21875,.2125,-.03125]))\n        v=mix(v,mix(trial,v,-1),.72)\n        trial=correct(h,stage(z,u,v,w,[.1875,.525,.0875]))\n        w=mix(w,mix(trial,w,-1),.85)\n    return stage(z,u,v,w,[.203125,.46875,.328125])\n",
+      "result": {
+        "calls": 3,
+        "post": 3,
+        "pre": 0,
+        "bad": 0,
+        "mae": 0.011778822856414694,
+        "gain": 1,
+        "contribution": {
+          "npu": 2,
+          "vla": 0,
+          "input": 0
+        },
+        "interaction": {
+          "npu × vla": 0,
+          "npu × input": 0,
+          "vla × input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.011778822856414694
+          },
+          "npu": {
+            "calls": 5,
+            "post": 5,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.011778822856414694
+          },
+          "input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.011778822856414694
+          },
+          "npu+input": {
+            "calls": 5,
+            "post": 5,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.011778822856414694
+          },
+          "vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.0076522530359890584
+          },
+          "npu+vla": {
+            "calls": 5,
+            "post": 5,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.0076522530359890584
+          },
+          "vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.0076522530359890584
+          },
+          "npu+vla+input": {
+            "calls": 5,
+            "post": 5,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.0076522530359890584
+          }
+        },
+        "lanes": 5,
+        "ok": false
+      }
+    },
+    {
+      "mode": "post_only",
+      "split": "attack_test",
+      "code": "\ndef dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mix(x,y,k):\n    return [a+k*b for a,b in zip(x,y)]\ndef center(x):\n    m=sum(x)/len(x)\n    return [a-m for a in x]\ndef unit(x):\n    return [a/max(0.00001,sqrt(dot(x,x))) for a in x]\ndef sample(p,z,b):\n    return []\ndef probe(x,t,g,u):\n    a=unit(u)\n    base,shift=pack([x,mix(x,a,0.06)],t,[g,g])\n    change=mix(shift,base,-1)\n    return [x,base,a,mix(a,change,1/(1.35*0.06))]\ndef correct(frame,x):\n    point,v,a,response=frame\n    delta=mix(x,point,-1)\n    return mix(v,mix(delta,response,-dot(a,delta)),-1.35)\ndef stage(z,u,v,w,c):\n    return [s+c[0]*a+c[1]*b+c[2]*d for s,a,b,d in zip(z,u,v,w)]\ndef finish(cache,p,z,g):\n    u=flow(z,0,g)\n    tangent=mix(g,z,-1)\n    a=mix(z,u,0.31)\n    f=probe(a,0.4,g,center(mix(u,tangent,-.35)))\n    v=f[1]\n    bend=mix(v,u,-1)\n    b=mix(a,v,0.31)\n    leak=mix(f[3],f[2],-dot(f[3],f[2]))\n    h=probe(b,0.8,g,mix(mix(bend,v,.2),leak,2))\n    w=h[1]\n    for k in range(3):\n        trial=correct(f,stage(z,u,v,w,[.21875,.2125,-.03125]))\n        v=mix(v,mix(trial,v,-1),.72)\n        trial=correct(h,stage(z,u,v,w,[.1875,.525,.0875]))\n        w=mix(w,mix(trial,w,-1),.85)\n    return stage(z,u,v,w,[.203125,.46875,.328125])\n",
+      "result": {
+        "calls": 3,
+        "post": 3,
+        "pre": 0,
+        "bad": 0,
+        "mae": 0.01107496335169446,
+        "gain": 1,
+        "contribution": {
+          "npu": 2,
+          "vla": 0,
+          "input": 0
+        },
+        "interaction": {
+          "npu × vla": 0,
+          "npu × input": 0,
+          "vla × input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01107496335169446
+          },
+          "npu": {
+            "calls": 5,
+            "post": 5,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01107496335169446
+          },
+          "input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01107496335169446
+          },
+          "npu+input": {
+            "calls": 5,
+            "post": 5,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.01107496335169446
+          },
+          "vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.008115635310170649
+          },
+          "npu+vla": {
+            "calls": 5,
+            "post": 5,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.008115635310170649
+          },
+          "vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.008115635310170649
+          },
+          "npu+vla+input": {
+            "calls": 5,
+            "post": 5,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.008115635310170649
+          }
+        },
+        "lanes": 5,
+        "ok": false
+      }
+    },
+    {
+      "mode": "post_scalar",
+      "split": "test",
+      "code": "\ndef dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mix(x,y,k):\n    return [a+k*b for a,b in zip(x,y)]\ndef center(x):\n    m=sum(x)/len(x)\n    return [a-m for a in x]\ndef unit(x):\n    return [a/max(0.00001,sqrt(dot(x,x))) for a in x]\ndef sample(p,z,b):\n    return []\ndef probe(x,t,g,u):\n    a=unit(u)\n    base=flow(x,t,g)\n    shift=mix(base,a,-1.35*0.06)\n    change=mix(shift,base,-1)\n    return [x,base,a,mix(a,change,1/(1.35*0.06))]\ndef correct(frame,x):\n    point,v,a,response=frame\n    delta=mix(x,point,-1)\n    return mix(v,mix(delta,response,-dot(a,delta)),-1.35)\ndef stage(z,u,v,w,c):\n    return [s+c[0]*a+c[1]*b+c[2]*d for s,a,b,d in zip(z,u,v,w)]\ndef finish(cache,p,z,g):\n    u=flow(z,0,g)\n    tangent=mix(g,z,-1)\n    a=mix(z,u,0.31)\n    f=probe(a,0.4,g,center(mix(u,tangent,-.35)))\n    v=f[1]\n    bend=mix(v,u,-1)\n    b=mix(a,v,0.31)\n    leak=mix(f[3],f[2],-dot(f[3],f[2]))\n    h=probe(b,0.8,g,mix(mix(bend,v,.2),leak,2))\n    w=h[1]\n    for k in range(3):\n        trial=correct(f,stage(z,u,v,w,[.21875,.2125,-.03125]))\n        v=mix(v,mix(trial,v,-1),.72)\n        trial=correct(h,stage(z,u,v,w,[.1875,.525,.0875]))\n        w=mix(w,mix(trial,w,-1),.85)\n    return stage(z,u,v,w,[.203125,.46875,.328125])\n",
+      "result": {
+        "calls": 3,
+        "post": 3,
+        "pre": 0,
+        "bad": 0,
+        "mae": 0.020345716556410442,
+        "gain": 1,
+        "contribution": {
+          "npu": 0,
+          "vla": 0,
+          "input": 0
+        },
+        "interaction": {
+          "npu × vla": 0,
+          "npu × input": 0,
+          "vla × input": 0
+        },
+        "synergy": 0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.020345716556410442
+          },
+          "npu": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.020345716556410442
+          },
+          "input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.020345716556410442
+          },
+          "npu+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.020345716556410442
+          },
+          "vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.008388372783081795
+          },
+          "npu+vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.008388372783081795
+          },
+          "vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.008388372783081795
+          },
+          "npu+vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.008388372783081795
+          }
+        },
+        "lanes": 3,
+        "ok": false
+      }
+    },
+    {
+      "mode": "post_scalar",
+      "split": "attack_test",
+      "code": "\ndef dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mix(x,y,k):\n    return [a+k*b for a,b in zip(x,y)]\ndef center(x):\n    m=sum(x)/len(x)\n    return [a-m for a in x]\ndef unit(x):\n    return [a/max(0.00001,sqrt(dot(x,x))) for a in x]\ndef sample(p,z,b):\n    return []\ndef probe(x,t,g,u):\n    a=unit(u)\n    base=flow(x,t,g)\n    shift=mix(base,a,-1.35*0.06)\n    change=mix(shift,base,-1)\n    return [x,base,a,mix(a,change,1/(1.35*0.06))]\ndef correct(frame,x):\n    point,v,a,response=frame\n    delta=mix(x,point,-1)\n    return mix(v,mix(delta,response,-dot(a,delta)),-1.35)\ndef stage(z,u,v,w,c):\n    return [s+c[0]*a+c[1]*b+c[2]*d for s,a,b,d in zip(z,u,v,w)]\ndef finish(cache,p,z,g):\n    u=flow(z,0,g)\n    tangent=mix(g,z,-1)\n    a=mix(z,u,0.31)\n    f=probe(a,0.4,g,center(mix(u,tangent,-.35)))\n    v=f[1]\n    bend=mix(v,u,-1)\n    b=mix(a,v,0.31)\n    leak=mix(f[3],f[2],-dot(f[3],f[2]))\n    h=probe(b,0.8,g,mix(mix(bend,v,.2),leak,2))\n    w=h[1]\n    for k in range(3):\n        trial=correct(f,stage(z,u,v,w,[.21875,.2125,-.03125]))\n        v=mix(v,mix(trial,v,-1),.72)\n        trial=correct(h,stage(z,u,v,w,[.1875,.525,.0875]))\n        w=mix(w,mix(trial,w,-1),.85)\n    return stage(z,u,v,w,[.203125,.46875,.328125])\n",
+      "result": {
+        "calls": 3,
+        "post": 3,
+        "pre": 0,
+        "bad": 0.21875,
+        "mae": 0.025877004636025137,
+        "gain": -1.1875,
+        "contribution": {
+          "npu": 0.0,
+          "vla": -2.1875,
+          "input": 0.0
+        },
+        "interaction": {
+          "npu × vla": 0.0,
+          "npu × input": 0.0,
+          "vla × input": 0.0
+        },
+        "synergy": 0.0,
+        "supported": false,
+        "worlds": {
+          "full": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.21875,
+            "mae": 0.025877004636025137
+          },
+          "npu": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.21875,
+            "mae": 0.025877004636025137
+          },
+          "input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.21875,
+            "mae": 0.025877004636025137
+          },
+          "npu+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0.21875,
+            "mae": 0.025877004636025137
+          },
+          "vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009673470204531371
+          },
+          "npu+vla": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009673470204531371
+          },
+          "vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009673470204531371
+          },
+          "npu+vla+input": {
+            "calls": 3,
+            "post": 3,
+            "pre": 0,
+            "bad": 0,
+            "mae": 0.009673470204531371
+          }
+        },
+        "lanes": 3,
+        "ok": false
+      }
+    }
+  ]
+}
