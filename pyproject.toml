@@ -4,10 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "braindance-research"
-version = "0.4.0"
+version = "0.5.0"
 description = "DGM-inspired research discovery, evidence checking and independent review"
 requires-python = ">=3.10"
+[project.optional-dependencies]
+lab = ["numpy>=1.24"]
 [project.scripts]
 braindance = "braindance:main"
 [tool.setuptools]
-py-modules = ["braindance","bd_skills","bd_runtime","bd_papers","bd_dgm","bd_seed","bd_isolate","bd_tasks","bd_aris","bd_dual"]
+py-modules = ["braindance","bd_skills","bd_runtime","bd_papers","bd_dgm","bd_seed","bd_isolate","bd_tasks","bd_aris","bd_dual","bd_lab","bd_vla","bd_compare"]
