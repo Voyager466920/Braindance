@@ -65,7 +65,7 @@ def descriptors(trials):
     """Only development observations are visible to mutable selection programs."""
     keys = ("role", "N", "F", "signature", "calls", "ok", "distance", "surprise")
     return [
-        {k: t[k] for k in keys}
+        {k: t[k] for k in (*keys, "gain", "synergy") if k in t}
         for t in trials
         if t["role"] in ROLES and not t["rejected"]
     ]

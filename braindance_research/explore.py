@@ -15,7 +15,7 @@ from bd_dual import ask, encode, read
 from bd_runtime import digest, save
 from bd_seed import seed
 
-from . import scope
+from . import scope, traits
 from .ratings import validate_sheet
 
 SPEC = """\
@@ -53,6 +53,7 @@ def prepare(a, cfg, ref, i, g, h):
         strategy += " Address: " + h[-1]["critique"]
     agent, _ = make_agent(a, d, prev, None, 2 * g + i, dict(strategy=strategy))
     papers = rank_for_research(agent, cfg["task"], cfg["papers"])
+    extra = traits.inventory(d, cfg, h, a.exchange) if cfg.get("traits") else ""
     h = [r for r in h if r["winner"] is not None]
     history = [
         dict(
@@ -80,7 +81,7 @@ def prepare(a, cfg, ref, i, g, h):
         ("scout", prompt(cfg["task"], cfg["papers"], ref, policy=cfg.get("policy"))),
     ]:
         try:
-            pair[key] = ask(d, key, "ideate", query, a.exchange)
+            pair[key] = ask(d, key, "ideate", extra + query, a.exchange)
         except SystemExit as e:
             if e.code != 2:
                 raise
@@ -102,6 +103,11 @@ def main():
     )
     p.add_argument("--exchange", action="store_true")
     p.add_argument("--contract", type=Path)
+    p.add_argument(
+        "--traits",
+        action="store_true",
+        help="Discover and intervene on properties from the contract",
+    )
     p.add_argument("--baseline", type=Path)
     p.add_argument("--engine", choices=["local", "claude"], default="local")
     a = p.parse_args()
@@ -121,8 +127,18 @@ def main():
     )
     if a.contract:
         a.policy = cfg["policy"] = scope.validate(read(a.contract))
+    if a.traits:
+        cfg["traits"] = True
     with (a.run / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        if a.traits and not a.contract:
+            query = (
+                """Extract the immutable user premises from task. Return JSON {subject: string,objective: string,requirements: {id:string},counterfactuals:{id:string}}. Use nonempty maps with distinct short identifiers. Preserve explicit requirements verbatim. Counterfactuals name the essential target properties and ask what benefit disappears upon replacing each. Do not prescribe solutions, add numerical targets, or assume unverified facts.\n"""
+                + encode(cfg["task"])
+            )
+            a.policy = cfg["policy"] = scope.validate(
+                ask(a.run, "premises", "ideate", query, a.exchange)
+            )
         config = a.run / "config.json"
         if config.exists() and read(config) != cfg:
             raise ValueError("Configuration changed")
@@ -218,7 +234,11 @@ def select(a, d, i, g, pair, agent):
     policy = getattr(a, "policy", None)
     if policy:
         identity["contract"] = digest(policy)
-    if path.exists() and not a.recheck:
+    causal = getattr(a, "traits", False)
+    if causal:
+        ids = sorted(policy["counterfactuals"])
+        identity["inventory"] = digest(read(d / "inventory.json"))
+    if path.exists() and not a.recheck and not causal:
         row = read(path)
         if (
             any(row[k] != v for k, v in identity.items())
@@ -233,7 +253,18 @@ def select(a, d, i, g, pair, agent):
     for key, x in pair.items():
         if any(
             not isinstance(x.get(k), str) or not x[k].strip()
-            for k in "title problem mechanism contract nearest delta experiment metric failure code".split()
+            for k in [
+                "title",
+                "problem",
+                "mechanism",
+                "contract",
+                "nearest",
+                "delta",
+                "experiment",
+                "metric",
+                "failure",
+                "code",
+            ]
         ):
             raise ValueError("Incomplete research program")
         if (
@@ -247,7 +278,20 @@ def select(a, d, i, g, pair, agent):
     by = dict(zip("AB", tags))
     items = {tag: pair[k] for tag, k in by.items()}
     if policy:
-        gate = ask(d, "gate", "judge", scope.review_prompt(policy, items), a.exchange)
+        extra = (
+            (
+                "Audit every trait's provenance, causal use and removal against the code. Reject fabricated facts, hardcoded benefits and unmatched worlds. Check flag order "
+                + encode(ids)
+                + " with sources "
+                + encode(read(a.papers))
+                + "\n"
+            )
+            if causal
+            else ""
+        )
+        gate = ask(
+            d, "gate", "judge", extra + scope.review_prompt(policy, items), a.exchange
+        )
         identity["gate"] = digest(gate)
         if set(gate) != set(by):
             raise ValueError("Missing gate decision")
@@ -270,6 +314,18 @@ def select(a, d, i, g, pair, agent):
 
         if policy:
             reasons = scope.failures(policy, pair[key], gate[tag])
+            if causal:
+                x = pair[key]
+                reasons += traits.missing(x, ids)
+                factors = traits.audit(x, ids, split(i, g, "dev"), dev)
+                attack_factors = traits.audit(x, ids, seeds, attack)
+                trials[key].update(
+                    discovery=x.get("discovery"),
+                    factors=factors,
+                    attack_factors=attack_factors,
+                )
+                if not factors["supported"] or not attack_factors["supported"]:
+                    reasons.append("unsupported_trait")
             reuse = pair[key]["reuse"]
             if reuse and not read(d.parent / f"g{reuse}/row.json")["winner"]:
                 reasons.append("rejected_ancestor")
@@ -280,8 +336,14 @@ def select(a, d, i, g, pair, agent):
     def priority(key):
         t = trials[key]
         r = t["rating"]
+        if causal:
+            return (t["ok"], r["N"], t["factors"]["synergy"] > 0, r["F"])
         return (t["ok"], r["valid"] and "error" not in t["dev"], r["N"], r["F"])
 
+    if causal:
+        for t in trials.values():
+            if not t["ok"] and not t["rejected"]:
+                t["rejected"].append("invalid_test")
     eligible = [k for k in pair if not trials[k].get("rejected")]
     winner = max(eligible, key=priority, default=None)
     if winner is None:
@@ -332,7 +394,7 @@ def packet(d, i, g, baseline, papers, policy=None):
     keys = list(entries)
     random.Random(7761 + i * 10 + g).shuffle(keys)
     labels = dict(zip("ABCD", keys))
-    fields = "title mechanism nearest delta experiment metric code".split()
+    fields = ["title", "mechanism", "nearest", "delta", "experiment", "metric", "code"]
     blind = {tag: {k: entries[key][k] for k in fields} for tag, key in labels.items()}
     rubric = RUBRIC
     if policy:
@@ -391,6 +453,14 @@ def finish(a, cfg, lines):
                 new = method in ("child", "scout")
                 x = read(d / (method + ".json")) if new else base[i, g, method]
                 test = measure(x, split(i, g, "test")) if new else None
+                if new and cfg.get("traits"):
+                    f = traits.audit(
+                        x,
+                        sorted(cfg["policy"]["counterfactuals"]),
+                        split(i, g, "test"),
+                        test,
+                    )
+                    test.update(factors=f, passed=test["passed"] and f["supported"])
                 valid = all(t["valid"] for t in reports)
                 records.append(
                     dict(
