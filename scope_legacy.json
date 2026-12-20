@@ -1,0 +1,481 @@
+{
+  "policy": {
+    "subject": "Mobile Qualcomm HTP inference for SmolVLA or pi0.5",
+    "objective": "Reduce VLA inference cost on the critical path to the first applied action while preserving action quality. Use a measurable inference proxy and state how to check end-to-end p95 and success.",
+    "requirements": {
+      "hardware": "Respect one serial static HTP graph at a time, no concurrent HMX/HVX/DMA or uncharged transfers. Explain a feasible mapping.",
+      "quality": "Use the same observation and a matched output or explicit quality budget. Reject gains caused only by doing less useful work.",
+      "boundary": "Mechanism must change inference itself. Gripper, transport, sensor or control improvements alone are out of scope."
+    },
+    "counterfactuals": {
+      "npu": "Replace HTP by a flexible GPU. Identify the specific HTP resource or constraint whose removal erases or materially changes the claimed advantage.",
+      "vla": "Replace the VLA by an ordinary text Transformer. Identify the action, observation or denoising structure necessary for this mechanism."
+    }
+  },
+  "contract": "8f1e1ebc398b5b6eff3a51957e74bb92c92915dc15c577304601fd873e83e51f",
+  "rows": {
+    "0": {
+      "title": "Quantizing a grasp in the object's moving coordinate system",
+      "rejected": [
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": true,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Coupled rounding targets wrist quality after inference. The same servo grid applies on GPU."
+      },
+      "line": 0,
+      "generation": 1,
+      "source_hash": "a0bb7ed70828c17c4c16d50cd032cfd4613c1844b08c1903b96c348cef844899"
+    },
+    "1": {
+      "title": "Which wrist should receive the first byte?",
+      "rejected": [
+        "subject",
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": false,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Packet order alone changes compressive load after unchanged inference. No HTP dependency."
+      },
+      "line": 0,
+      "generation": 2,
+      "source_hash": "789ff483dcefaacb64eddf57297ab200bb31e58b41d03739b6b8d30749822977"
+    },
+    "2": {
+      "title": "Borrow half a wrist stroke from the next packet",
+      "rejected": [
+        "subject",
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": false,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Four-slot actuation changes mechanical excursions only. No specific HTP model or inference saving."
+      },
+      "line": 0,
+      "generation": 3,
+      "source_hash": "d305dbef3f0f731ac94d30119834a57a8faa6cd9421ae1d9acd5f18871e72213"
+    },
+    "3": {
+      "title": "Read compliance from a compulsory actuator skew",
+      "rejected": [
+        "subject",
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": false,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Stiffness regression uses completed transport telemetry and leaves graph cost unchanged."
+      },
+      "line": 0,
+      "generation": 4,
+      "source_hash": "7aa56308a73030aedca350a811427ecdb618596c67da212eed389a0e7d9d2887"
+    },
+    "4": {
+      "title": "Timestamp a grasp using wrist order alone",
+      "rejected": [
+        "subject",
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": false,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Lead-order coding estimates physical lag with fixed graph output regardless of accelerator."
+      },
+      "line": 0,
+      "generation": 5,
+      "source_hash": "67fa38bcaf0e8ef5714e0cc80338d45c2551620ae213a27b1cb0e973b8f14b20"
+    },
+    "5": {
+      "title": "Decode stale load samples as insertions in a mechanical sequence",
+      "rejected": [
+        "subject",
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": false,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Telemetry alignment runs after inference. A text model lacks motor history but HTP is incidental."
+      },
+      "line": 0,
+      "generation": 6,
+      "source_hash": "be7e848774fdb26c941a49a70d2e3e09a192aede9b6446379769b905a2bd392e"
+    },
+    "6": {
+      "title": "Separate a dropped sample from a dropped object",
+      "rejected": [
+        "subject",
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": false,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Transient removal changes a grip reflex alone, with no HTP-dependent inference saving."
+      },
+      "line": 0,
+      "generation": 7,
+      "source_hash": "2db373de43b303d89b0e727cd0128fa891988df5da46e133067afeee7ca34dca"
+    },
+    "7": {
+      "title": "Can a grasp lose stiffness at constant indicated pressure?",
+      "rejected": [
+        "subject",
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": false,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Pulse demodulation detects material changes independently of inference hardware."
+      },
+      "line": 0,
+      "generation": 8,
+      "source_hash": "a9fa5a6812303b6091937d81d9270b0129df7193064f16b16a4254c251686a10"
+    },
+    "8": {
+      "title": "Distinguish a soft grasp from a slow current filter by conserving pulse area",
+      "rejected": [
+        "subject",
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": false,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Repeated actuator poses aid stiffness measurement on any accelerator. No inference proxy."
+      },
+      "line": 0,
+      "generation": 9,
+      "source_hash": "5d9e125408c21b2fb440da28bb13fed2fa7ba82abeb4ea25796cbc9f1ed443c6"
+    },
+    "9": {
+      "title": "Route delayed squeeze into the next useful write",
+      "rejected": [
+        "subject",
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": false,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Packet masking cancels drift after frozen inference. No device-dependent graph change."
+      },
+      "line": 0,
+      "generation": 10,
+      "source_hash": "a6c83bd024cfc586b1d97dd501de5635ffeef598b0a99bc15a7c35ef740695ad"
+    },
+    "10": {
+      "title": "Make a flow policy spend its rounding error after contact",
+      "rejected": [
+        "objective",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": true,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": true,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Contact-indexed projection modifies inference but targets error at fixed code count with no HTP-specific saving."
+      },
+      "line": 1,
+      "generation": 1,
+      "source_hash": "0348e9876a8790e7a693152e1894dca0e92e1e4472f2017ab7b3e62027cecf8e"
+    },
+    "11": {
+      "title": "Decode integer action chunks as the smoothest motion consistent with their bins",
+      "rejected": [
+        "objective",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": true,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": true,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Inverse quantization reconstructs action increments. No inference cost reduction or GPU-sensitive constraint."
+      },
+      "line": 1,
+      "generation": 2,
+      "source_hash": "a687b8c81fee8f5beb67ec29e9755f6ce7fb04f335e06dac770b02d2dc52c6a0"
+    },
+    "12": {
+      "title": "Use the two jaws as a differential quantizer",
+      "rejected": [
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": true,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Aperture splitting changes how an identical decoded signal drives motors. No inference savings."
+      },
+      "line": 1,
+      "generation": 3,
+      "source_hash": "fe138777ca4f0d1911514ba6bea2e990e556858595ef9c552b7ee752cb589b26"
+    },
+    "13": {
+      "title": "Spend parity on the softer finger",
+      "rejected": [
+        "objective",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": true,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": true,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Material-side output affects action choice but adds prediction work and has no HTP-specific advantage."
+      },
+      "line": 1,
+      "generation": 4,
+      "source_hash": "d0fa7508987d3fb317033793a4b5812f203ba5ca9a0555b907ba5d3289b622bb"
+    },
+    "14": {
+      "title": "Can odd motor counts ring a grasp like a bell?",
+      "rejected": [
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": true,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Oscillator-based sequencing changes motor control using a fixed modal estimate. No inference cost proxy."
+      },
+      "line": 1,
+      "generation": 5,
+      "source_hash": "934ea456c350a0c71b9eb0eda0a9a979262d1dda3ef7c38385ed4de70def36a6"
+    },
+    "15": {
+      "title": "Design a jaw sequence that can safely end at any pair",
+      "rejected": [
+        "subject",
+        "objective",
+        "boundary",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": false,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": false,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Robust stopping table handles interrupted actuator sequences regardless of graph hardware."
+      },
+      "line": 1,
+      "generation": 6,
+      "source_hash": "5ac2f5674c339a77a5bee1c5b991a6903cbf9be45eb23cabb79b665fbd7ba900"
+    },
+    "16": {
+      "title": "Can prompt opposites survive a shared visual bottleneck by storing their difference?",
+      "rejected": [
+        "objective",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": true,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": true,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Verb decomposition changes action projection but scores contrast alone. Static scales are not shown to bind uniquely on HTP."
+      },
+      "line": 1,
+      "generation": 7,
+      "source_hash": "e0d4d662e1d9d5796904153c382f4320406a79eb0ddc49d6f4015db4151303e3"
+    },
+    "17": {
+      "title": "Borrow unreachable scene codes for rare verb reversals",
+      "rejected": [
+        "objective",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": true,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": true,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Joint action coding reallocates a fixed payload for quality without a device-dependent cost reduction."
+      },
+      "line": 1,
+      "generation": 8,
+      "source_hash": "c5f85c4947de51c659ac5219c6031e8f9a9eaf45caa918d0acd5b7836e01a0a9"
+    },
+    "18": {
+      "title": "Let proprioception unwrap the shared part of opposite instructions",
+      "rejected": [
+        "objective",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": true,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": true,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Kinematic unwrapping improves output resolution with unchanged payload. No hardware-specific savings."
+      },
+      "line": 1,
+      "generation": 9,
+      "source_hash": "508de5625492c83e3ad6643f9ad2e6299eee7b3402ae9a21b9dc18ec69db5815"
+    },
+    "19": {
+      "title": "Make neighboring action ticks disagree about the alias period",
+      "rejected": [
+        "objective",
+        "npu"
+      ],
+      "review": {
+        "checks": {
+          "subject": true,
+          "objective": false,
+          "hardware": true,
+          "quality": true,
+          "boundary": true,
+          "npu": false,
+          "vla": true
+        },
+        "why": "Cross-tick lifting is action-specific but targets reconstruction error alone and works unchanged on GPU."
+      },
+      "line": 1,
+      "generation": 10,
+      "source_hash": "fd1ddd7f865ec5a0c4f94725ff63842453587d46008a46eab87a7675f4fdb61d"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "subject": "Mobile Qualcomm HTP inference for SmolVLA or pi0.5",
+  "objective": "Reduce VLA inference cost on the critical path to the first applied action while preserving action quality. Use a measurable inference proxy and state how to check end-to-end p95 and success.",
+  "requirements": {
+    "hardware": "Respect one serial static HTP graph at a time, no concurrent HMX/HVX/DMA or uncharged transfers. Explain a feasible mapping.",
+    "quality": "Use the same observation and a matched output or explicit quality budget. Reject gains caused only by doing less useful work.",
+    "boundary": "Mechanism must change inference itself. Gripper, transport, sensor or control improvements alone are out of scope."
+  },
+  "counterfactuals": {
+    "npu": "Replace HTP by a flexible GPU. Identify the specific HTP resource or constraint whose removal erases or materially changes the claimed advantage.",
+    "vla": "Replace the VLA by an ordinary text Transformer. Identify the action, observation or denoising structure necessary for this mechanism."
+  }
+}

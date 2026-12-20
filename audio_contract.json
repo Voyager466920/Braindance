@@ -1,0 +1,13 @@
+{
+  "subject": "Streaming speech enhancement on a battery-powered hearing aid",
+  "objective": "Reduce processing energy per second with intelligibility preserved",
+  "requirements": {
+    "causality": "Only current and past frames, at most 10 ms end-to-end delay",
+    "quality": "Compare intelligibility on identical noisy speech and reject degradation above one percentage point",
+    "energy": "Include microphone, memory movement and computation in the energy estimate"
+  },
+  "counterfactuals": {
+    "streaming": "Why would the advantage change if the whole recording were available offline?",
+    "speech": "What property of speech matters compared to an arbitrary waveform?"
+  }
+}
