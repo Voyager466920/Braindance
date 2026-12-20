@@ -102,20 +102,27 @@ def program(source, experiment=False):
 
 def run(data):
     agent = data["agent"]
-    if data["op"] == "paired":
+    if data["op"] in ("paired", "ablate"):
         # Separate namespaces, fresh inputs. The host owns reference, timer and order.
         baseline = program(data["oracle"], experiment=True)
         candidate = program(agent["source"], experiment=True)["sample"]
+        quad = data["op"] == "ablate"
+        if quad:
+            previous = program(data["previous"], experiment=True)["sample"]
         cases = []
         for i, n in enumerate(data["seeds"]):
             pair = [baseline["reference"], candidate]
             expected = baseline["reference"](baseline["sample"](n))
-            times = [[], []]
-            for r in range(7):
-                for j in (1, 0) if (r + i) % 2 else (0, 1):
+            if quad:
+                pair.extend([candidate, previous])
+            times = [[] for _ in pair]
+            for r in range(9 if quad else 7):
+                order = [(j + r + i) % len(pair) for j in range(len(pair))]
+                for j in order:
                     arg = baseline["sample"](n)
+                    args = (arg, j == 1) if quad and j in (1, 2) else (arg,)
                     start = time.perf_counter_ns()
-                    result = pair[j](arg)
+                    result = pair[j](*args)
                     elapsed = time.perf_counter_ns() - start
                     if (
                         type(result) != list
