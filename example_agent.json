@@ -1,0 +1,52 @@
+{
+  "source": "\ndef compute(role, query, papers, inputs, skill):\n    if role == 'survey':\n        return [len(set(query.split()) & set(p['title'].split())) for p in papers]\n    # begin abstractstems01\n    if role == 'abstractstems01':\n        raw=signal(query,papers,'abstract','stems',0,0.5)\n        scale=max(raw)+0.000001\n        raw=[a*(1+0.15*b) for a,b in zip(raw,inputs['survey'])]\n        return [skill['weight']*r/scale for r in raw]\n    # end abstractstems01\n    # begin abstracttrigrams11\n    if role == 'abstracttrigrams11':\n        raw=signal(query,papers,'abstract','trigrams',1,0.5)\n        scale=max(raw)+0.000001\n        return [skill['weight']*r/scale for r in raw]\n    # end abstracttrigrams11\n    # begin titletokens11\n    if role == 'titletokens11':\n        raw=signal(query,papers,'title','tokens',1,0.5)\n        scale=max(raw)+0.000001\n        return [skill['weight']*r/scale for r in raw]\n    # end titletokens11\n    # INSERT SPECIALIST\n    return [sum(row) for row in zip(*inputs.values())]\n\ndef features(text, mode):\n    words=text.split()\n    if mode == 'tokens':\n        return set(words)\n    if mode == 'stems':\n        return set(w[:4] for w in words if len(w)>2)\n    if mode == 'pairs':\n        return set(zip(words,words[1:]))\n    return set(text[i:i+3] for i in range(len(text)-2))\n\ndef signal(query,papers,field,mode,power,penalty):\n    q=features(query,mode)\n    docs=[features(p[field],mode) for p in papers]\n    weight={w: (1+sum(w in d for d in docs))**(-power) for w in q}\n    return [sum(weight[w] for w in sorted(q & d))/(1+len(d))**penalty for d in docs]\n\ndef mutate(agent,feedback,nonce):\n    # Fit a program fragment to the parent's actual retrieval errors.\n    graph,skills=agent['graph'],agent['skills']\n    senior=graph[-1]\n    specialists=graph[1:-1]\n    if specialists and (nonce % 4 == 3 or len(specialists)>=5):\n        old=specialists[nonce % len(specialists)]['role']\n        skills.pop(old)\n        graph=[n for n in graph if n['role']!=old]\n        for n in graph:\n            n['inputs']=[i for i in n['inputs'] if i!=old]\n        start='    # begin '+old\n        end='    # end '+old+'\\n'\n        agent['source']=agent['source'].split(start)[0]+agent['source'].split(end)[1]\n    choices=[]\n    for field in ['abstract','title']:\n        for mode in ['stems','tokens','pairs','trigrams']:\n            for power in [0,1]:\n                for penalty in [0,0.5]:\n                    name=field+mode+str(power)+str(int(penalty*2))\n                    if name in skills: continue\n                    gain=0\n                    for case in feedback:\n                        result=signal(case['query'],[case['gold'],case['wrong']],field,mode,power,penalty)\n                        gain+=(result[0]>result[1])-(result[0]<result[1])\n                    choices.append((gain,name,field,mode,power,penalty))\n    best=sorted(choices,reverse=True)[nonce%min(6,len(choices))]\n    gain,name,field,mode,power,penalty=best\n    # Generate an executable branch with the chosen scoring expression and data flow.\n    code=\"    # begin \"+name+\"\\n    if role == '\"+name+\"':\\n\"\n    code+=\"        raw=signal(query,papers,'\"+field+\"','\"+mode+\"',\"+str(power)+\",\"+str(penalty)+\")\\n\"\n    code+=\"        scale=max(raw)+0.000001\\n\"\n    upstream=[]\n    if nonce%2:\n        upstream=['survey']\n        code+=\"        raw=[a*(1+0.15*b) for a,b in zip(raw,inputs['survey'])]\\n\"\n    code+=\"        return [skill['weight']*r/scale for r in raw]\\n    # end \"+name+\"\\n\"\n    agent['source']=agent['source'].replace('    # INSERT SPECIALIST',code+'    # INSERT SPECIALIST',1)\n    skills[name]={'instruction':'Compare '+mode+' in the '+field+' and flag a matching mechanism. Explain what the match misses.','weight':2+nonce%5}\n    graph.insert(len(graph)-1,{'role':name,'inputs':upstream})\n    senior['inputs'].append(name)\n    agent['graph']=graph\n    return agent\n",
+  "skills": {
+    "survey": {
+      "instruction": "Find title-level neighbors."
+    },
+    "editor": {
+      "instruction": "Combine candidate rankings and identify conflicting evidence."
+    },
+    "abstractstems01": {
+      "instruction": "Compare stems in the abstract and flag a matching mechanism. Explain what the match misses.",
+      "weight": 4
+    },
+    "abstracttrigrams11": {
+      "instruction": "Compare trigrams in the abstract and flag a matching mechanism. Explain what the match misses.",
+      "weight": 5
+    },
+    "titletokens11": {
+      "instruction": "Compare tokens in the title and flag a matching mechanism. Explain what the match misses.",
+      "weight": 2
+    }
+  },
+  "graph": [
+    {
+      "role": "survey",
+      "inputs": []
+    },
+    {
+      "role": "abstractstems01",
+      "inputs": [
+        "survey"
+      ]
+    },
+    {
+      "role": "abstracttrigrams11",
+      "inputs": []
+    },
+    {
+      "role": "titletokens11",
+      "inputs": []
+    },
+    {
+      "role": "editor",
+      "inputs": [
+        "survey",
+        "abstractstems01",
+        "abstracttrigrams11",
+        "titletokens11"
+      ]
+    }
+  ]
+}
