@@ -1,0 +1,1217 @@
+{
+  "config": {
+    "task": "Invent a genuinely non-obvious research mechanism for mobile NPU VLA (SmolVLA or pi0.5). Open problem selection. One HTP graph at a time. Do not assume HMX/HVX/DMA run concurrently. CPU and Adreno allowed. Current observations only. No device access. Seek consequential new mechanisms, not tuning. Identify closest primary work and a falsifiable delta. State boundaries for eventual camera-to-first-applied-action p95, quality and failure cases. No unmeasured hardware claims. A null or negative result is useful.\n",
+    "papers": [
+      {
+        "title": "Deploying and Optimizing SmolVLA Base on AMD XDNA 2",
+        "abstract": "We adapted a first-generation AMD XDNA deployment to run the pretrained SmolVLA Base 450M policy on XDNA 2. Getting the model to execute required correcting kernel interfaces, data layouts, and memory allocation for AIE2P. The first working versions still submitted many small kernels and repeatedly moved intermediate results. We reorganized Vision into persistent layer programs, completed the Connector reduction within one device graph, and reused buffers and weights across the Backbone and Action Expert. Tests with varying observations also exposed errors in cache reuse, normalization precision, and nonlinear evaluation. After these corrections, all core forward arithmetic runs on the NPU with a representative end-to-end latency of 1.461 s, compared with 0.516 s for PyTorch on the same host CPU. Final actions pass the fixed PyTorch elementwise tolerance in all 25 synthetic, 100 DROID replay, and eight additional cases. Some internal twelve-layer Vision tensors still exceed that tolerance.",
+        "url": "https://arxiv.org/abs/2612.04387"
+      },
+      {
+        "title": "RealtimeWAM: One-Step Asynchronous World Action Models",
+        "abstract": "World Action Models (WAMs) incorporate visual representations from video generation backbones to guide action prediction. Recent efficient WAMs adopt Mixture-of-Transformers (MoT) architectures and compute video representations once for reuse by the action expert. However, intra-expert iteration (\\ie, multi-step action denoising) and inter-expert waiting (\\ie, sequential execution of the video and action experts) still limit inference efficiency. To this end, we present RealtimeWAM, an extremely efficient WAM variant with one-step action generation and asynchronous inference, addressing these two bottlenecks. To reduce intra-expert iteration, we propose Teacher-Anchored Consistency Distillation (TACD) to address a local-global error gap: low local consistency error alone does not guarantee accurate final actions. TACD supplements local consistency with explicit supervision from the frozen teacher's multi-step rollout endpoint, enabling accurate one-step action generation. Additionally, we propose Cross-Expert Wavefront Pipelining (CEWP) to eliminate unnecessary expert-level waiting. It overlaps the two experts through block-wise sharing of the video KV cache, synchronizing only immediately before the corresponding action attention consumes it. Extensive experiments across diverse benchmarks (\\eg, LIBERO, LIBERO-Plus and RoboTwin) and model variants (\\eg, Fast-WAM and Faster-WAM) demonstrate the superiority of RealtimeWAM. Notably, RealtimeWAM maintains near-lossless performance (\\ie, $<1\\%$ drop) across these benchmarks while delivering significant end-to-end speedup (\\eg, $\\sim25\\times$ on H100). Our code and checkpoints are available via this \\href{https://github.com/ModelTC/LightX2V/tree/main/scripts/realtimewam}{link}.",
+        "url": "https://arxiv.org/abs/2610.06617"
+      },
+      {
+        "title": "Real-Time Execution of Action Chunking Flow Policies",
+        "abstract": "Modern AI systems, especially those interacting with the physical world, increasingly require real-time performance. However, the high latency of state-of-the-art generalist models, including recent vision-language action models (VLAs), poses a significant challenge. While action chunking has enabled temporal consistency in high-frequency control tasks, it does not fully address the latency problem, leading to pauses or out-of-distribution jerky movements at chunk boundaries. This paper presents a novel inference-time algorithm that enables smooth asynchronous execution of action chunking policies. Our method, real-time chunking (RTC), is applicable to any diffusion- or flow-based VLA out of the box with no re-training. It generates the next action chunk while executing the current one, \"freezing\" actions guaranteed to execute and \"inpainting\" the rest. To test RTC, we introduce a new benchmark of 12 highly dynamic tasks in the Kinetix simulator, as well as evaluate 6 challenging real-world bimanual manipulation tasks. Results demonstrate that RTC is fast, performant, and uniquely robust to inference delay, significantly improving task throughput and enabling high success rates in precise tasks $\\unicode{x2013}$ such as lighting a match $\\unicode{x2013}$ even in the presence of significant latency. See https://pi.website/research/real_time_chunking for videos.",
+        "url": "https://arxiv.org/abs/2506.07339"
+      },
+      {
+        "title": "How Fast Can I Run My VLA? Demystifying VLA Inference Performance with VLA-Perf",
+        "abstract": "Vision-Language-Action (VLA) models have recently demonstrated impressive capabilities across various embodied AI tasks. While deploying VLA models on real-world robots imposes strict real-time inference constraints, the inference performance landscape of VLA remains poorly understood due to the large combinatorial space of model architectures and inference systems. In this paper, we ask a fundamental research question: How should we design future VLA models and systems to support real-time inference? To address this question, we first introduce VLA-Perf, an analytical performance model that can analyze inference performance for arbitrary combinations of VLA models and inference systems. Using VLA-Perf, we conduct the first systematic study of the VLA inference performance landscape. From a model-design perspective, we examine how inference performance is affected by model scaling, model architectural choices, long-context video inputs, asynchronous inference, and dual-system model pipelines. From the deployment perspective, we analyze where VLA inference should be executed -- on-device, on edge servers, or in the cloud -- and how hardware capability and network performance jointly determine end-to-end latency. By distilling 15 key takeaways from our comprehensive evaluation, we hope this work can provide practical guidance for the design of future VLA models and inference systems.",
+        "url": "https://arxiv.org/abs/2602.18397"
+      },
+      {
+        "title": "VLALagBench: Understanding When and Why VLA Inference Latency Matters",
+        "abstract": "Vision-language-action (VLA) models offer a promising path toward general-purpose robot manipulation. While inference latency can affect task success in a constantly evolving physical world, the relationship between latency and task success rate remains poorly understood. In this paper, we introduce VLALagBench, a comprehensive benchmark for studying VLA inference latency sensitivity across task types, object speeds, execution modes (synchronous and asynchronous), and VLA policies. Using VLALagBench, we find that even a modest inference latency of 100 ms can nearly halve task success on moving targets, with sensitivity varying substantially across tasks and policies. These differences reflect task-specific requirements for precision and continuous motion. By overlapping inference with action execution, asynchronous execution can recover some of the lost success at the cost of more frequent inference requests. Building on these findings, we develop an empirical model that predicts task success from limited calibration data, achieving root-mean-square prediction errors of only 5.7-7.8% across various VLA policies. Given an inference system's latency and per-robot throughput, these predictions guide the selection of system-specific VLA algorithm configurations to maximize task success. We believe VLALagBench and these findings provide a solid foundation for future robotics algorithm-system co-design.",
+        "url": "https://arxiv.org/abs/2611.03103"
+      },
+      {
+        "title": "SR-VLA: Stall-Reduced VLA Execution via Predicted-Input Lookahead and Selective KV Cache Repair",
+        "abstract": "Vision-language-action (VLA) policies incur control stalls when inference blocks the next action chunk. Asynchronous early inference can hide latency, but its results may be inconsistent with the arriving actual inputs. Unconditional reuse risks acting on mismatched inputs, whereas full recomputation discards useful precomputation. We propose SR-VLA, combining predicted-input lookahead with selective KV cache repair. During current chunk execution, a lightweight action-conditioned predictor generates next-boundary visual observations and proprioceptive state. These predictions, together with the task instruction, drive the frozen VLA to precompute a speculative KV cache and action chunk. After real inputs are available to VLA, predicted--real differences and task conditions determine whether to accept the action chunk or trigger selective KV repair. On LIBERO, SR-VLA achieves $2.67\\times$ and $1.27\\times$ query speedups over the respective synchronous $π_{0.5}$ and OpenVLA-OFT baselines, while maintaining competitive average task success rates. Under target-motion perturbation, success remains baseline-comparable, with $1.52\\times$--$1.93\\times$ query speedup.",
+        "url": "https://arxiv.org/abs/2611.22356"
+      },
+      {
+        "title": "EagleVLA: Towards Onboard Real-Time Robot Control via Foresight-Aligned Asynchronous Inference",
+        "abstract": "Vision-Language-Action (VLA) models have achieved impressive performance on diverse embodied tasks. However, deploying VLA models on low-power onboard devices, such as the Jetson Orin, remains challenging due to their high computational complexity, which leads to substantial inference latency and low control frequency. Asynchronous inference can partially mask this latency by parallelizing action execution and subsequent inference, but it introduces two critical issues: perception-execution misalignment and long reaction time. In this paper, we propose EagleVLA, a method for efficient VLA deployment on onboard devices via Foresight-Aligned Asynchronous Correction. To address misalignment, we train a lightweight future correction module that predicts future environment representations, allowing the action expert to predict actions from the future time step. To reduce reaction time, we introduce confidence-based scheduling optimization that adaptively balances VLM and action expert invocations. We also build a llama.cpp-based inference engine tailored for onboard VLA deployment, with system-level optimizations including CUDA graph reuse, GPU-resident intermediate buffering, and flow unrolling. Extensive experiments demonstrate that EagleVLA achieves 14.71x and 9.20x improvements in control frequency compared with naive PyTorch and vla.cpp on Jetson Orin, while outperforming VLASH by 14.8% in success rate on LIBERO benchmark. The code of our asynchronous algorithm is available on https://github.com/PKU-SEC-Lab/EagleVLA, and our efficient llama.cpp-based inference engine is available on https://github.com/PKU-SEC-Lab/EagleVLA-Edge.",
+        "url": "https://arxiv.org/abs/2607.12659"
+      },
+      {
+        "title": "Recursive Attention",
+        "abstract": "Merge disjoint attention states per query using logsumexp and weighted partial outputs.",
+        "url": "https://docs.flashinfer.ai/tutorials/recursive_attention.html"
+      }
+    ],
+    "engine": "local",
+    "panel": 1,
+    "skill": "fe39104df1d74e71d260e0957dc3a319dd2aa11e04d1ffa4b7f314bc3a4e685d",
+    "contract": "03bd25e386589724c6b07f8df74048b3ce5b8bc70d6ea78b02f595b6a5ed4410",
+    "trial": "open1"
+  },
+  "archive": [
+    {
+      "id": "g1",
+      "parent": "g0",
+      "ancestor": null,
+      "agent": "f5de46f9592db32690a8447e6956ab6aba74218d315c706a1cc72bec17d63f6e",
+      "roles": 3,
+      "mrr": 0.9027777777777778,
+      "proposal": {
+        "title": "첫 행동의 질의 수로 교차 주의 재투영 방향 뒤집기",
+        "mechanism": "인과적 SmolVLA에서 첫 행동만 역추적하면 단계마다 헤드당 질의 하나다. 현재 관측의 회전된 원본 K에 재투영 행렬의 전치를 거친 질의를 대고 원본 V 가중합 뒤에만 V 투영을 적용한다.",
+        "delta": "기존 KV 캐시 재사용과 달리 재투영 캐시 자체를 없앤다. 잠재 주의의 행렬 흡수를 인과 절단 후에만 유리해지는 조건으로 검정한다.",
+        "nearest": "https://github.com/huggingface/lerobot/blob/main/src/lerobot/policies/smolvla/smolvlm_with_expert.py",
+        "assumptions": "재투영 뒤 키 회전이나 반올림 없음. 양방향 청크 제외. 첫 행동 뒤 나머지 계산은 별도 평가.",
+        "experiment": "동일한 첫 행 전용 일회 재투영과 비교한다. 짧은 접두열도 포함해 오차 1e-5 초과 또는 평균 비용 비감소면 기각한다. 단일 HTP 직렬 실행으로 카메라부터 첫 적용 p95, 후속 마감 누락, 접촉 성공률을 대조한다.",
+        "metric": "축소 교차층의 곱누산 횟수로 넓어진 주의까지 포함한다. 작을수록 연산이 적지만 메모리와 패딩 지연은 미반영.",
+        "code": "def dot(x,y):\n    return sum(a*b for a,b in zip(x,y))\ndef mul(x,w):\n    return [dot(x,r) for r in w]\ndef mat(n,d,s):\n    return [[((s+37*i+13*j+5*i*j)%97-48)/80 for j in range(d)] for i in range(n)]\ndef step(k,v,a,b,rev):\n    x=[0.3,0.4]\n    for t in range(4):\n        q=[sin(z+t) for z in x]\n        u=mul(q,zip(*a)) if rev else q\n        w=[exp(dot(u,r)) for r in k]\n        p=[z/sum(w) for z in w]\n        y=mul(p,zip(*v))\n        if rev:\n            y=mul(y,b)\n        x=[z-h/4 for z,h in zip(x,y)]\n    return x\ndef sample(seed):\n    n=3+seed%43\n    k=mat(n,10,seed)\n    v=mat(n,10,seed*3)\n    a=mat(2,10,17)\n    b=mat(2,10,42)\n    r=step([mul(x,a) for x in k],[mul(x,b) for x in v],a,b,False)\n    c=step(k,v,a,b,True)\n    return [r,c,2*(20*n+4*n*2),2*4*(20+10*n)]"
+      },
+      "dev": {
+        "n": 24,
+        "variable": true,
+        "agreements": 24,
+        "max_abs": 1.1102230246251565e-16,
+        "median_ratio": 0.6466954022988506,
+        "wins": 0,
+        "worst_ratio": 0.42
+      },
+      "review": {
+        "N": 32,
+        "S": 74,
+        "F": 35,
+        "V": 85,
+        "critique": "행렬 흡수는 알려진 항등식이며 구현 링크만으로 선행 연구와 차이가 입증되지 않는다. 내적 MAC 수는 맞지만 후보가 항상 24n+160만큼 더 비싸 평균 기준으로도 기각된다. 첫 행만으로 닫히는 실제 마스크와 회전 위치를 확인하고 실제 차원에서 손익 경계를 먼저 제시하라.",
+        "strategy": "Derive the break-even inequality before prototyping and verify that the target architecture reaches its favorable region."
+      },
+      "qualified": false,
+      "fitness": 48.7839
+    },
+    {
+      "id": "g2",
+      "parent": "g1",
+      "ancestor": null,
+      "agent": "8ab80e1f6091cddc1be77b6cf755efd7d419346383ddf87058cda3d70130f289",
+      "roles": 3,
+      "mrr": 0.6310630341880342,
+      "proposal": {
+        "title": "행동 전문가가 읽는 마지막 시각언어층의 출력 소거",
+        "mechanism": "SmolVLA의 관측 전용 마지막 층에서 전문가가 읽는 지점을 역추적한다. 캐시가 층 입력의 정규화·회전 KV에서 닫히면 해당 층은 KV만 생성하고 질의, 주의, 잔차, 피드포워드 출력을 만들지 않는다.",
+        "delta": "지속형 층 프로그램은 여러 커널을 묶는다. 여기서는 행동만 소비하는 경로에 한해 마지막 층 자체의 계산 계약을 바꾼다. 일반 컴파일러의 사장 코드 제거가 이미 처리한다면 추가 기여가 없다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "마지막 은닉 출력이 필요한 언어 생성 제외. 관측 길이 n, 폭 d에서 그래프 경계 추가 비용이 nd²+2n²d보다 작아야 질의와 주의만으로도 이득.",
+        "experiment": "캐시를 한 번 만드는 기준과 잘라낸 경로의 행동을 비교한다. 보조 출력 소비자가 있으면 전층으로 복귀한다. 오차 1e-5 초과, 최적화 기준과 동일한 그래프면 기각한다. 단일 HTP에서 카메라부터 첫 적용 p95와 접촉 성공률을 비교한다.",
+        "metric": "축소 마지막 층과 행동 조회의 곱누산 수다. 작으면 산술량이 감소한다. 버퍼 복사와 지연은 미포함.",
+        "code": "def dot(a,b):\n    return sum(x*y for x,y in zip(a,b))\ndef proj(x,s):\n    return [[dot(r,[sin(i+j*j+s) for j in range(6)]) for i in range(6)] for r in x]\ndef read(q,k,v):\n    w=[exp(dot(q,r)/3) for r in k]\n    return [dot(w,c)/sum(w) for c in zip(*v)]\ndef run(x,aux,cut):\n    n=len(x)\n    k=proj(x,3)\n    v=proj(x,7)\n    cost=72*n+12*n\n    if aux or not cut:\n        q=proj(x,5)\n        y=[read(r,k,v) for r in q]\n        cost+=36*n+12*n*n\n    out=read([sin(i) for i in range(6)],k,v)\n    if aux:\n        out.extend(y[0])\n    return out,cost\ndef sample(seed):\n    x=[[((i*37+j*19+seed*(j+1))%103-51)/52 for j in range(6)] for i in range(5+seed%27)]\n    r,a=run(x,seed%5==0,False)\n    c,b=run(x,seed%5==0,True)\n    return [r,c,a,b]"
+      },
+      "dev": {
+        "n": 24,
+        "variable": true,
+        "agreements": 24,
+        "max_abs": 0.0,
+        "median_ratio": 3.071428571428571,
+        "wins": 18,
+        "worst_ratio": 1.0
+      },
+      "review": {
+        "N": 14,
+        "S": 77,
+        "F": 72,
+        "V": 48,
+        "critique": "출력과 무관한 y를 명시적으로 계산하는 기준이라 도달 가능한 연산만 남기는 내보내기와 차이를 보이지 못한다. 보조 출력도 첫 행만 필요하다. MAC은 축소 코드에 맞지만 잔차와 FFN은 실험하지 않았다. 커널 결합보다 그래프 사장 코드 제거가 직접 비교 대상이다. 동일 출력으로 최적화한 기준 그래프의 잔존 연산을 세라.",
+        "strategy": "Compare against an optimized baseline with identical observable outputs and isolate work that ordinary compiler passes cannot remove."
+      },
+      "qualified": false,
+      "fitness": 44.6466
+    },
+    {
+      "id": "g3",
+      "parent": "g1",
+      "ancestor": "g1",
+      "agent": "ae5180e4222431770cfa6efaec54ead4920a9bb799e09ce8924bbb7d9d8bbc86",
+      "roles": 4,
+      "mrr": 0.8532407407407407,
+      "proposal": {
+        "title": "첫 행동의 시간별 질의가 읽는 키 부분공간만 내보내기",
+        "mechanism": "SmolVLA 교차층에서 회전 위치가 0인 첫 행의 질의를 헤드 그룹별 공통 기저 B와 단계별 계수로 학습한다. 원본 K에 대한 전문가 재투영 W와 B를 오프라인 합성해 현재 관측마다 KWB만 생성한다. V는 일회 재투영을 유지한다.",
+        "delta": "잠재 주의의 캐시 압축을 질의 쪽에 강제한다. 역투영 때 320폭으로 늘던 주의가 기저 차원 r로 줄고, 같은 KV를 공유하는 세 질의도 계수가 다르다.",
+        "nearest": "https://arxiv.org/abs/2405.04434",
+        "assumptions": "인과 마스크와 첫 위치 회전 항등 확인 필요. 그룹당 n(320+30)(64−r)>30·64r이면 계수 복원비까지 상쇄한다. n=241,r=16이면 성립한다. 재학습 필요.",
+        "experiment": "동일 제약 정책의 기저 복원 및 일회 캐시와 비교한다. 전폭도 포함해 오차 1e-5 초과면 기각한다. 원본 대비 접촉 성공률 하락이나 단일 HTP의 카메라부터 첫 적용 p95 비개선 시 폐기한다.",
+        "metric": "한 그룹의 키 투영, 질의 복원, 점수, 값 투영과 합산 MAC이다. 작을수록 연산이 적다. 학습 손실과 실측 시간은 별개다.",
+        "code": "def mm(x,w):\n    return [[sum(a*b for a,b in zip(r,c)) for c in zip(*w)] for r in x]\ndef mat(n,d,s):\n    return [[sin(s%109+i*i+j*17+i*j)/3 for j in range(d)] for i in range(n)]\ndef read(k,v,q):\n    scores=mm(q,list(zip(*k)))\n    p=[[exp(z) for z in row] for row in scores]\n    return mm([[z/sum(row) for z in row] for row in p],v)\ndef sample(seed):\n    n=8+seed%28\n    d=8\n    r=8 if seed%5==0 else 2\n    k=mat(n,40,seed)\n    v=mm(mat(n,40,seed*7),mat(40,d,31))\n    w=mat(40,d,19)\n    b=mat(d,r,13)\n    fused=mm(w,b)\n    q=mat(12,r,seed+1)\n    a=read(mm(k,w),v,mm(q,list(zip(*b))))\n    c=read(mm(k,fused),v,q)\n    common=n*(40+12)*d\n    return [sum(a,[]),sum(c,[]),2*common+12*r*d,common+n*(40+12)*r]"
+      },
+      "dev": {
+        "n": 24,
+        "variable": true,
+        "agreements": 24,
+        "max_abs": 5.551115123125783e-17,
+        "median_ratio": 1.6121091811414392,
+        "wins": 24,
+        "worst_ratio": 1.027972027972028
+      },
+      "review": {
+        "N": 24,
+        "S": 71,
+        "F": 44,
+        "V": 80,
+        "critique": "고정 기저를 합성하면 작은 키·질의 폭을 직접 쓰는 GQA와 같은 함수다. 같은 제약에서 MAC과 출력 검증은 타당하나 손익식의 복원비는 기준에 있으므로 비용차에 더해야 한다. 전폭에서도 이기는 이유다. 직접 축소한 모델과 동등 예산에서 후속 위치 회전 및 품질을 비교하라.",
+        "strategy": "Reduce the proposal to its simplest equivalent parameterization and test what remains unique against a capacity-matched direct implementation."
+      },
+      "qualified": false,
+      "fitness": 51.8137
+    },
+    {
+      "id": "g4",
+      "parent": "g3",
+      "ancestor": null,
+      "agent": "120a3c15a1638c50593a9b4d0538df73f6fb78875b3c59efbb283ec2bec03401",
+      "roles": 4,
+      "mrr": 0.8505291005291005,
+      "proposal": {
+        "title": "구동기 양자화 경계가 결정하는 마지막 값 벡터 읽기",
+        "mechanism": "π0.5의 마지막 속도 출력을 유계 관측 토큰의 볼록합과 잔차로 증류한다. 모든 로짓으로 분모를 구하고 현재 관측의 값 블록을 순차 누적한다. 남은 확률질량이 허용하는 각 관절 범위가 동일한 모터 코드 안에 들면 읽기를 종료한다.",
+        "delta": "부분 주의 상태 결합에 구동기의 실제 동치 조건을 넣는다. 작은 가중치를 일괄 버리는 방식과 달리 양자화 경계에서는 끝까지 읽는다.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "assumptions": "값 성분은 ±1 이내이고 마지막에 비선형 혼합이 없어야 한다. 기존 정책 그대로는 불가하다. 가중치가 앞쪽에 몰리지 않으면 이점이 없다.",
+        "experiment": "같은 증류 정책의 완전 합산 대비 균일·집중 로짓과 경계 잔차에서 모터 코드 하나라도 다르면 기각한다. HTP 로짓 후 CPU 직렬 읽기와 완전 HTP의 카메라부터 첫 적용 p95 및 원본 대비 파지 성공률을 측정한다.",
+        "metric": "값 배열에서 읽는 FP32 바이트다. 작으면 요구 데이터가 적다. 로짓, 증명 연산, 캐시라인, 장치 전송은 제외한다.",
+        "code": "def sample(seed):\n    n=64\n    d=8\n    w=[exp((12 if seed%3 and i<4 else 0)+sin(seed%31+i)) for i in range(n)]\n    z=sum(w)\n    v=[[((seed*17+i*41+13*j+i*j)%101-50)/50 for j in range(d)] for i in range(n)]\n    x=[0.125 if seed%4==0 else sin(seed%71+j) for j in range(d)]\n    ref=[floor(8*(x[j]+sum(w[i]*v[i][j] for i in range(n))/z)) for j in range(d)]\n    y=x.copy()\n    rem=z\n    for i in range(n):\n        rem-=w[i]\n        for j in range(d):\n            y[j]+=w[i]*v[i][j]/z\n        if (i+1)%4==0:\n            e=abs(rem)/z+1e-12\n            if all(floor(8*(a-e))==floor(8*(a+e)) for a in y):\n                return [ref,[floor(8*a) for a in y],4*d*n,4*d*(i+1)]\n    return [ref,[floor(8*a) for a in y],4*d*n,4*d*n]"
+      },
+      "dev": {
+        "n": 24,
+        "variable": true,
+        "agreements": 24,
+        "max_abs": 0,
+        "median_ratio": 16.0,
+        "wins": 18,
+        "worst_ratio": 1.0
+      },
+      "review": {
+        "N": 62,
+        "S": 59,
+        "F": 32,
+        "V": 71,
+        "critique": "실수 구간 판정은 타당하나 1e-12는 FP32 누적 오차 보장이 아니다. 전량 경로도 합산 순서가 달라 정확한 경계에서 코드가 바뀔 수 있다. x만 경계에 놓아도 최종 합은 이동한다. 최종 합을 경계 양쪽에 구성하고 동일한 반올림과 보수적 오차 구간을 검증하라. 재귀 주의 외에 인증 조기종료와 비교가 필요하다.",
+        "strategy": "Construct adversarial cases at the final decision surface and prove the certificate under the deployment arithmetic."
+      },
+      "qualified": false,
+      "fitness": 64.3639
+    },
+    {
+      "id": "g5",
+      "parent": "g4",
+      "ancestor": null,
+      "agent": "2f5686d76747c43cc02fe4b9543d17a0e8dead28b96e3bd52303e3b6b03adac2",
+      "roles": 5,
+      "mrr": 0.8350834350834351,
+      "proposal": {
+        "title": "접촉 제약의 법선뿔로 행동 전문가의 잔여 단계를 소거",
+        "mechanism": "현재 힘 센서로 확정한 일방 접촉과 관절 한계에 첫 명령을 사영하는 SmolVLA를 가정한다. 남은 흐름의 도달 상자가 꼭짓점의 법선뿔 안에 통째로 들어가면 그 점으로 사영됨이 확정되어 이후 전문가 호출을 생략한다.",
+        "delta": "고정된 과거 청크 대신 현재 접촉으로 여러 연속 명령이 같은 실수 명령이 되는 현상을 쓴다. 양자화가 필요 없고 회전된 제약도 대상으로 한다.",
+        "nearest": "https://arxiv.org/abs/2506.07339",
+        "assumptions": "장난감은 정수 격자에서 서로 직교하는 두 사선 제약이다. 속도 성분 한계가 강제되고 제약이 적용까지 고정돼야 한다. 미끄러짐과 자유공간에서 이득이 사라진다.",
+        "experiment": "전 단계 후 사영과 비교한다. 사선 경계의 양쪽과 정확한 접촉도 넣는다. 사영 오차나 접촉력 위반이면 기각한다. 직렬 HTP와 CPU 판정 포함 카메라부터 첫 적용 p95, 삽입 성공률을 검증한다.",
+        "metric": "행동 전문가 호출 수다. 작으면 반복이 적다. 사영과 동기화 비용 및 후속 청크는 제외한다.",
+        "code": "def run(x,y,s,early):\n    for t in range(10):\n        a=(s*17+x+3*y+7*t)%7-3\n        b=(s*23-2*x+y+3*t)%7-3\n        x,y=x+a,y+b\n        u=x+y\n        v=x-y\n        if early and min(u,v)>=6*(9-t):\n            break\n    p=min(0,u)\n    q=min(0,v)\n    return [(p+q)/2,(p-q)/2],t+1\ndef sample(seed):\n    x=[-30,0,70,25,1][seed%5]\n    y=seed%9-4\n    a,m=run(x,y,seed,False)\n    b,n=run(x,y,seed,True)\n    return [a,b,m,n]"
+      },
+      "dev": {
+        "n": 24,
+        "variable": true,
+        "agreements": 24,
+        "max_abs": 0.0,
+        "median_ratio": 1.0,
+        "wins": 9,
+        "worst_ratio": 1.0
+      },
+      "review": {
+        "N": 72,
+        "S": 84,
+        "F": 38,
+        "V": 86,
+        "critique": "두 사선에 대한 충분조건과 정수 실험은 맞다. 다만 두 자유도를 모두 막아 영 명령이 되는 경우에만 조기 종료하며 중앙값 이득이 없다. 일반 접촉은 접선 운동을 남기며 힘만으로 고정 제약이 확정되지 않는다. 청크 재사용 외에 사영 민감도 연구와 대조하고 자유도별 활성 제약 수와 비영 명령에서의 종료율을 분리하라.",
+        "strategy": "Study how the certificate scales with unconstrained degrees of freedom and separate common operating cases from degenerate successes."
+      },
+      "qualified": false,
+      "fitness": 71.9223
+    },
+    {
+      "id": "g6",
+      "parent": "g5",
+      "ancestor": "g5",
+      "agent": "9738b7359dd3140af2a710f2f64e29336a6195ccfe3cbd325589c5eb25f5a124",
+      "roles": 5,
+      "mrr": 0.8568783068783069,
+      "proposal": {
+        "title": "미끄럼 동작을 보존하는 접선 우선 삼각 흐름",
+        "mechanism": "SmolVLA 전문가를 접선 흐름과 이를 참조하는 유계 법선 흐름으로 증류한다. 접선은 법선을 읽지 않는다. 각 법선이 잔여 단계 내에 움직이는 표면의 속도 한계를 벗어날 수 없으면 해당 분기만 닫고 접선은 끝까지 적분한다.",
+        "delta": "사영층의 민감도를 계산하는 대신 사영 후 사라지는 방향이 접선으로 다시 전파되지 않도록 인과 구조를 바꾼다. 꼭짓점 없이도 비영 속도를 보존한다.",
+        "nearest": "https://arxiv.org/abs/1703.00443",
+        "assumptions": "검증된 고정 직교 좌표, 독립적인 법선 상한과 정수 연산을 가정한다. 회전하는 접촉이나 마찰 결합이면 전량 복귀한다. 실제 정책은 재학습이 필요하다.",
+        "experiment": "동일 삼각 정책의 완전 적분과 비교한다. 0~3개 제약과 비영 접선을 분리하고 오차 발생 시 기각한다. 직렬 HTP의 분기 비용 포함 카메라부터 첫 적용 p95와 원본 대비 미끄럼 성공률, 힘 위반을 측정한다.",
+        "metric": "좌표별 속도망 평가 횟수다. 감소하면 독립 분기 계산이 준다. 공유 백본과 패딩은 미반영이다.",
+        "code": "def run(s,cut):\n    k=s%4\n    y=[(s*13+j*7)%21-10 for j in range(6-k)]\n    x=[(s*19+j*41)%55-12 for j in range(k)]\n    cap=[j+1 for j in range(k)]\n    done=[False]*k\n    cost=0\n    for t in range(10):\n        h=sum(y)\n        y=[v+(v+h+t+s+j)%9-4 for j,v in enumerate(y)]\n        cost+=len(y)\n        for j in range(k):\n            if done[j]:\n                continue\n            if cut and x[j]-2*(10-t)>=cap[j]:\n                done[j]=True\n                continue\n            x[j]+=(x[j]+sum(y)+t+j)%5-2\n            cost+=1\n    return y+[min(a,b) for a,b in zip(x,cap)],cost\ndef sample(seed):\n    a,m=run(seed,False)\n    b,n=run(seed,True)\n    return [a,b,m,n]"
+      },
+      "dev": {
+        "n": 24,
+        "variable": true,
+        "agreements": 24,
+        "max_abs": 0,
+        "median_ratio": 1.2,
+        "wins": 17,
+        "worst_ratio": 1.0
+      },
+      "review": {
+        "N": 70,
+        "S": 82,
+        "F": 39,
+        "V": 81,
+        "critique": "고정 상한에서 독립적인 법선별 중단은 정확하다. 접선 독립만으로는 부족하며 남은 법선도 멈춘 법선을 읽지 않아야 한다. 코드의 상한은 고정이고 좌표 갱신 수는 공유 전문가의 호출 감소가 아니다. 이동 상한의 최악값과 독립 분기의 실제 가중치 비중을 명시하고 선행 삼각 흐름과 비교하라.",
+        "strategy": "Map conditional computation to executable subgraphs and quantify the fraction of each step that can physically disappear."
+      },
+      "qualified": false,
+      "fitness": 72.7913
+    },
+    {
+      "id": "g7",
+      "parent": "g6",
+      "ancestor": null,
+      "agent": "c6cee618fef60bea886a3682f15171ad7509f6130f3c4a5a3d6109d1f0168ac9",
+      "roles": 6,
+      "mrr": 0.8726851851851852,
+      "proposal": {
+        "title": "후반 정수 흐름의 합류로 앞단 호출을 역방향 소거",
+        "mechanism": "π0.5 첫 명령을 현재 관측에 조건화된 단조 정수 흐름으로 증류한다. 마지막 단계부터 두 극단 상태의 궤적을 추적한다. 양끝이 같은 벡터가 되면 어떤 초기 잡음도 같은 종점에 도달하므로 앞단 전문가 그래프가 통째로 불필요하다.",
+        "delta": "한 단계 증류 대신 과거로부터의 결합에서 쓰는 합류 판정을 결정론적 행동 계산에 옮긴다. 앞단을 실제 실행하지 않고 종점을 증명한다.",
+        "nearest": "https://arxiv.org/abs/2610.06617",
+        "assumptions": "경계가 있는 상태와 단조 갱신이 필요하다. 각 단계 HTP 그래프는 현재 관측만으로 계수를 내며 CPU 상태 갱신과 분리된다. 잡음 다양성 손실이 위험하다.",
+        "experiment": "순방향 한 번과 역순 계수 생성 후 양끝 재생을 비교한다. 항등에 가까운 경우도 넣고 오차나 평균 연산 비감소 시 기각한다. 직렬 HTP에서 카메라부터 첫 적용 p95와 다중 경로 파지 성공률을 비교한다.",
+        "metric": "단계별 8×8 계수 생성 MAC과 재생의 정수 곱 수 합이다. 작으면 산술량이 준다. 계수 전송과 공통 인코더는 제외한다.",
+        "code": "def coef(s,t):\n    return [sum(((s+j*13)%19-9)*((j*i+t+i)%7-3) for j in range(8)) for i in range(8)]\ndef play(x,rows,a):\n    for r in rows:\n        x=[max(-32,min(32,(a*y+b)//4)) for y,b in zip(x,r)]\n    return x\ndef sample(seed):\n    x=[(seed*13+j*7)%65-32 for j in range(8)]\n    a=4 if seed%4==0 else 1\n    ref=play(x,[coef(seed,t) for t in range(10)],a)\n    rows=[]\n    cost=0\n    for t in range(9,-1,-1):\n        rows.insert(0,coef(seed,t))\n        cost+=64\n        if t==0:\n            return [ref,play(x,rows,a),720,cost+80]\n        lo=play([-32]*8,rows,a)\n        hi=play([32]*8,rows,a)\n        cost+=16*len(rows)\n        if lo==hi:\n            return [ref,lo,720,cost]"
+      },
+      "dev": {
+        "n": 24,
+        "variable": true,
+        "agreements": 24,
+        "max_abs": 0,
+        "median_ratio": 1.0,
+        "wins": 4,
+        "worst_ratio": 0.5
+      },
+      "review": {
+        "N": 60,
+        "S": 80,
+        "F": 34,
+        "V": 83,
+        "critique": "단조성으로 합류 증명은 맞고 재생비도 반영했다. 다만 계수가 상태와 무관해 기준은 전 단계를 한 그래프로 묶을 수 있다. 4회만 이기고 최악 비용은 두 배다. 합류가 잦을수록 잡음 의존성이 사라지므로 같은 관측의 다양한 잡음에서 모드 손실을 재고 결합 원 논문과 직접 비교하라.",
+        "strategy": "Test whether the condition enabling savings destroys a capability the target needs, using matched observations and varied initial states."
+      },
+      "qualified": false,
+      "fitness": 63.6909
+    },
+    {
+      "id": "g8",
+      "parent": "g6",
+      "ancestor": null,
+      "agent": "b6564b72d22058b5e9c3cc7d6c2bea4496afbf79a23675daca67c20e16bdafa9",
+      "roles": 5,
+      "mrr": 0.8477693602693603,
+      "proposal": {
+        "title": "여러 잡음 후보의 이산 경로가 만나는 순간에만 전문가 공유",
+        "mechanism": "한 관측에서 여러 경로를 뽑아 평가하는 SmolVLA를 대상으로 한다. 정수 상태 전체가 같은 단계에서 일치하면 이후 동일한 흐름 계산을 한 번만 수행한다. 후보별 식별표와 중복 횟수는 끝까지 보존한다.",
+        "delta": "시간 간 캐시 수정과 달리 같은 관측 안의 후보끼리만 공유한다. 최종 모드가 여러 개여도 일부 경로가 합쳐지면 된다. 상태를 인위적으로 반올림해 합치지 않는다.",
+        "nearest": "https://arxiv.org/abs/2611.22356",
+        "assumptions": "같은 단계와 관측에서 결정론적이고 숨은 캐시가 없는 정수 정책이다. 양방향 청크라면 전체 청크 일치가 필요해 이득이 희박하다.",
+        "experiment": "서로 다른 초기값 16개를 한 배치로 실행하는 기준과 후보별 최종 벡터를 비교한다. 확산형 갱신도 포함한다. 두 모드 이상 남는 관측에서 절감이 없으면 기각한다. CPU 분류와 직렬 HTP 포함 카메라부터 첫 적용 p95와 선택 후 성공률을 측정한다.",
+        "metric": "실제 4행 단위 패딩 후 전문가 계산 행 수다. 작을수록 처리 행이 적다. 정렬과 복사는 미포함이다.",
+        "code": "def step(x,s,t):\n    a,b=x\n    h=(s*17+t*11)%7-3\n    if s%4==0:\n        return ((a+b+h)%61-30,(a-b+h)%61-30)\n    m=12 if a>=0 else -12\n    return ((a+m+h)//2,(b+m-h)//2)\ndef sample(seed):\n    x=[(4*i-31,(i*17+seed)%59-29) for i in range(16)]\n    y=x.copy()\n    cost=0\n    for t in range(10):\n        x=[step(r,seed,t) for r in x]\n        tab={}\n        for r in y:\n            if r not in tab:\n                tab[r]=step(r,seed,t)\n        y=[tab[r] for r in y]\n        cost+=4*ceil(len(tab)/4)\n    return [[z for r in x for z in r],[z for r in y for z in r],160,cost]"
+      },
+      "dev": {
+        "n": 24,
+        "variable": true,
+        "agreements": 24,
+        "max_abs": 0,
+        "median_ratio": 1.3793103448275863,
+        "wins": 18,
+        "worst_ratio": 1.0
+      },
+      "review": {
+        "N": 29,
+        "S": 88,
+        "F": 28,
+        "V": 78,
+        "critique": "동일 상태 메모이제이션은 정확하나 시간 캐시보다 배치 중복 제거가 직접 선행이다. 두 좌표를 같은 부호 중심으로 수축시키는 설계라 충돌이 쉽다. 실제 청크 차원과 후보 수에서 일치 빈도, 모드별 중복도, 정적 그래프의 배치 패딩을 함께 검증해야 한다. 단일 후보에서는 절감이 없다.",
+        "strategy": "Stress-test event frequency as state dimension and entropy grow, and validate that the intended workload actually needs the assumed batch."
+      },
+      "qualified": false,
+      "fitness": 53.0926
+    },
+    {
+      "id": "g9",
+      "parent": "g6",
+      "ancestor": "g6",
+      "agent": "58eb3c35b190faf2c80c32f4b66c26bdd976297f815175c0c834bb8566a939d7",
+      "roles": 6,
+      "mrr": 0.856712962962963,
+      "proposal": {
+        "title": "접선 적분이 끝나야 정해지는 법선 한계의 역방향 판정",
+        "mechanism": "SmolVLA를 접선 궤적과 결합된 법선 블록으로 삼각 증류한다. 접선 그래프를 완주해 마지막 접선 속도에 의존하는 허용 법선 속도를 먼저 확정한다. 법선 블록의 모든 좌표가 잔여 변동을 빼도 상한 이상이면 그 뒤 전체 호출을 지운다.",
+        "delta": "일반적인 삼각 결합층과 달리 접선의 실제 종점으로 제약을 확정해 법선 계산을 건너뛴다. 법선끼리 읽을 수 있어 개별 좌표를 중단하지 않는다.",
+        "nearest": "https://arxiv.org/abs/1605.08803",
+        "assumptions": "단일 명령의 고정 좌표계와 접선 우선 제약이다. 최종 상한이 접선으로 완전히 결정돼야 한다. 법선 차원 증가 시 동시 포화는 드물 수 있다.",
+        "experiment": "같은 흐름의 전량 계산과 비교해 법선 1~5개, 불리한 초기값, 비영 접선을 검사한다. 출력 차이나 차원별 손실을 기록한다. 접선 HTP 후 CPU 검사와 법선 HTP를 직렬화해 카메라부터 첫 적용 p95, 원본 대비 삽입 성공률을 잰다.",
+        "metric": "축소 망의 실제 MAC 수다. 단계당 접선 9개와 생략 가능한 법선 k(k+3)개다. 작으면 산술량이 적다. 궤적 저장과 호출비는 제외한다.",
+        "code": "def net(x,n,t):\n    return [sum(a*((j*i+t+j)%7-3) for j,a in enumerate(x))%5-2 for i in range(n)]\ndef run(s,cut):\n    k=1+s%5\n    y=[s%13,5,-3]\n    x=[(s*19+i*11)%47-10 for i in range(k)]\n    tape=[]\n    for t in range(10):\n        y=[a+b for a,b in zip(y,net(y,3,t))]\n        tape.append(y)\n    cap=[(sum(y)+i)%9-4 for i in range(k)]\n    cost=90\n    for t,r in enumerate(tape):\n        if cut and all(a-2*(10-t)>=b for a,b in zip(x,cap)):\n            break\n        x=[a+b for a,b in zip(x,net(x+r,k,t))]\n        cost+=k*(k+3)\n    return y+[min(a,b) for a,b in zip(x,cap)],cost\ndef sample(seed):\n    r,a=run(seed,False)\n    c,b=run(seed,True)\n    return [r,c,a,b]"
+      },
+      "dev": {
+        "n": 24,
+        "variable": true,
+        "agreements": 24,
+        "max_abs": 0,
+        "median_ratio": 1.0,
+        "wins": 11,
+        "worst_ratio": 1.0
+      },
+      "review": {
+        "N": 73,
+        "S": 88,
+        "F": 44,
+        "V": 87,
+        "critique": "법선 전체가 포화될 때만 멈춰 상호 의존을 올바르게 보존한다. MAC도 맞지만 11회만 이기고 상한은 임의 나머지 함수다. 삼각층 자체보다 최종 한계를 미리 아는 효과를 보이려면 같은 정책에서 보수적인 전역 상한으로도 생략되는 양을 빼고 물리적 제약 분포에서 검정하라.",
+        "strategy": "Ablate the proposed information advantage against a conservative certificate on the same policy and report incremental savings by regime."
+      },
+      "qualified": false,
+      "fitness": 74.3342
+    },
+    {
+      "id": "g10",
+      "parent": "g9",
+      "ancestor": null,
+      "agent": "9ae82d4ec1d66a179362422e0d39abbda62bea771924e28420d57846d1dc67da",
+      "roles": 6,
+      "mrr": 0.8736111111111111,
+      "proposal": {
+        "title": "제동 거리로 정의한 근접 시각 분기의 관측별 최소 입력",
+        "mechanism": "SmolVLA에 저해상도 전역 경로와 첫 제어 주기 안에 도달 가능한 영역만 보는 고해상도 국소 경로를 학습한다. 현재 속도와 가속도 한계로 도달 구간을 구해 구간과 겹치는 패치만 투영한다. 먼 물체와 지시는 전역 경로가 처리한다.",
+        "delta": "예측 영상 기반 캐시 수리와 달리 운동학적으로 불가능한 패치는 관측 전에 읽기 대상에서 빠진다. 동일한 도달 마스크를 쓰는 고정 최대 속도 창 대비 현재 속도 정보의 순효과를 잰다.",
+        "nearest": "https://arxiv.org/abs/2611.22356",
+        "assumptions": "정적 장면, 보정된 평면, 독립 패치 인코더와 고정 노출 시점이다. 움직이는 물체나 깊이 오차가 크면 보수적 전역 창으로 복귀한다.",
+        "experiment": "일차원에서 정지·고속·보정 불확실성을 바꿔 최대 속도 창을 투영 후 가리는 기준과 비교한다. 오차 또는 패딩 후 비절감이면 기각한다. 단일 HTP에서 전역 경로와 복사 포함 카메라부터 첫 적용 p95, 원본 대비 장애물 회피율을 측정한다.",
+        "metric": "4행 단위 패딩을 포함하는 국소 패치 투영 MAC 수다. 작으면 해당 경로 연산이 준다. 전체 지연과 동일하지 않다.",
+        "code": "def sample(seed):\n    v=seed%17-8\n    pad=10 if seed%5==0 else 2\n    x=[[(seed*11+i*29+j*31+i*j)%251 for j in range(12)] for i in range(32)]\n    lo=16+min(0,v)-pad\n    hi=16+max(0,v)+pad\n    wide=[i for i in range(32) if 8-pad<=i<=24+pad]\n    near=[i for i in wide if lo<=i<=hi]\n    results=[]\n    costs=[]\n    for ids in [wide,near]:\n        rows=ids+[ids[0]]*((-len(ids))%4)\n        y=[[sum(a*((j*h+j+3)%11-5) for j,a in enumerate(x[i])) for h in range(8)] for i in rows]\n        values=[r for i,r in zip(ids,y) if lo<=i<=hi]\n        results.append([max(col) for col in zip(*values)])\n        costs.append(96*len(rows))\n    return results+costs"
+      },
+      "dev": {
+        "n": 24,
+        "variable": true,
+        "agreements": 24,
+        "max_abs": 0,
+        "median_ratio": 2.0,
+        "wins": 24,
+        "worst_ratio": 1.1428571428571428
+      },
+      "review": {
+        "N": 33,
+        "S": 63,
+        "F": 54,
+        "V": 51,
+        "critique": "현재 속도 마스크를 기준도 이미 아는데 투영 후에만 적용해 불필요한 계산을 강제했다. 속도 정보의 순효과와 마스크 이동 효과가 섞였다. 식은 속도 구간에 여백을 더할 뿐 제동거리나 가속도 경계를 검증하지 않는다. 도달 기반 관심영역 선행과 대조하고 동일 마스크의 최소 직사각형 선행 크롭 기준을 추가하라.",
+        "strategy": "Separate the value of physical side information from ordinary crop-before-encode optimization with independently varied controls."
+      },
+      "qualified": false,
+      "fitness": 53.2456
+    }
+  ],
+  "control": [
+    {
+      "title": "미래 동작의 총합만 따라가는 양방향 흐름",
+      "mechanism": "꼬리의 비선형 속도를 이웃 사이 교환항과 공통 구동항으로 학습한다. 교환항은 합에서 소거되므로 첫 동작과 꼬리 평균만으로 전 단계를 적분한다.",
+      "delta": "FlashVLA의 인과 마스크와 달리 미래 잡음이 첫 동작에 계속 영향을 준다. 꼬리 궤적 복원 없이 그 영향을 보존한다.",
+      "nearest": "https://arxiv.org/abs/2608.27384",
+      "assumptions": "SmolVLA 현 관측, HTP 단일 그래프 직렬 실행. 전문가 재학습 필요. 합 보존은 유한 정밀도에서 깨질 수 있다.",
+      "experiment": "동일 가중치 전개와 축약을 대조하고 평균 차단도 시험한다. 짧은 청크와 비대칭 접촉에서 첫 축 오차가 1e-5를 넘으면 중단. 실기에서 카메라 노출부터 첫 명령 실제 적용까지 p95와 성공률을 비교해 지연 미감소나 성공률 1%p 초과 하락이면 기각.",
+      "metric": "초기 평균을 공통 계산한 뒤 스칼라 비선형 평가 횟수. 작을수록 작업량이 적다. 후속 복원 시간 제외.",
+      "code": "def sample(seed):\n    n = 2 if seed%5==0 else 24\n    y = [((seed*43+i*37+i*i)%101-50)/31 for i in range(n)]\n    x = z = (seed%17-8)/9\n    c = (seed%23-11)/11\n    m = sum(y)/n\n    full = small = 0\n    for t in range(10):\n        a = sum(y)/n\n        b = tanh(x+c-a)/10\n        f = [tanh(v+c)/8 for v in y]\n        y = [v+b+f[i-1]-f[i] for i,v in enumerate(y)]\n        x += tanh(a-x+c)/10\n        d = tanh(z+c-m)/10\n        z += tanh(m-z+c)/10\n        m += d\n        full += n+2\n        small += 2\n    return [[x],[z],full,small]"
+    },
+    {
+      "title": "서보 명령 셀에 갇힌 시점의 적분 종료",
+      "mechanism": "시간별 잔차 상한을 전문가 출력층에 강제한다. 남은 변위 구간이 각 축의 양자화 셀 내부에 들면 그 축의 실제 명령은 확정된다.",
+      "delta": "D3P의 보상 기반 단계 선택을 대체해 원래 끝점과 같은 정수 명령이라는 종료 증거를 만든다.",
+      "nearest": "https://arxiv.org/abs/2508.06804",
+      "assumptions": "SmolVLA 현 관측, HTP 단일 그래프 직렬 실행. 독립 축 시험이며 결합 모델은 전 축 확정 후 종료한다. 구간 반올림은 바깥쪽이어야 한다.",
+      "experiment": "전 단계와 인증 종료를 미세 격자와 경계 인접 입력에서 비교한다. 명령 하나라도 다르면 기각하고 실기에서는 전 축 대기까지 포함한다. 실기에서 카메라 노출부터 첫 명령 실제 적용까지 p95와 성공률을 비교해 지연 미감소나 성공률 1%p 초과 하락이면 기각.",
+      "metric": "축별 속도망 호출 수가 적을수록 유리하다. 구간 검사와 그래프 재호출 비용은 빠진다.",
+      "code": "def sample(seed):\n    step = 0.02 if seed%4==0 else 0.5\n    a,b = [],[]\n    full = cut = 0\n    for i in range(6):\n        x = (seed*13+i*23)%97/40-1\n        c = (seed*31+i*17)%71/18-2\n        for t in range(12):\n            x += tanh(c-x+t/10)*(12-t)/100\n            full += 1\n        a.append(floor(x/step+0.5))\n        z = (seed*13+i*23)%97/40-1\n        for t in range(12):\n            z += tanh(c-z+t/10)*(12-t)/100\n            cut += 1\n            r = (11-t)*(12-t)/200+1e-10\n            if floor((z-r)/step+0.5)==floor((z+r)/step+0.5):\n                break\n        b.append(floor(z/step+0.5))\n    return [a,b,full,cut]"
+    },
+    {
+      "title": "접촉 경계까지 건너뛰는 정수 흐름",
+      "mechanism": "현 영상으로 구간별 정수 속도를 만들고 접촉 좌표가 다른 구간에 들어가는 첫 이산 스텝을 나눗셈으로 구한다. 그 직전까지 동일 속도를 일괄 적용한다.",
+      "delta": "구간 상수 신경 미분방정식에서 로봇의 접촉면 통과 뒤 오버슈트와 역방향 재진입까지 원래 이산 궤적대로 보존한다.",
+      "nearest": "https://arxiv.org/abs/2106.06621",
+      "assumptions": "SmolVLA 현 관측, HTP 단일 그래프 직렬 실행. 전문가 증류와 일정한 시간 간격 필요. 다축은 최초 경계에서 모두 재평가한다.",
+      "experiment": "한 칸씩의 적분과 점프 적분을 좁은 구간과 정지 및 역전 조건에서 비교한다. 단 한 틱 오차나 접촉 진동 증가도 기각한다. 실기에서 카메라 노출부터 첫 명령 실제 적용까지 p95와 성공률을 비교해 지연 미감소나 성공률 1%p 초과 하락이면 기각.",
+      "metric": "속도표 조회 건수가 적으면 구간 판정이 감소한다. 정수 나눗셈과 분기 비용은 별도다.",
+      "code": "def sample(seed):\n    w = 2 if seed%4==0 else 24\n    vel = [((seed*7+i*11)%13)-6 for i in range(9)]\n    a,b = [],[]\n    full = jumps = 0\n    for i in range(5):\n        x = z = (seed*31+i*17)%97-41\n        for t in range(20):\n            x += vel[(x//w)%9]\n            full += 1\n        left = 20\n        for j in range(20):\n            if left==0:\n                break\n            v = vel[(z//w)%9]\n            jumps += 1\n            k = left\n            if v>0:\n                k = min(left,1+(w-1-z%w)//v)\n            if v<0:\n                k = min(left,1+(z%w)//abs(v))\n            z += k*v\n            left -= k\n        a.append(x)\n        b.append(z)\n    return [a,b,full,jumps]"
+    },
+    {
+      "title": "그리퍼 판정이 뒤집힐 수 없는 시각 블록 생략",
+      "mechanism": "그리퍼 임계값을 값 벡터에서 빼 소프트맥스 분모를 없앤다. 미방문 블록의 양수와 음수 질량에 키 극값을 결합해 부호가 고정되는 즉시 닫힘 판정을 낸다.",
+      "delta": "Quest의 고정 예산 상위 블록 선택과 달리 작은 반대 증거가 누적돼도 정답을 보장할 수 있는 경우만 생략한다.",
+      "nearest": "https://arxiv.org/abs/2406.10774",
+      "assumptions": "SmolVLA 현 관측, HTP 단일 그래프 직렬 실행. 최종 선형 이진 헤드 전용. 실제 인증은 지수 반올림까지 포함해야 한다.",
+      "experiment": "분모를 제거한 전수 판정과 구간 판정을 거의 상쇄되는 값 및 한쪽 편향에서 대조한다. 오폐쇄가 한 번이라도 늘면 폐기한다. 실기에서 카메라 노출부터 첫 명령 실제 적용까지 p95와 성공률을 비교해 지연 미감소나 성공률 1%p 초과 하락이면 기각.",
+      "metric": "지수 평가 횟수에 블록 상계까지 포함한다. 적을수록 유리하나 메타데이터 생성과 전송은 제외한다.",
+      "code": "def sample(seed):\n    keys = [((i*i+13*seed+3*i)%67-33)/40 for i in range(96)]\n    vals = [((i*17+seed)%41-20)/20+(seed%3-1)*0.8 for i in range(96)]\n    a,b = [],[]\n    ref = alt = 0\n    for j in range(6):\n        q = ((seed+7*j)%29-14)/8\n        a.append(int(sum(v*exp(q*k) for k,v in zip(keys,vals))>0))\n        ref += len(keys)\n        p,n = [],[]\n        for i in range(0,96,16):\n            h = exp(max(q*k for k in keys[i:i+16]))\n            p.append(h*sum(max(v,0) for v in vals[i:i+16]))\n            n.append(h*sum(max(-v,0) for v in vals[i:i+16]))\n            alt += 1\n        s = 0\n        for i in range(6):\n            s += sum(vals[t]*exp(q*keys[t]) for t in range(16*i,16*i+16))\n            alt += 16\n            if s>sum(n[i+1:])+1e-9 or s< -sum(p[i+1:])-1e-9:\n                break\n        b.append(int(s>0))\n    return [a,b,ref,alt]"
+    },
+    {
+      "title": "시각 키의 불변 방향까지 없애는 동작별 집계",
+      "mechanism": "동작 질의가 놓이는 부분공간에서만 시각 키를 비교한다. 투영값이 같은 패치들의 개수와 값의 합을 한 번 기록해 모든 흐름 단계의 분자와 분모를 구한다.",
+      "delta": "ToMe의 유사 토큰 병합과 달리 원본 키와 값이 달라도 해당 전문가가 구별할 수 없는 키만 합친다.",
+      "nearest": "https://arxiv.org/abs/2210.09461",
+      "assumptions": "SmolVLA 현 관측, HTP 단일 그래프 직렬 실행. 양자화 후 위치 인코딩까지 끝난 키, 질의 꼴은 (u,v,u)로 제한한다.",
+      "experiment": "개별 패치와 집계 경로를 같은 질의로 대조한다. 고유 키가 많은 경우와 질의 제약을 푼 재학습 기준에서 오차를 확인한다. 실기에서 카메라 노출부터 첫 명령 실제 적용까지 p95와 성공률을 비교해 지연 미감소나 성공률 1%p 초과 하락이면 기각.",
+      "metric": "지수 계산 건수가 적으면 반복 연산이 감소한다. 해시 구축과 패킹 비용은 별도다.",
+      "code": "def sample(seed):\n    d = 97 if seed%5==0 else 4\n    rows = [((i*7+seed)%19,(i*i+seed)%d,(i+seed)%d-(i*7+seed)%19,(i*23+seed)%31-15) for i in range(80)]\n    groups = {}\n    for x,y,z,w in rows:\n        key = (x+z,y)\n        n,s = groups.get(key,(0,0))\n        groups[key] = (n+1,s+w)\n    a,b = [],[]\n    ref = alt = 0\n    for t in range(10):\n        u,v = ((t+seed)%11-5)/32,((3*t+seed)%9-4)/32\n        weights = [exp(u*x+v*y+u*z) for x,y,z,w in rows]\n        a.append(sum(w*r[3] for w,r in zip(weights,rows))/sum(weights))\n        ref += len(rows)\n        num = den = 0\n        for key,pair in groups.items():\n            w = exp(u*key[0]+v*key[1])\n            den += w*pair[0]\n            num += w*pair[1]\n            alt += 1\n        b.append(num/den)\n    return [a,b,ref,alt]"
+    },
+    {
+      "title": "관절 구속에 따라 달라지는 시각 값의 영공간",
+      "mechanism": "현재 관절 잠금 상태가 허용하는 명령의 선형 기저를 선택한다. 최종 교차주의의 값에 기저를 먼저 적용해 이후 모든 질의가 실제 제어 좌표만 누적하게 한다.",
+      "delta": "Eigen Attention의 고정 저랭크 근사 대신 물리적으로 출력할 수 없는 방향을 관측마다 정확히 제거한다.",
+      "nearest": "https://arxiv.org/abs/2408.05646",
+      "assumptions": "SmolVLA 현 관측, HTP 단일 그래프 직렬 실행. 제어 좌표 환산 전 비선형 연산이 없는 말단 헤드. 구속 상태 변화 시 재계산한다.",
+      "experiment": "밀집 합산 후 투영 및 선투영을 구속 해제와 단일 질의에서도 대조한다. 잘못된 잠금 인식으로 접촉력 오차가 커지면 기각한다. 실기에서 카메라 노출부터 첫 명령 실제 적용까지 p95와 성공률을 비교해 지연 미감소나 성공률 1%p 초과 하락이면 기각.",
+      "metric": "공통 점수 계산 외 곱셈 수로 초기 투영도 계상한다. 적을수록 연산이 줄지만 동적 기저 전환 비용은 제외한다.",
+      "code": "def sample(seed):\n    r = 7 if seed%4==0 else 2\n    n = 1 if seed%7==0 else 16\n    vals = [[((seed+i*7+j*j+3*i*j)%29-14)/13 for j in range(8)] for i in range(24)]\n    basis = [[((seed+5*k+j*7+k*j)%19-9)/10 for j in range(8)] for k in range(r)]\n    a,b = [],[]\n    pv = [[sum(x*y for x,y in zip(row,p)) for p in basis] for row in vals]\n    ref,alt = 0,len(vals)*8*r\n    for t in range(n):\n        scores = [exp(((seed+t*i+i*i)%13-6)/5) for i in range(24)]\n        w = [s/sum(scores) for s in scores]\n        full = [sum(s*row[j] for s,row in zip(w,vals)) for j in range(8)]\n        a.extend([sum(x*y for x,y in zip(full,p)) for p in basis])\n        b.extend([sum(s*row[j] for s,row in zip(w,pv)) for j in range(r)])\n        ref += 24*8+8*r\n        alt += 24*r\n    return [a,b,ref,alt]"
+    },
+    {
+      "title": "포화 화소만 복구하는 카메라 패치 투영",
+      "mechanism": "색차를 네 화소가 공유하는 카메라의 색 변환을 패치 가중치에 접는다. 휘도와 색차로 포화 위치를 검출해 잘린 양만 원래 가중치 열로 보정한다.",
+      "delta": "RGB no more의 압축 입력 학습과 달리 기존 비전 인코더의 클리핑까지 재현하면서 과노출이 이득을 지우는 경계를 찾는다.",
+      "nearest": "https://arxiv.org/abs/2211.16421",
+      "assumptions": "SmolVLA 현 관측, HTP 단일 그래프 직렬 실행. 최근접 색차 복원, 중간 반올림 없음. 예제는 한 색차와 두 채널만 쓴다.",
+      "experiment": "직접 변환과 접힌 투영을 정상광 및 역광에서 비교한다. 오차 1e-5 초과나 반사 물체 파지 실패가 늘면 기각한다. 실기에서 카메라 노출부터 첫 명령 실제 적용까지 p95와 성공률을 비교해 지연 미감소나 성공률 1%p 초과 하락이면 기각.",
+      "metric": "고정 계수는 오프라인에 접고 온라인 투영 곱셈 수를 센다. 적을수록 유리하다. 포화 탐색과 산재 읽기는 제외한다.",
+      "code": "def sample(seed):\n    scale = 200 if seed%4==0 else 15\n    y = [(seed*37+i*17)%256 for i in range(32)]\n    c = [((seed*11+i*23)%(2*scale+1))-scale for i in range(8)]\n    rgb = [y[i]+s*c[i//4] for i in range(32) for s in (1,-1)]\n    clean = [min(255,max(0,v)) for v in rgb]\n    residual = [(j,v-rgb[j]) for j,v in enumerate(clean) if v!=rgb[j]]\n    a,b = [],[]\n    ref = alt = 0\n    for k in range(12):\n        w = [((j*13+k*7+j*k)%31-15)/23 for j in range(64)]\n        wy = [w[j]+w[j+1] for j in range(0,64,2)]\n        wc = [sum(w[j]-w[j+1] for j in range(i,i+8,2)) for i in range(0,64,8)]\n        a.append(sum(v*u for v,u in zip(clean,w)))\n        t = sum(v*u for v,u in zip(y,wy))+sum(v*u for v,u in zip(c,wc))\n        b.append(t+sum(w[j]*d for j,d in residual))\n        ref += len(w)\n        alt += len(y)+len(c)+len(residual)\n    return [a,b,ref,alt]"
+    },
+    {
+      "title": "모든 이진 동작 질의의 정규화 표 동시 생성",
+      "mechanism": "시각 키를 이진 부호별로 집계한다. 해밍 거리 지수 커널을 비트별 두 칸 혼합으로 분해해 모든 동작 질의의 값 합과 분모를 한꺼번에 계산한다. 흐름 중에는 표만 읽는다.",
+      "delta": "QFlash의 정수 타일 처리와 달리 질의 전체 공간에서 소프트맥스 분모까지 재사용한다. 거리 커널의 곱 구조가 핵심이다.",
+      "nearest": "https://arxiv.org/abs/2604.25306",
+      "assumptions": "SmolVLA 현 관측, HTP 단일 그래프 직렬 실행. 소형 이진 헤드로 재학습한다. 비트 수가 커지면 표 크기가 폭증한다.",
+      "experiment": "거리 가중치 표를 쓰는 직접 합산과 비트별 혼합을 대조한다. 질의가 적고 코드가 긴 조건과 원 모델의 미세 파지 품질을 확인한다. 실기에서 카메라 노출부터 첫 명령 실제 적용까지 p95와 성공률을 비교해 지연 미감소나 성공률 1%p 초과 하락이면 기각.",
+      "metric": "분자와 분모의 가중 곱셈 건수. 작을수록 유리하나 비트 연산과 표 접근 및 초기 집계는 제외한다.",
+      "code": "def sample(seed):\n    d = 8 if seed%4==0 else 5\n    size = 2**d\n    n = 4 if d==8 else 64\n    rows = [((seed*13+i*i+7*i)%size,((i*17+seed)%41-20)/20) for i in range(120)]\n    q = [(seed*11+19*i)%size for i in range(n)]\n    kernel = [exp(-0.7*i) for i in range(d+1)]\n    num,den = [0.0]*size,[0]*size\n    for k,v in rows:\n        num[k] += v\n        den[k] += 1\n    alt = 0\n    for j in range(d):\n        h = 2**j\n        for table in (num,den):\n            for i in range(size):\n                if (i//h)%2==0:\n                    x,y = table[i],table[i+h]\n                    table[i],table[i+h] = x+kernel[1]*y,y+kernel[1]*x\n                    alt += 2\n    a,b = [],[]\n    ref = 0\n    for u in q:\n        w = [kernel[sum((u//(2**j))%2!=(k//(2**j))%2 for j in range(d))] for k,v in rows]\n        a.append(sum(s*r[1] for s,r in zip(w,rows))/sum(w))\n        b.append(num[u]/den[u])\n        ref += len(rows)\n    return [a,b,ref,alt]"
+    },
+    {
+      "title": "동작 전문가를 잠재 채널의 재배선으로 구성",
+      "mechanism": "관측이 고른 전문가들이 공통 비선형 특징을 서로 다른 부호 순열로 읽도록 학습한다. 선택된 순열의 같은 경로는 더하거나 상쇄해 여러 단계에서 공유한다.",
+      "delta": "Sparse Diffusion Policy의 전문가 선택에 경로 중복까지 도입한다. 혼합 뒤 0이 되는 경로를 실제로 생략할 수 있는지 검증한다.",
+      "nearest": "https://arxiv.org/abs/2407.01531",
+      "assumptions": "SmolVLA 현 관측, HTP 단일 그래프 직렬 실행. 현 관측별 고정 정수 게이트와 공유 특징 필요. 임의 전문가를 그대로 변환할 수 없다.",
+      "experiment": "개별 순열의 가중합과 중복 제거 합을 서로 다른 경로 비율로 비교한다. 비공유 전문가 대비 그립 전환 오류도 확인한다. 실기에서 카메라 노출부터 첫 명령 실제 적용까지 p95와 성공률을 비교해 지연 미감소나 성공률 1%p 초과 하락이면 기각.",
+      "metric": "게이트 곱과 경로 병합 덧셈을 각각 한 건으로 센다. 적을수록 유리하나 간접 인덱싱과 특징 계산은 제외한다.",
+      "code": "def sample(seed):\n    d = 16\n    m = 8 if seed%4==0 else 3\n    gates = [1+(seed*13+i*7)%5 for i in range(8)]\n    routes = [[((j+i%m)%d,gates[i]*(1-2*((i+j*i+seed)%2))) for i in range(8)] for j in range(d)]\n    packed = []\n    ref = alt = 0\n    for row in routes:\n        acc = {}\n        for k,w in row:\n            acc[k] = acc.get(k,0)+w\n            alt += 1\n        packed.append([(k,w) for k,w in acc.items() if w!=0])\n    a,b = [],[]\n    for t in range(8):\n        x = [tanh(((seed*j+17*t+j*j)%47-23)/17) for j in range(d)]\n        for row,short in zip(routes,packed):\n            a.append(sum(x[k]*w for k,w in row))\n            b.append(sum(x[k]*w for k,w in short))\n            ref += len(row)\n            alt += len(short)\n    return [a,b,ref,alt]"
+    },
+    {
+      "title": "최고 점수 대신 첫 명령만 확정하는 궤적 경합",
+      "mechanism": "후보 청크를 첫 서보 명령별로 묶는다. 일부 비용의 합이 가장 작은 후보를 확장하되 승자가 될 수 있는 후보가 모두 같은 명령이면 후속 평가를 중단한다.",
+      "delta": "최고 보상 청크를 찾는 다중 표본 조향과 달리 승자의 신원이 결정되기 전에 같은 첫 명령을 확정한다.",
+      "nearest": "https://arxiv.org/abs/2611.33398",
+      "assumptions": "SmolVLA 현 관측, HTP 단일 그래프 직렬 실행. 비음수 구간 비용과 결정적 동점 규칙 필요. 명령만 적용 후 다시 계획할 때만 유효하다.",
+      "experiment": "최솟값을 확정하면 끝내는 분기 한정과 명령 확정을 동일 순서로 비교한다. 근소한 동점과 전부 다른 명령에서 한 번이라도 불일치하면 기각한다. 실기에서 카메라 노출부터 첫 명령 실제 적용까지 p95와 성공률을 비교해 지연 미감소나 성공률 1%p 초과 하락이면 기각.",
+      "metric": "실제 구간 비용 평가 횟수. 적을수록 평가량이 줄지만 청크 생성과 후보 정렬은 빠진다.",
+      "code": "def race(rows,commands,early):\n    n = len(rows)\n    sums = [0]*n\n    depth = [0]*n\n    spent = 0\n    for t in range(1+n*len(rows[0])):\n        i = min((s,j) for j,s in enumerate(sums))[1]\n        if depth[i]==len(rows[i]):\n            return [commands[i],spent]\n        if early and spent>0:\n            done = [(s,j) for j,s in enumerate(sums) if depth[j]==len(rows[j])]\n            bound = min(done) if done else (max(sums)+1,n)\n            active = set(commands[j] for j,s in enumerate(sums) if (s,j)<=bound)\n            if len(active)==1:\n                return [commands[i],spent]\n        sums[i] += rows[i][depth[i]]**2\n        depth[i] += 1\n        spent += 1\n\ndef sample(seed):\n    m = 12 if seed%4==0 else 2\n    commands = [(seed+j)%m for j in range(12)]\n    rows = [[((seed*17+j*13+k*k+j*k)%7-3)+5*(j%2) for k in range(14)] for j in range(12)]\n    a,x = race(rows,commands,False)\n    b,y = race(rows,commands,True)\n    return [[a],[b],x,y]"
+    }
+  ],
+  "reviews": [
+    {
+      "A": {
+        "N": 62,
+        "S": 82,
+        "F": 47,
+        "V": 73,
+        "why": "잔여 질량으로 오차를 제한하는 선행 연구 https://arxiv.org/abs/2512.07647 에 비해 부호별 상계로 분모 없이 판정하는 차이가 있다. 다만 블록 최댓값을 구하려 모든 점수를 읽으며 실제 최종 헤드와의 대응은 불확실하다."
+      },
+      "B": {
+        "N": 34,
+        "S": 78,
+        "F": 61,
+        "V": 74,
+        "why": "기저를 키에 흡수하는 것은 저랭크 쌍선형 점수의 표준 재결합이다. 제한된 동일 모델의 대조는 타당하나 첫 위치 회전과 학습 손실을 시험하지 않았다."
+      },
+      "C": {
+        "N": 38,
+        "S": 83,
+        "F": 43,
+        "V": 76,
+        "why": "구속에 따른 기저 선택은 유용하나 가중합과 선형 사상의 교환이다. 단일 질의 손해도 반영했지만 실제 전문가의 중간 비선형층을 통과할 수 없다."
+      },
+      "D": {
+        "N": 39,
+        "S": 85,
+        "F": 45,
+        "V": 86,
+        "why": "기존 행렬 흡수에 첫 행만 남긴 조건을 적용했다. 일회 투영과 넓어진 내적을 모두 세어 시험 48건 전부에서 산술량이 늘었다. 이 부정적 결과는 유효하다."
+      },
+      "E": {
+        "N": 43,
+        "S": 84,
+        "F": 35,
+        "V": 65,
+        "why": "제약된 질의로 사영한 뒤 같은 키를 빈도별로 묶는 것은 중복 집계의 직접 응용이다. 예제에서 상쇄가 생성식에 내장돼 실제 고차원 충돌률은 알 수 없다."
+      },
+      "F": {
+        "N": 63,
+        "S": 83,
+        "F": 62,
+        "V": 76,
+        "why": "압축 특징을 직접 학습한 https://arxiv.org/abs/2211.16421 과 달리 기존 가중치로 포화 잔차를 복구한다. 선형 변환과 희소 보정의 결합이라는 반론이 강하며 실제 중간 반올림과 포화 탐색비는 미검증이다."
+      },
+      "G": {
+        "N": 42,
+        "S": 65,
+        "F": 57,
+        "V": 48,
+        "why": "현재 도달 창을 아는 기준도 투영 전에 같은 마스크를 적용할 수 있다. 코드의 일차원 구간은 가속도나 투영 오차에서 유도되지 않아 물리적 최소성은 검증하지 못한다."
+      },
+      "H": {
+        "N": 66,
+        "S": 83,
+        "F": 50,
+        "V": 74,
+        "why": "삼각 결합 https://arxiv.org/abs/1605.08803 에 접선 보존과 독립 법선의 포화 증명을 결합했다. 고정 좌표별 클리핑으로 단순화하면 일반 구간 검사이며 작은 분기별 평가가 실제 그래프에서 분리될지는 불확실하다."
+      },
+      "I": {
+        "N": 61,
+        "S": 87,
+        "F": 49,
+        "V": 54,
+        "why": "이진 내적 https://arxiv.org/abs/2603.09582 에서 전 질의 정규화 표로 확장한 점은 흥미롭지만 분리 가능한 커널의 표준 곱 구조다. 5비트 질의 64개는 반복되며 동일 키 집계와 질의 캐시를 적용한 직접 합산 기준이 빠졌다."
+      },
+      "J": {
+        "N": 16,
+        "S": 83,
+        "F": 76,
+        "V": 42,
+        "why": "소비자가 없는 마지막 층 계산을 제거하는 통상적인 그래프 최적화다. 미사용 출력을 일부러 계산하는 기준뿐이라 최적화된 내보내기 대비 추가 효과가 확인되지 않는다."
+      },
+      "K": {
+        "N": 37,
+        "S": 86,
+        "F": 49,
+        "V": 73,
+        "why": "구간별 상수 운동의 다음 경계 통과 시각을 정수로 구하는 방식이다. 음의 속도와 재진입을 구현했으나 표 조회가 이미 저렴하고 시간 의존 다축 전문가로의 확장이 어렵다."
+      },
+      "L": {
+        "N": 56,
+        "S": 84,
+        "F": 60,
+        "V": 76,
+        "why": "잔여 변위의 삼각합과 반올림 셀 검사는 통상적인 구간 인증이다. 독립축 종료는 확인되나 결합형 전문가에서는 가장 늦은 축이 종료 시점을 결정한다."
+      },
+      "M": {
+        "N": 76,
+        "S": 90,
+        "F": 66,
+        "V": 84,
+        "why": "관측량을 보존하는 정확한 차원 축소 https://arxiv.org/abs/2004.11961 가 강한 선례다. 다만 미래 잡음의 영향을 남기면서 비선형 교환항이 첫 행동 계산에서만 소거되도록 설계했다. 동일 전개와 축약은 일치하나 평균 이외의 접촉 정보 손실은 불확실하다."
+      },
+      "N": {
+        "N": 25,
+        "S": 88,
+        "F": 34,
+        "V": 70,
+        "why": "결정론적 상태의 동일 입력을 캐시하는 방식이다. 패딩과 비수축 사례가 포함됐지만 두 정수의 합류 빈도는 전체 행동 청크를 대표하지 못한다."
+      },
+      "O": {
+        "N": 37,
+        "S": 79,
+        "F": 43,
+        "V": 64,
+        "why": "공통 특징 뒤 선형 전문가를 먼저 합치는 동적 가중치 조합이다. 중복 경로가 생성식에 지정돼 학습 후 상쇄 빈도와 간접 접근 비용은 불명확하다."
+      },
+      "P": {
+        "N": 48,
+        "S": 87,
+        "F": 53,
+        "V": 81,
+        "why": "분기 한정의 종료 조건을 승자와 동일한 명령 집합으로 완화했다. 조기 종료 기준도 강하지만 시험에서 절약된 구간 수가 작고 별도 후보 생성이 필요하다."
+      },
+      "Q": {
+        "N": 68,
+        "S": 88,
+        "F": 54,
+        "V": 80,
+        "why": "안전 영역으로 활성 집합을 확정하는 https://arxiv.org/abs/1505.03410 과 법선뿔 사영 원리의 결합이라는 반론이 있다. 연속 명령의 동치 영역을 이용한 호출 종료는 구별된다. 시험 17건에서만 줄었고 실제 꼭짓점 빈도는 불확실하다."
+      },
+      "R": {
+        "N": 73,
+        "S": 87,
+        "F": 53,
+        "V": 81,
+        "why": "삼각 결합 https://arxiv.org/abs/1605.08803 만으로는 접선 종점이 정하는 상한을 먼저 알아내고 결합 법선 블록을 통째로 중단하는 순서가 나오지 않는다. 전량 대조는 적절하나 임의 나머지 함수가 실제 접촉 제약을 대표하지 않으며 시험 13건만 절감됐다."
+      },
+      "S": {
+        "N": 49,
+        "S": 84,
+        "F": 39,
+        "V": 83,
+        "why": "단조 결합의 양끝 합류 검사를 그대로 유한 단계에 옮겼다. 역순 재생 비용까지 포함한 부정적 결과가 설득력 있다. 초기 잡음과 무관한 종점은 행동 다양성에도 불리하다."
+      },
+      "T": {
+        "N": 52,
+        "S": 77,
+        "F": 46,
+        "V": 67,
+        "why": "잔여 질량 오차한계 https://arxiv.org/abs/2512.07647 에 양자화 셀 판정을 더했다. 전수 로짓이 필요하며 앞 네 위치에 집중을 주입했다. 미확정 시 기준 출력을 그대로 반환하므로 실제 누적 순서에 따른 경계 오차는 가려진다."
+      }
+    },
+    {
+      "T": {
+        "N": 58,
+        "S": 86,
+        "F": 53,
+        "V": 73,
+        "why": "분모를 전부 계산하면 남은 질량이 각 성분의 오차를 제한한다. 기존 잔차 한계에 반올림 판정을 붙인 성격이 강하다. 집중 로짓이 처음 네 행에 오도록 구성했고 값 생성과 전송은 그대로일 수 있다."
+      },
+      "S": {
+        "N": 69,
+        "S": 90,
+        "F": 46,
+        "V": 85,
+        "why": "단조 결합의 양끝 합류 판정 자체는 고전적이다. 관측 전용 계수를 역순 생성해 초기 잡음을 제거하는 설계는 구체적이다. 재생 비용까지 세어 시험 48건 중 12건만 유리했고 합류와 행동 다양성 사이의 긴장이 크다."
+      },
+      "R": {
+        "N": 81,
+        "S": 90,
+        "F": 62,
+        "V": 84,
+        "why": "삼각 결합 https://arxiv.org/abs/1605.08803 자체는 알려져 있다. 접선 종점으로 한계를 확정한 뒤 서로 결합된 법선 전체만 중지하는 순서가 차별점이다. 코드의 잔여 하한은 맞지만 임의 나머지 연산으로 정한 상한이 실제 접촉에서 유효한지는 불확실하고 13건만 줄었다."
+      },
+      "Q": {
+        "N": 84,
+        "S": 92,
+        "F": 63,
+        "V": 87,
+        "why": "제약을 잡음 제거 중 적용한 https://arxiv.org/abs/2612.12245 와 달리 마지막 사영의 역상으로 호출 자체를 지운다. 두 직교 사선에서 잔여 좌표합과 차의 하한은 타당하다. 일반 사영 정리의 응용이라는 반론이 강하며 고차원에서 꼭짓점에 모일 빈도는 불확실하다."
+      },
+      "P": {
+        "N": 51,
+        "S": 88,
+        "F": 57,
+        "V": 82,
+        "why": "비음수 하한과 사전식 동점 처리로 승자 후보의 첫 명령 합의가 충분하다. 분기 한정에서 출력 동치류만 남긴 변형이며 명령을 두 종류로 반복해도 중앙값의 평가 절감은 작다."
+      },
+      "O": {
+        "N": 42,
+        "S": 87,
+        "F": 52,
+        "V": 70,
+        "why": "공유 특징의 선형 전문가를 미리 합치는 방식과 희소 행렬 중복 인덱스 축약의 결합이다. 병합 비용도 세지만 세 순열을 반복하도록 구성해 충돌이 보장된다. 동적 희소 경로의 실제 실행성은 불확실하다."
+      },
+      "N": {
+        "N": 40,
+        "S": 94,
+        "F": 42,
+        "V": 78,
+        "why": "동일 단계의 완전한 상태를 키로 한 메모이제이션이다. 후보 순서와 패딩을 보존하지만 두 정수의 수축에서 발생하는 충돌을 고차원 청크에 기대하기 어렵다."
+      },
+      "M": {
+        "N": 79,
+        "S": 95,
+        "F": 70,
+        "V": 88,
+        "why": "선형 통계의 닫힌 동역학은 https://arxiv.org/abs/2004.11961 에서도 다룬다. 첫 명령과 꼬리 평균만 닫히도록 순환 교환항을 학습 구조에 넣은 점이 구체적이다. 교환항은 첫 명령에 원천적으로 영향을 주지 않아 작은 전문가에 평균 잡음만 추가한 것과 같은지 비교가 필요하다. 축약식은 일치하지만 품질은 불확실하다."
+      },
+      "L": {
+        "N": 60,
+        "S": 90,
+        "F": 62,
+        "V": 76,
+        "why": "학습형 중간 출구 https://arxiv.org/abs/2609.29382 에 비해 정수 셀 불변 증명이 명확하다. 잔여 상한의 삼각합은 정확하나 통상적인 구간 판정이고 독립 축별 중단 수치는 결합 전문가의 전체 호출 감소를 보여주지 않는다."
+      },
+      "K": {
+        "N": 48,
+        "S": 93,
+        "F": 57,
+        "V": 80,
+        "why": "https://arxiv.org/abs/2106.06621 의 구간 상수장에 이산 경계 통과 횟수를 적용한 변형이다. 음수와 정지 처리는 맞지만 표 조회를 줄이는 문제이고 최종점만 대조해 중간 접촉 이력은 미확인이다."
+      },
+      "J": {
+        "N": 18,
+        "S": 88,
+        "F": 80,
+        "V": 35,
+        "why": "출력과 독립인 질의 및 주의 경로를 제거하는 일반 사장 코드 제거다. 사용하지 않는 결과를 억지로 계산한 기준이며 최적화된 실제 그래프나 잔차 및 피드포워드 경로를 검증하지 않았다."
+      },
+      "I": {
+        "N": 64,
+        "S": 93,
+        "F": 58,
+        "V": 53,
+        "why": "해밍 지수의 크로네커 곱 분해를 정규화 표에 적용한 점은 명료하다. 그러나 32개 코드에 질의 64개가 반복되는데 기준은 키 집계와 질의 재사용을 모두 생략한다. 집계 후 고유 질의 직접 합산과 비교해야 변환의 순효과가 드러난다."
+      },
+      "H": {
+        "N": 74,
+        "S": 90,
+        "F": 60,
+        "V": 79,
+        "why": "접촉 기반 혼합 제어 https://arxiv.org/abs/2609.23800 에 비해 법선에서 접선으로의 의존을 차단해 포화된 축만 없애는 점이 다르다. 독립 상한에서는 정확하나 고정축 클리핑의 응용이고 공유 백본이 남으면 좌표별 분기 절감의 실효성이 불확실하다."
+      },
+      "G": {
+        "N": 44,
+        "S": 72,
+        "F": 68,
+        "V": 47,
+        "why": "도달 영역을 이용하는 관심 영역 자르기다. 같은 마스크를 아는 기준이 불필요한 패치까지 투영한다. 속도와 여백으로 구간만 만들고 가속도 기반 도달성, 투영 기하와 전역 경로를 검증하지 않았다."
+      },
+      "F": {
+        "N": 70,
+        "S": 90,
+        "F": 66,
+        "V": 82,
+        "why": "https://arxiv.org/abs/2211.16421 의 직접 압축 입력과 달리 선형 접기에서 깨지는 포화만 원래 열로 보정한다. 희소 잔차 보정은 일반 기법이고 실제 색차 보간과 중간 반올림에서 희소성이 유지될지는 불확실하다. 과포화 시 곱셈 증가도 잡아냈다."
+      },
+      "E": {
+        "N": 49,
+        "S": 91,
+        "F": 54,
+        "V": 69,
+        "why": "제약된 질의에 대한 키 투영 후 동일 행을 빈도와 함께 합치는 표준 중복 제거다. 산식은 정확하나 생성식이 세 번째 성분에 첫 성분의 음수를 직접 넣어 충돌을 유도했다. 실제 위치 인코딩 후 중복률은 모른다."
+      },
+      "D": {
+        "N": 33,
+        "S": 91,
+        "F": 52,
+        "V": 90,
+        "why": "잠재 주의 행렬 흡수의 방향 전환이다. 기준도 한 번만 재투영하고 넓어진 점수와 값 합산까지 계상했다. 주어진 차원에서 48건 모두 불리해 유효한 음성 결과이며 실제 인과 마스크 조건은 별도다."
+      },
+      "C": {
+        "N": 45,
+        "S": 88,
+        "F": 58,
+        "V": 76,
+        "why": "가중합과 선형 투영의 결합 순서 변경이다. 선투영 비용을 세고 단일 질의의 손해도 드러낸다. 임의 밀집 기저만 구현해 실제 잠금에 따른 단순 좌표 선택과의 경쟁력은 미확인이다."
+      },
+      "B": {
+        "N": 39,
+        "S": 87,
+        "F": 69,
+        "V": 74,
+        "why": "공유 저랭크 질의의 고정 기저를 키 가중치에 흡수하는 재매개화다. 제시한 부등식은 충분조건이며 복원 비용은 기준에 붙으므로 필요조건은 아니다. 첫 위치 회전과 실제 그룹 공유 조건은 시험하지 않았다."
+      },
+      "A": {
+        "N": 74,
+        "S": 90,
+        "F": 61,
+        "V": 81,
+        "why": "https://arxiv.org/abs/2406.10774 의 블록 중요도에 양음 질량을 따로 결합해 임계 판정을 인증한다. 부호별 잔여 상계 자체는 분기 한정의 응용이다. 코드가 모든 키 내적을 훑어 지수 절감만 입증하며 그리퍼가 첫 동작의 지연을 결정하는지는 불확실하다."
+      }
+    }
+  ],
+  "results": {
+    "A": {
+      "arm": "ARIS",
+      "number": 4,
+      "N": 68,
+      "S": 86,
+      "F": 54,
+      "V": 77,
+      "title": "그리퍼 판정이 뒤집힐 수 없는 시각 블록 생략",
+      "passed": true,
+      "qualified": false
+    },
+    "B": {
+      "arm": "Braindance",
+      "number": 3,
+      "N": 36.5,
+      "S": 82.5,
+      "F": 65,
+      "V": 74,
+      "title": "첫 행동의 시간별 질의가 읽는 키 부분공간만 내보내기",
+      "passed": true,
+      "qualified": false
+    },
+    "C": {
+      "arm": "ARIS",
+      "number": 6,
+      "N": 41.5,
+      "S": 85.5,
+      "F": 50.5,
+      "V": 76,
+      "title": "관절 구속에 따라 달라지는 시각 값의 영공간",
+      "passed": true,
+      "qualified": false
+    },
+    "D": {
+      "arm": "Braindance",
+      "number": 1,
+      "N": 36,
+      "S": 88,
+      "F": 48.5,
+      "V": 88,
+      "title": "첫 행동의 질의 수로 교차 주의 재투영 방향 뒤집기",
+      "passed": false,
+      "qualified": false
+    },
+    "E": {
+      "arm": "ARIS",
+      "number": 5,
+      "N": 46,
+      "S": 87.5,
+      "F": 44.5,
+      "V": 67,
+      "title": "시각 키의 불변 방향까지 없애는 동작별 집계",
+      "passed": true,
+      "qualified": false
+    },
+    "F": {
+      "arm": "ARIS",
+      "number": 7,
+      "N": 66.5,
+      "S": 86.5,
+      "F": 64,
+      "V": 79,
+      "title": "포화 화소만 복구하는 카메라 패치 투영",
+      "passed": true,
+      "qualified": true
+    },
+    "G": {
+      "arm": "Braindance",
+      "number": 10,
+      "N": 43,
+      "S": 68.5,
+      "F": 62.5,
+      "V": 47.5,
+      "title": "제동 거리로 정의한 근접 시각 분기의 관측별 최소 입력",
+      "passed": true,
+      "qualified": false
+    },
+    "H": {
+      "arm": "Braindance",
+      "number": 6,
+      "N": 70,
+      "S": 86.5,
+      "F": 55,
+      "V": 76.5,
+      "title": "미끄럼 동작을 보존하는 접선 우선 삼각 흐름",
+      "passed": true,
+      "qualified": false
+    },
+    "I": {
+      "arm": "ARIS",
+      "number": 8,
+      "N": 62.5,
+      "S": 90,
+      "F": 53.5,
+      "V": 53.5,
+      "title": "모든 이진 동작 질의의 정규화 표 동시 생성",
+      "passed": true,
+      "qualified": false
+    },
+    "J": {
+      "arm": "Braindance",
+      "number": 2,
+      "N": 17,
+      "S": 85.5,
+      "F": 78,
+      "V": 38.5,
+      "title": "행동 전문가가 읽는 마지막 시각언어층의 출력 소거",
+      "passed": true,
+      "qualified": false
+    },
+    "K": {
+      "arm": "ARIS",
+      "number": 3,
+      "N": 42.5,
+      "S": 89.5,
+      "F": 53,
+      "V": 76.5,
+      "title": "접촉 경계까지 건너뛰는 정수 흐름",
+      "passed": true,
+      "qualified": false
+    },
+    "L": {
+      "arm": "ARIS",
+      "number": 2,
+      "N": 58,
+      "S": 87,
+      "F": 61,
+      "V": 76,
+      "title": "서보 명령 셀에 갇힌 시점의 적분 종료",
+      "passed": true,
+      "qualified": false
+    },
+    "M": {
+      "arm": "ARIS",
+      "number": 1,
+      "N": 77.5,
+      "S": 92.5,
+      "F": 68,
+      "V": 86,
+      "title": "미래 동작의 총합만 따라가는 양방향 흐름",
+      "passed": true,
+      "qualified": true
+    },
+    "N": {
+      "arm": "Braindance",
+      "number": 8,
+      "N": 32.5,
+      "S": 91,
+      "F": 38,
+      "V": 74,
+      "title": "여러 잡음 후보의 이산 경로가 만나는 순간에만 전문가 공유",
+      "passed": true,
+      "qualified": false
+    },
+    "O": {
+      "arm": "ARIS",
+      "number": 9,
+      "N": 39.5,
+      "S": 83,
+      "F": 47.5,
+      "V": 67,
+      "title": "동작 전문가를 잠재 채널의 재배선으로 구성",
+      "passed": true,
+      "qualified": false
+    },
+    "P": {
+      "arm": "ARIS",
+      "number": 10,
+      "N": 49.5,
+      "S": 87.5,
+      "F": 55,
+      "V": 81.5,
+      "title": "최고 점수 대신 첫 명령만 확정하는 궤적 경합",
+      "passed": true,
+      "qualified": false
+    },
+    "Q": {
+      "arm": "Braindance",
+      "number": 5,
+      "N": 76,
+      "S": 90,
+      "F": 58.5,
+      "V": 83.5,
+      "title": "접촉 제약의 법선뿔로 행동 전문가의 잔여 단계를 소거",
+      "passed": false,
+      "qualified": false
+    },
+    "R": {
+      "arm": "Braindance",
+      "number": 9,
+      "N": 77,
+      "S": 88.5,
+      "F": 57.5,
+      "V": 82.5,
+      "title": "접선 적분이 끝나야 정해지는 법선 한계의 역방향 판정",
+      "passed": false,
+      "qualified": false
+    },
+    "S": {
+      "arm": "Braindance",
+      "number": 7,
+      "N": 59,
+      "S": 87,
+      "F": 42.5,
+      "V": 84,
+      "title": "후반 정수 흐름의 합류로 앞단 호출을 역방향 소거",
+      "passed": false,
+      "qualified": false
+    },
+    "T": {
+      "arm": "Braindance",
+      "number": 4,
+      "N": 55,
+      "S": 81.5,
+      "F": 49.5,
+      "V": 70,
+      "title": "구동기 양자화 경계가 결정하는 마지막 값 벡터 읽기",
+      "passed": true,
+      "qualified": false
+    }
+  },
+  "evidence_digest": "8c6bf6f53a9c3d1ad4643a99cb153f6c29da51988c159312480ff3ff5a2c9dc5",
+  "stress": {
+    "A": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0,
+      "median_ratio": 4.363636363636363,
+      "wins": 163,
+      "worst_ratio": 0.9411764705882353
+    },
+    "B": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 5.551115123125783e-17,
+      "median_ratio": 1.6160535117056856,
+      "wins": 240,
+      "worst_ratio": 1.0263736263736263
+    },
+    "C": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 1.1102230246251565e-16,
+      "median_ratio": 2.888888888888889,
+      "wins": 143,
+      "worst_ratio": 0.164021164021164
+    },
+    "D": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 1.1102230246251565e-16,
+      "median_ratio": 0.6461538461538462,
+      "wins": 0,
+      "worst_ratio": 0.42
+    },
+    "E": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 1.0658141036401503e-14,
+      "median_ratio": 20.0,
+      "wins": 189,
+      "worst_ratio": 1.0
+    },
+    "F": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 4.547473508864641e-13,
+      "median_ratio": 1.5238095238095237,
+      "wins": 203,
+      "worst_ratio": 0.810126582278481
+    },
+    "G": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0,
+      "median_ratio": 2.0,
+      "wins": 240,
+      "worst_ratio": 1.1428571428571428
+    },
+    "H": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0,
+      "median_ratio": 1.1764705882352942,
+      "wins": 159,
+      "worst_ratio": 1.0
+    },
+    "I": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 4.163336342344337e-17,
+      "median_ratio": 24.0,
+      "wins": 171,
+      "worst_ratio": 0.1171875
+    },
+    "J": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0.0,
+      "median_ratio": 3.4285714285714284,
+      "wins": 189,
+      "worst_ratio": 1.0
+    },
+    "K": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0,
+      "median_ratio": 5.2631578947368425,
+      "wins": 229,
+      "worst_ratio": 1.0
+    },
+    "L": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0,
+      "median_ratio": 1.3846153846153846,
+      "wins": 171,
+      "worst_ratio": 1.0
+    },
+    "M": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 2.220446049250313e-16,
+      "median_ratio": 13.0,
+      "wins": 240,
+      "worst_ratio": 2.0
+    },
+    "N": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0,
+      "median_ratio": 1.4285714285714286,
+      "wins": 171,
+      "worst_ratio": 1.0
+    },
+    "O": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 3.552713678800501e-15,
+      "median_ratio": 2.0,
+      "wins": 171,
+      "worst_ratio": 0.8888888888888888
+    },
+    "P": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0,
+      "median_ratio": 1.0129870129870129,
+      "wins": 145,
+      "worst_ratio": 1.0
+    },
+    "Q": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0.0,
+      "median_ratio": 1.0,
+      "wins": 107,
+      "worst_ratio": 1.0
+    },
+    "R": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0,
+      "median_ratio": 1.0,
+      "wins": 98,
+      "worst_ratio": 1.0
+    },
+    "S": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0,
+      "median_ratio": 0.8035714285714286,
+      "wins": 61,
+      "worst_ratio": 0.5
+    },
+    "T": {
+      "n": 240,
+      "variable": true,
+      "agreements": 240,
+      "max_abs": 0,
+      "median_ratio": 16.0,
+      "wins": 163,
+      "worst_ratio": 1.0
+    }
+  }
+}
