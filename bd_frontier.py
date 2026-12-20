@@ -13,6 +13,7 @@ from bd_depth import CONTRACT, ROOTS, folder, founder
 from bd_dual import ask, encode, read
 from bd_open import validate
 from bd_runtime import digest, save
+from braindance_research.ratings import validate_sheet
 
 SIGNAL = """def sample(seed):
     s=seed
@@ -543,18 +544,8 @@ def compare(a):
                     raise
                 pending = True
                 continue
-            if set(sheet) != set(group):
-                raise ValueError("Missing ratings")
+            validate_sheet(sheet, group)
             for tag, v in sheet.items():
-                if (
-                    set(v) != {"N", "F", "why"}
-                    or not isinstance(v["why"], str)
-                    or not v["why"].strip()
-                    or not all(
-                        type(v[k]) in (int, float) and 0 <= v[k] <= 100 for k in "NF"
-                    )
-                ):
-                    raise ValueError("Bad rating")
                 pool[tag].setdefault("reviews", {})[judge] = v
     if pending:
         raise SystemExit(2)

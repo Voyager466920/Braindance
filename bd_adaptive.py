@@ -5,10 +5,8 @@ import ast
 import fcntl
 import random
 import shutil
-import subprocess
 import tempfile
 from pathlib import Path
-from statistics import median
 
 import bd_aris
 from bd_depth import (
@@ -20,11 +18,12 @@ from bd_depth import (
     signature,
     stress_oracle,
 )
-from bd_dgm import isolated, rank_for_research
+from bd_dgm import rank_for_research
 from bd_dual import ask, encode, read
 from bd_open import validate
 from bd_runtime import digest, save
-from bd_seed import seed
+from braindance_research.measurement import benchmark
+from braindance_research.ratings import validate_sheet
 
 AUDIO_INPUT = """def sample(seed):
     x=[]
@@ -126,36 +125,7 @@ def stalled(history):
 
 
 def measure(oracle, code, previous, split):
-    seeds = random.Random(132947 if split in ("dev", "probe-dev") else 9851241).sample(
-        range(1, 10**8), 24 if split in ("dev", "probe-dev") else 48
-    )
-    if split == "stress":
-        seeds = list(range(24, 72))
-    a = seed()
-    a["source"] = code
-    try:
-        raw = isolated(a, op="ablate", oracle=oracle, previous=previous, seeds=seeds)
-        if len(raw) != len(seeds):
-            raise ValueError("Incomplete run")
-        t = [[median(x[j]) for x in raw] for j in range(1, 5)]
-        tail = [sorted(v)[(95 * len(v) - 1) // 100] for v in t]
-
-        def ratio(j):
-            return round(median(x / y for x, y in zip(t[j], t[1])), 4)
-
-        return {
-            "raw": raw,
-            "summary": {
-                "exact": True,
-                "speedup": ratio(0),
-                "gain": ratio(2),
-                "parent_gain": ratio(3),
-                "p95_ns": tail,
-                "wins": sum(x > y for x, y in zip(t[2], t[1])),
-            },
-        }
-    except (ValueError, ArithmeticError, TypeError, subprocess.TimeoutExpired) as e:
-        return {"raw": [], "summary": {"exact": False, "error": str(e)[:200]}}
+    return benchmark(oracle, code, split, previous=previous)
 
 
 def supported(v):
@@ -544,18 +514,8 @@ def review(a, cfg, rows):
                     raise
                 waiting = True
                 continue
-            if set(sheet) != set(group):
-                raise ValueError("Incomplete review")
+            validate_sheet(sheet, group)
             for tag, v in sheet.items():
-                if (
-                    set(v) != {"N", "F", "why"}
-                    or not isinstance(v["why"], str)
-                    or not v["why"].strip()
-                    or not all(
-                        type(v[k]) in (int, float) and 0 <= v[k] <= 100 for k in "NF"
-                    )
-                ):
-                    raise ValueError("Invalid rating")
                 r = pool[tags[tag]]
                 r.setdefault("reviews", {})[judge] = v
                 r["tag"] = tag

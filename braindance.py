@@ -308,16 +308,31 @@ def numbered(paths):
     return out
 
 
+MODULES = {
+    name: "bd_" + name
+    for name in (
+        "aris",
+        "dual",
+        "open",
+        "qd",
+        "swarm",
+        "depth",
+        "adaptive",
+        "frontier",
+        "dgm",
+    )
+}
+MODULES["evolve"] = "braindance_research.cli"
+MODULES["explore"] = "braindance_research.explore"
+
+
 def main():
-    if sys.argv[1:2] in (["aris"], ["dual"], ["open"], ["qd"], ["swarm"], ["depth"], ["adaptive"], ["frontier"]):
-        import importlib
-        return importlib.import_module("bd_" + sys.argv.pop(1)).main()
+    from importlib import import_module
+
+    if len(sys.argv) > 1 and sys.argv[1] in MODULES:
+        return import_module(MODULES[sys.argv.pop(1)]).main()
     from bd_skills import SKILLS
 
-    if sys.argv[1:2] == ["dgm"]:
-        from bd_dgm import main as evolve_code
-
-        return evolve_code()
     command = "overnight"
     if len(sys.argv) > 1:
         aliases = {

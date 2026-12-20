@@ -135,6 +135,12 @@ def run(data):
                         times[j].append(elapsed)
             cases.append([expected, *times])
         return cases
+    if data["op"] == "intervention":
+        sample = program(agent["source"], experiment=True)["sample"]
+        return [
+            [sample(n, True, True), sample(n, False, True), sample(n, True, False)]
+            for n in data["seeds"]
+        ]
     if data["op"] == "experiment":
         sample = program(agent["source"], experiment=True)["sample"]
         return [sample(n) for n in data["seeds"]]

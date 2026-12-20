@@ -3,20 +3,20 @@
 import argparse
 import fcntl
 import random
-import subprocess
 import tempfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from statistics import mean, median
 
 import bd_aris
-from bd_dgm import change, check, evaluate, isolated, rank_for_research, snapshot
+from bd_dgm import change, check, evaluate, rank_for_research, snapshot
 from bd_dual import ask, encode, read
 from bd_open import number, validate
 from bd_runtime import digest, save
 from bd_seed import seed
 from bd_swarm import splice
 from bd_tasks import make
+from braindance_research.measurement import benchmark
 
 ROOTS = [
     {
@@ -76,33 +76,7 @@ Implement def sample(data) returning exactly the same list of Python integers as
 
 
 def measure(oracle, code, split):
-    ns = random.Random(132947 if split == "dev" else 9851241).sample(
-        range(1, 10**8), 24 if split == "dev" else 48
-    )
-    if split == "stress":
-        ns = list(range(24, 72))
-    agent = seed()
-    agent["source"] = code
-    try:
-        raw = isolated(agent, op="paired", oracle=oracle, seeds=ns)
-        if len(raw) != len(ns) or len({tuple(v[0]) for v in raw}) < 2:
-            raise ValueError("No variation")
-        times = [[median(x[j]) for x in raw] for j in (1, 2)]
-        ref, cand = times
-        ratios = [x / y for x, y in zip(ref, cand)]
-        tail = [sorted(t)[(95 * len(t) - 1) // 100] for t in times]
-        summary = {
-            "n": len(ns),
-            "exact": True,
-            "ref_ns": median(ref),
-            "candidate_ns": median(cand),
-            "p95_ns": tail,
-            "speedup": round(median(ratios), 4),
-            "wins": sum(x > 1 for x in ratios),
-        }
-        return {"summary": summary, "raw": raw}
-    except (ValueError, TypeError, subprocess.TimeoutExpired, ArithmeticError) as e:
-        return {"summary": {"exact": False, "error": str(e)[:180]}, "raw": []}
+    return benchmark(oracle, code, split)
 
 
 def folder(a, arm, i, g):
