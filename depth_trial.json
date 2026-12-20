@@ -1,0 +1,3852 @@
+{
+  "config": {
+    "roots": [
+      {
+        "title": "관절 명령의 가중합",
+        "mechanism": "정수 어텐션 가중치로 각 관절의 값을 합산하고 양자화된 첫 명령을 복원한다.",
+        "oracle": "def sample(seed):\n    n=64\n    state=seed\n    p=[]\n    rows=[[] for j in range(7)]\n    for i in range(n):\n        state=(state*48271)%2147483647\n        p.append(1+state%127+int(seed%3==0 and i==seed%n)*30000)\n        for j in range(7):\n            state=(state*48271)%2147483647\n            rows[j].append(state%65536 if seed%4 else (state%16)*4096)\n    return [p,rows,128*2**(seed%7)]\ndef reference(data):\n    p,rows,q=data\n    den=sum(p)*q\n    return [sum(a*b for a,b in zip(row,p))//den for row in rows]\n"
+      },
+      {
+        "title": "정수 영상 보간과 패치 투영",
+        "mechanism": "작은 입력 영상을 정수 반올림으로 보간한 후 선형 패치 임베딩을 계산한다.",
+        "oracle": "def sample(seed):\n    state=seed\n    x=[]\n    for i in range(16):\n        state=(state*48271)%2147483647\n        x.append(state%256 if seed%3 else (state%4)*64)\n    weights=[]\n    for h in range(16):\n        row=[]\n        for j in range(64):\n            state=(state*48271)%2147483647\n            row.append(state%31-15)\n        weights.append(row)\n    return [x,weights]\ndef reference(data):\n    x,w=data\n    y=[]\n    for i in range(8):\n        for j in range(8):\n            a,b=i//2,min(3,(i+1)//2)\n            c,d=j//2,min(3,(j+1)//2)\n            y.append((x[a*4+c]+x[a*4+d]+x[b*4+c]+x[b*4+d]+2)//4)\n    return [sum(a*b for a,b in zip(row,y)) for row in w]\n"
+      }
+    ],
+    "task": "Invent a genuinely non-obvious research mechanism for mobile NPU VLA (SmolVLA or pi0.5). Open problem selection. One HTP graph at a time. Do not assume HMX/HVX/DMA run concurrently. CPU and Adreno allowed. Current observations only. No device access. Seek consequential new mechanisms, not tuning. Identify closest primary work and a falsifiable delta. State boundaries for eventual camera-to-first-applied-action p95, quality and failure cases. No unmeasured hardware claims. A null or negative result is useful.\n",
+    "papers": [
+      {
+        "title": "Deploying and Optimizing SmolVLA Base on AMD XDNA 2",
+        "abstract": "We adapted a first-generation AMD XDNA deployment to run the pretrained SmolVLA Base 450M policy on XDNA 2. Getting the model to execute required correcting kernel interfaces, data layouts, and memory allocation for AIE2P. The first working versions still submitted many small kernels and repeatedly moved intermediate results. We reorganized Vision into persistent layer programs, completed the Connector reduction within one device graph, and reused buffers and weights across the Backbone and Action Expert. Tests with varying observations also exposed errors in cache reuse, normalization precision, and nonlinear evaluation. After these corrections, all core forward arithmetic runs on the NPU with a representative end-to-end latency of 1.461 s, compared with 0.516 s for PyTorch on the same host CPU. Final actions pass the fixed PyTorch elementwise tolerance in all 25 synthetic, 100 DROID replay, and eight additional cases. Some internal twelve-layer Vision tensors still exceed that tolerance.",
+        "url": "https://arxiv.org/abs/2612.04387"
+      },
+      {
+        "title": "RealtimeWAM: One-Step Asynchronous World Action Models",
+        "abstract": "World Action Models (WAMs) incorporate visual representations from video generation backbones to guide action prediction. Recent efficient WAMs adopt Mixture-of-Transformers (MoT) architectures and compute video representations once for reuse by the action expert. However, intra-expert iteration (\\ie, multi-step action denoising) and inter-expert waiting (\\ie, sequential execution of the video and action experts) still limit inference efficiency. To this end, we present RealtimeWAM, an extremely efficient WAM variant with one-step action generation and asynchronous inference, addressing these two bottlenecks. To reduce intra-expert iteration, we propose Teacher-Anchored Consistency Distillation (TACD) to address a local-global error gap: low local consistency error alone does not guarantee accurate final actions. TACD supplements local consistency with explicit supervision from the frozen teacher's multi-step rollout endpoint, enabling accurate one-step action generation. Additionally, we propose Cross-Expert Wavefront Pipelining (CEWP) to eliminate unnecessary expert-level waiting. It overlaps the two experts through block-wise sharing of the video KV cache, synchronizing only immediately before the corresponding action attention consumes it. Extensive experiments across diverse benchmarks (\\eg, LIBERO, LIBERO-Plus and RoboTwin) and model variants (\\eg, Fast-WAM and Faster-WAM) demonstrate the superiority of RealtimeWAM. Notably, RealtimeWAM maintains near-lossless performance (\\ie, $<1\\%$ drop) across these benchmarks while delivering significant end-to-end speedup (\\eg, $\\sim25\\times$ on H100). Our code and checkpoints are available via this \\href{https://github.com/ModelTC/LightX2V/tree/main/scripts/realtimewam}{link}.",
+        "url": "https://arxiv.org/abs/2610.06617"
+      },
+      {
+        "title": "Real-Time Execution of Action Chunking Flow Policies",
+        "abstract": "Modern AI systems, especially those interacting with the physical world, increasingly require real-time performance. However, the high latency of state-of-the-art generalist models, including recent vision-language action models (VLAs), poses a significant challenge. While action chunking has enabled temporal consistency in high-frequency control tasks, it does not fully address the latency problem, leading to pauses or out-of-distribution jerky movements at chunk boundaries. This paper presents a novel inference-time algorithm that enables smooth asynchronous execution of action chunking policies. Our method, real-time chunking (RTC), is applicable to any diffusion- or flow-based VLA out of the box with no re-training. It generates the next action chunk while executing the current one, \"freezing\" actions guaranteed to execute and \"inpainting\" the rest. To test RTC, we introduce a new benchmark of 12 highly dynamic tasks in the Kinetix simulator, as well as evaluate 6 challenging real-world bimanual manipulation tasks. Results demonstrate that RTC is fast, performant, and uniquely robust to inference delay, significantly improving task throughput and enabling high success rates in precise tasks $\\unicode{x2013}$ such as lighting a match $\\unicode{x2013}$ even in the presence of significant latency. See https://pi.website/research/real_time_chunking for videos.",
+        "url": "https://arxiv.org/abs/2506.07339"
+      },
+      {
+        "title": "How Fast Can I Run My VLA? Demystifying VLA Inference Performance with VLA-Perf",
+        "abstract": "Vision-Language-Action (VLA) models have recently demonstrated impressive capabilities across various embodied AI tasks. While deploying VLA models on real-world robots imposes strict real-time inference constraints, the inference performance landscape of VLA remains poorly understood due to the large combinatorial space of model architectures and inference systems. In this paper, we ask a fundamental research question: How should we design future VLA models and systems to support real-time inference? To address this question, we first introduce VLA-Perf, an analytical performance model that can analyze inference performance for arbitrary combinations of VLA models and inference systems. Using VLA-Perf, we conduct the first systematic study of the VLA inference performance landscape. From a model-design perspective, we examine how inference performance is affected by model scaling, model architectural choices, long-context video inputs, asynchronous inference, and dual-system model pipelines. From the deployment perspective, we analyze where VLA inference should be executed -- on-device, on edge servers, or in the cloud -- and how hardware capability and network performance jointly determine end-to-end latency. By distilling 15 key takeaways from our comprehensive evaluation, we hope this work can provide practical guidance for the design of future VLA models and inference systems.",
+        "url": "https://arxiv.org/abs/2602.18397"
+      },
+      {
+        "title": "VLALagBench: Understanding When and Why VLA Inference Latency Matters",
+        "abstract": "Vision-language-action (VLA) models offer a promising path toward general-purpose robot manipulation. While inference latency can affect task success in a constantly evolving physical world, the relationship between latency and task success rate remains poorly understood. In this paper, we introduce VLALagBench, a comprehensive benchmark for studying VLA inference latency sensitivity across task types, object speeds, execution modes (synchronous and asynchronous), and VLA policies. Using VLALagBench, we find that even a modest inference latency of 100 ms can nearly halve task success on moving targets, with sensitivity varying substantially across tasks and policies. These differences reflect task-specific requirements for precision and continuous motion. By overlapping inference with action execution, asynchronous execution can recover some of the lost success at the cost of more frequent inference requests. Building on these findings, we develop an empirical model that predicts task success from limited calibration data, achieving root-mean-square prediction errors of only 5.7-7.8% across various VLA policies. Given an inference system's latency and per-robot throughput, these predictions guide the selection of system-specific VLA algorithm configurations to maximize task success. We believe VLALagBench and these findings provide a solid foundation for future robotics algorithm-system co-design.",
+        "url": "https://arxiv.org/abs/2611.03103"
+      },
+      {
+        "title": "SR-VLA: Stall-Reduced VLA Execution via Predicted-Input Lookahead and Selective KV Cache Repair",
+        "abstract": "Vision-language-action (VLA) policies incur control stalls when inference blocks the next action chunk. Asynchronous early inference can hide latency, but its results may be inconsistent with the arriving actual inputs. Unconditional reuse risks acting on mismatched inputs, whereas full recomputation discards useful precomputation. We propose SR-VLA, combining predicted-input lookahead with selective KV cache repair. During current chunk execution, a lightweight action-conditioned predictor generates next-boundary visual observations and proprioceptive state. These predictions, together with the task instruction, drive the frozen VLA to precompute a speculative KV cache and action chunk. After real inputs are available to VLA, predicted--real differences and task conditions determine whether to accept the action chunk or trigger selective KV repair. On LIBERO, SR-VLA achieves $2.67\\times$ and $1.27\\times$ query speedups over the respective synchronous $π_{0.5}$ and OpenVLA-OFT baselines, while maintaining competitive average task success rates. Under target-motion perturbation, success remains baseline-comparable, with $1.52\\times$--$1.93\\times$ query speedup.",
+        "url": "https://arxiv.org/abs/2611.22356"
+      },
+      {
+        "title": "EagleVLA: Towards Onboard Real-Time Robot Control via Foresight-Aligned Asynchronous Inference",
+        "abstract": "Vision-Language-Action (VLA) models have achieved impressive performance on diverse embodied tasks. However, deploying VLA models on low-power onboard devices, such as the Jetson Orin, remains challenging due to their high computational complexity, which leads to substantial inference latency and low control frequency. Asynchronous inference can partially mask this latency by parallelizing action execution and subsequent inference, but it introduces two critical issues: perception-execution misalignment and long reaction time. In this paper, we propose EagleVLA, a method for efficient VLA deployment on onboard devices via Foresight-Aligned Asynchronous Correction. To address misalignment, we train a lightweight future correction module that predicts future environment representations, allowing the action expert to predict actions from the future time step. To reduce reaction time, we introduce confidence-based scheduling optimization that adaptively balances VLM and action expert invocations. We also build a llama.cpp-based inference engine tailored for onboard VLA deployment, with system-level optimizations including CUDA graph reuse, GPU-resident intermediate buffering, and flow unrolling. Extensive experiments demonstrate that EagleVLA achieves 14.71x and 9.20x improvements in control frequency compared with naive PyTorch and vla.cpp on Jetson Orin, while outperforming VLASH by 14.8% in success rate on LIBERO benchmark. The code of our asynchronous algorithm is available on https://github.com/PKU-SEC-Lab/EagleVLA, and our efficient llama.cpp-based inference engine is available on https://github.com/PKU-SEC-Lab/EagleVLA-Edge.",
+        "url": "https://arxiv.org/abs/2607.12659"
+      },
+      {
+        "title": "Recursive Attention",
+        "abstract": "Merge disjoint attention states per query using logsumexp and weighted partial outputs.",
+        "url": "https://docs.flashinfer.ai/tutorials/recursive_attention.html"
+      }
+    ],
+    "engine": "local",
+    "arms": [
+      "off",
+      "on"
+    ],
+    "every": 3,
+    "skill": "fe39104df1d74e71d260e0957dc3a319dd2aa11e04d1ffa4b7f314bc3a4e685d",
+    "contract": "0a4b5ed3db23fd7248a08a968040201d18ef4841aea19da261095c276a67447e"
+  },
+  "selected": {
+    "off/0": "X10-3",
+    "off/1": "X04-3",
+    "on/0": "X10-1",
+    "on/1": "X04-1"
+  },
+  "stats": {
+    "off": {
+      "n": 20,
+      "N": 45.075,
+      "S": 90.55,
+      "F": 60.975,
+      "V": 65.675,
+      "code_N": 31.55,
+      "passed": 0,
+      "exact": 20,
+      "faster": 20,
+      "tail": 20,
+      "median_cpu": 1.74565
+    },
+    "on": {
+      "n": 20,
+      "N": 42.225,
+      "S": 90.725,
+      "F": 63.525,
+      "V": 69.625,
+      "code_N": 28.55,
+      "passed": 0,
+      "exact": 20,
+      "faster": 20,
+      "tail": 20,
+      "median_cpu": 1.3721
+    }
+  },
+  "rows": [
+    {
+      "generation": 1,
+      "parent": "cced5c02f3a0f0f1b5e473b37f1dd6c43bef850d94e09886a2596c16110e835d",
+      "hash": "75134881ae0a7a62c297d0e9195f60ce9dfb66b2def58d85ce745055d155c58e",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "첫 명령 전용 8열 부분 내적 축약",
+        "mechanism": "HTP 단일 그래프에서 가중치 64개를 로컬에 두고 7행을 순서대로 읽는다. 연속 8열씩 곱을 묶고 부분합만 넓혀 누적한 뒤 정확히 나눈 7개 명령만 반출한다.",
+        "delta": "SmolVLA XDNA의 completed the Connector reduction과 유사하지만 첫 명령의 열별 곱 전달을 타일 내부에서 없앤다. 행 전체 생성기 대신 블록 합을 전달한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "7×64 정수 입력과 양의 분모. 장치에서는 곱과 합 범위에 맞춰 다중 워드 누적한다. 최대 교란은 파이썬 반복 비용이다.",
+        "experiment": "동일 행 배치로 원본과 8열 축약을 교차 재생한다. 단일 큰 가중치와 양자화 경계에서 오차 및 로컬 정렬 비용을 확인한다.",
+        "metric": "카메라 노출부터 첫 실제 동작 적용까지 p95(전처리·큐·복사·제어 포함), 읽기 바이트, 명령 불일치 수와 조작 성공률. 불일치 또는 지연 개선 부재 시 기각. CPU 결과만으로 기기 이득을 주장하지 않는다.",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    out=[]\n    for r in rows:\n        s=0\n        for i in range(0,len(p),8):\n            s+=r[i]*p[i]+r[i+1]*p[i+1]+r[i+2]*p[i+2]+r[i+3]*p[i+3]+r[i+4]*p[i+4]+r[i+5]*p[i+5]+r[i+6]*p[i+6]+r[i+7]*p[i+7]\n        out.append(s//den)\n    return out\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21452.25,
+        "candidate_ns": 19579.75,
+        "p95_ns": [
+          22649.0,
+          20586.0
+        ],
+        "speedup": 1.0902,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 0,
+      "tag": "X01-0",
+      "judges": [
+        {
+          "N": 32,
+          "S": 90,
+          "F": 63,
+          "V": 80,
+          "why": "통상적인 8항 루프 펼치기와 블록 내적이다. 넓은 부분합과 정확한 정수 나눗셈 비용이 남고 파이썬 반복 절감만으로 전송 감소를 알 수 없다."
+        },
+        {
+          "N": 26,
+          "S": 84,
+          "F": 60,
+          "V": 75,
+          "why": "기존 내적의 8항 루프 전개와 블록 축약이다. 부분합을 넓히기 전 오버플로와 음수 내림 나눗셈 비용이 관건이며 파이썬 시간으로 전송량 감소는 확인되지 않는다."
+        }
+      ],
+      "N": 29,
+      "S": 87,
+      "F": 61.5,
+      "V": 77.5,
+      "merit": 53.903,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 22141.25,
+        "candidate_ns": 20077.5,
+        "p95_ns": [
+          24102.0,
+          21557.5
+        ],
+        "speedup": 1.1121,
+        "wins": 47
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21349.75,
+        "candidate_ns": 19584.75,
+        "p95_ns": [
+          23475.0,
+          20671.5
+        ],
+        "speedup": 1.0973,
+        "wins": 47
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 4,
+          "why": "내적 반복문을 여덟 항씩 펼쳤다."
+        },
+        {
+          "N": 8,
+          "why": "여덟 항씩 처리하는 부분 루프 전개다."
+        }
+      ],
+      "code_N": 6
+    },
+    {
+      "generation": 2,
+      "parent": "971764f7756398b26241be7a9c5fcaab6c9f5755a434272f7aefcb487278f930",
+      "hash": "fc9cd0fd9cc8c629e43073382b59b3f099d126d5c8abdd69c9bfe2eb1e0f2563",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "관절 간 공유하는 고정 가중치 방송",
+        "mechanism": "현재 프레임 가중치를 한 번 풀어 열별로 고정하고 일곱 행에 재사용한다. HTP 단일 그래프는 64열 가중치 벡터를 유지하고 행별 연속 로드와 넓은 내적 후 명령 일곱 개만 반환한다.",
+        "delta": "CPU 1.0902배였던 8열 축약에서 매 블록 주소 생성과 가중치 재조회가 남았다. SmolVLA XDNA의 buffers and weights 재사용과 달리 관측마다 변하는 계수를 한 호출 안에서만 공유한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "7×64 고정, 양의 분모, 장치 누산 폭 보장. 파이썬 지역 변수 접근 이득이 장치의 레지스터 유출 비용을 가릴 수 있다.",
+        "experiment": "같은 전개식의 계수 직접 참조판과 방송판을 교차 측정한다. 연속 프레임에서 최대 가중치 위치를 반전시켜 오래된 값 재사용과 레지스터 유출을 검사한다.",
+        "metric": "카메라 노출부터 첫 실제 동작 적용까지 p95(전처리·큐·복사·제어 포함), 읽기 바이트, 명령 불일치 수와 조작 성공률. 불일치 또는 지연 개선 부재 시 기각. CPU 결과만으로 기기 이득을 주장하지 않는다.",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24,w25,w26,w27,w28,w29,w30,w31,w32,w33,w34,w35,w36,w37,w38,w39,w40,w41,w42,w43,w44,w45,w46,w47,w48,w49,w50,w51,w52,w53,w54,w55,w56,w57,w58,w59,w60,w61,w62,w63=p\n    return [(r[0]*w0+r[1]*w1+r[2]*w2+r[3]*w3+r[4]*w4+r[5]*w5+r[6]*w6+r[7]*w7+r[8]*w8+r[9]*w9+r[10]*w10+r[11]*w11+r[12]*w12+r[13]*w13+r[14]*w14+r[15]*w15+r[16]*w16+r[17]*w17+r[18]*w18+r[19]*w19+r[20]*w20+r[21]*w21+r[22]*w22+r[23]*w23+r[24]*w24+r[25]*w25+r[26]*w26+r[27]*w27+r[28]*w28+r[29]*w29+r[30]*w30+r[31]*w31+r[32]*w32+r[33]*w33+r[34]*w34+r[35]*w35+r[36]*w36+r[37]*w37+r[38]*w38+r[39]*w39+r[40]*w40+r[41]*w41+r[42]*w42+r[43]*w43+r[44]*w44+r[45]*w45+r[46]*w46+r[47]*w47+r[48]*w48+r[49]*w49+r[50]*w50+r[51]*w51+r[52]*w52+r[53]*w53+r[54]*w54+r[55]*w55+r[56]*w56+r[57]*w57+r[58]*w58+r[59]*w59+r[60]*w60+r[61]*w61+r[62]*w62+r[63]*w63)//den for r in rows]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21562.75,
+        "candidate_ns": 13064.5,
+        "p95_ns": [
+          22424.0,
+          13525.5
+        ],
+        "speedup": 1.6475,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 0,
+      "tag": "X02-0",
+      "judges": [
+        {
+          "N": 32,
+          "S": 91,
+          "F": 67,
+          "V": 84,
+          "why": "전체 루프 펼치기와 불변 피연산자 재사용으로 이전 8열 내적을 확장했다. 지역 변수 접근 이득이 실제 레지스터 유출과 넓은 누산 비용을 반영하지 않는다."
+        },
+        {
+          "N": 22,
+          "S": 89,
+          "F": 68,
+          "V": 76,
+          "why": "기존 로컬 가중치 GEMV를 완전히 펼쳐 변수에 고정했다. 파이썬 인덱싱 절감은 뚜렷하지만 벡터 레지스터 유지와 넓은 누산의 실제 비용은 미확인이다."
+        }
+      ],
+      "N": 27,
+      "S": 90,
+      "F": 67.5,
+      "V": 80,
+      "merit": 61.7,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21567.5,
+        "candidate_ns": 13400.5,
+        "p95_ns": [
+          24371.5,
+          15238.0
+        ],
+        "speedup": 1.6052,
+        "wins": 47
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21622.5,
+        "candidate_ns": 12819.25,
+        "p95_ns": [
+          23585.5,
+          13635.5
+        ],
+        "speedup": 1.6951,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 4,
+          "why": "고정 길이 내적을 인덱스로 펼쳤다."
+        },
+        {
+          "N": 8,
+          "why": "고정 길이 내적 루프를 그대로 펼쳤다."
+        }
+      ],
+      "code_N": 6
+    },
+    {
+      "generation": 3,
+      "parent": "b83fd87af257e953afae297a1ce93a78d128e5d34090ab5babd17571f8a0228d",
+      "hash": "26382a543cb58663762dc5a8d276424a8fd74cf5e82efa0d035b519b94fab5ad",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "부분합 수명에 맞춘 지연 확장 축약",
+        "mechanism": "가중치 방송을 유지하며 연속 16열의 독립 누적기 네 개를 사용한다. HTP 단일 그래프의 로컬 행 버퍼에서 블록합을 계산하고 마지막 병합만 넓은 정수로 처리한다. 7개 몫만 전송한다.",
+        "delta": "CPU 1.6475배인 직렬 내적에서 큰 중간합이 나머지 열에 미치는 의존을 끊는다. SmolVLA XDNA의 completed the Connector reduction은 관절별 누적 정밀도 경계를 지정하지 않는다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "7×64, 양의 분모. 장치에서 블록 가중치 절댓값 합과 입력 상한의 곱이 좁은 폭을 넘으면 해당 블록도 넓게 계산한다. 파이썬 큰 정수 비용이 교란이다.",
+        "experiment": "동일 방송 조건에서 연쇄합과 네 부분합을 비교한다. 최대값을 첫 블록과 끝 블록에 교대 집중시키고 모든 블록 확장이 필요한 경우의 비용까지 포함한다.",
+        "metric": "카메라 노출부터 첫 실제 동작 적용까지 p95(전처리·큐·복사·제어 포함), 읽기 바이트, 명령 불일치 수와 조작 성공률. 불일치 또는 지연 개선 부재 시 기각. CPU 결과만으로 기기 이득을 주장하지 않는다.",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24,w25,w26,w27,w28,w29,w30,w31,w32,w33,w34,w35,w36,w37,w38,w39,w40,w41,w42,w43,w44,w45,w46,w47,w48,w49,w50,w51,w52,w53,w54,w55,w56,w57,w58,w59,w60,w61,w62,w63=p\n    return [((r[0]*w0+r[1]*w1+r[2]*w2+r[3]*w3+r[4]*w4+r[5]*w5+r[6]*w6+r[7]*w7+r[8]*w8+r[9]*w9+r[10]*w10+r[11]*w11+r[12]*w12+r[13]*w13+r[14]*w14+r[15]*w15)+(r[16]*w16+r[17]*w17+r[18]*w18+r[19]*w19+r[20]*w20+r[21]*w21+r[22]*w22+r[23]*w23+r[24]*w24+r[25]*w25+r[26]*w26+r[27]*w27+r[28]*w28+r[29]*w29+r[30]*w30+r[31]*w31)+(r[32]*w32+r[33]*w33+r[34]*w34+r[35]*w35+r[36]*w36+r[37]*w37+r[38]*w38+r[39]*w39+r[40]*w40+r[41]*w41+r[42]*w42+r[43]*w43+r[44]*w44+r[45]*w45+r[46]*w46+r[47]*w47)+(r[48]*w48+r[49]*w49+r[50]*w50+r[51]*w51+r[52]*w52+r[53]*w53+r[54]*w54+r[55]*w55+r[56]*w56+r[57]*w57+r[58]*w58+r[59]*w59+r[60]*w60+r[61]*w61+r[62]*w62+r[63]*w63))//den for r in rows]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21718.0,
+        "candidate_ns": 13528.0,
+        "p95_ns": [
+          38393.5,
+          22904.5
+        ],
+        "speedup": 1.6175,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 0,
+      "tag": "X03-3",
+      "judges": [
+        {
+          "N": 44,
+          "S": 86,
+          "F": 59,
+          "V": 60,
+          "why": "다중 누산기 축약과 블록별 범위 분석이다. 코드에 폭 판정이나 확장 경로가 없어 동적 검사와 변환 비용을 판단할 수 없다."
+        },
+        {
+          "N": 42,
+          "S": 83,
+          "F": 55,
+          "V": 54,
+          "why": "다중 누적기 축약과 블록별 범위 분석을 결합했다. 절댓값 합 검사와 선택적 확장 비용은 파이썬 식에 없고 기존 전개 대비 개선도 뚜렷하지 않다."
+        }
+      ],
+      "N": 43,
+      "S": 84.5,
+      "F": 57,
+      "V": 57,
+      "merit": 61.3,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21332.5,
+        "candidate_ns": 13207.5,
+        "p95_ns": [
+          21808.0,
+          13836.0
+        ],
+        "speedup": 1.6063,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21449.75,
+        "candidate_ns": 13032.25,
+        "p95_ns": [
+          23290.0,
+          13831.0
+        ],
+        "speedup": 1.6595,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 5,
+          "why": "내적을 전개하고 덧셈 묶음만 조정했다."
+        },
+        {
+          "N": 8,
+          "why": "고정 길이 내적을 직접 전개한 구현이다."
+        }
+      ],
+      "code_N": 6.5
+    },
+    {
+      "generation": 4,
+      "parent": "02227b232b4637ed43314b670acdcdb27c5e9a7ac5ad751ddc9733543300116c",
+      "hash": "6ad2e4d86d8670254b5bbfeeeafa6d84bc8ae6c46d2ffbc199893e91414222fd",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "행 생산자와 관절 축약기의 직접 연결",
+        "mechanism": "가중치와 네 부분합을 보존하고 행을 받는 즉시 64개 고정 피연산자로 분해한다. HTP 한 그래프에서 선행 연산의 64열 출력 벡터를 그대로 소비하며 중간 전치나 열별 주소표 없이 7개 명령만 내보낸다.",
+        "delta": "CPU 1.6175배 경로에 남은 값 배열의 개별 조회를 없앤다. SmolVLA XDNA의 data layouts 및 repeatedly moved intermediate 문제와 겹치지만 생산자 출력 순서를 내적 피연산자 순서에 고정한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "7×64 정수, 누산 폭 보장. 지역 변수 할당과 레지스터 유출이 개별 인덱싱 절감보다 클 수 있다.",
+        "experiment": "동일 16열 부분합에서 개별 조회와 일괄 분해를 교차 검사한다. 비정렬 입력과 생산자의 전치 출력에서 재배치 비용과 메모리 유출을 포함한다.",
+        "metric": "카메라 노출부터 첫 실제 동작 적용까지 p95(전처리·큐·복사·제어 포함), 읽기 바이트, 명령 불일치 수와 조작 성공률. 불일치 또는 지연 개선 부재 시 기각. CPU 결과만으로 기기 이득을 주장하지 않는다.",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24,w25,w26,w27,w28,w29,w30,w31,w32,w33,w34,w35,w36,w37,w38,w39,w40,w41,w42,w43,w44,w45,w46,w47,w48,w49,w50,w51,w52,w53,w54,w55,w56,w57,w58,w59,w60,w61,w62,w63=p\n    return [((x0*w0+x1*w1+x2*w2+x3*w3+x4*w4+x5*w5+x6*w6+x7*w7+x8*w8+x9*w9+x10*w10+x11*w11+x12*w12+x13*w13+x14*w14+x15*w15)+(x16*w16+x17*w17+x18*w18+x19*w19+x20*w20+x21*w21+x22*w22+x23*w23+x24*w24+x25*w25+x26*w26+x27*w27+x28*w28+x29*w29+x30*w30+x31*w31)+(x32*w32+x33*w33+x34*w34+x35*w35+x36*w36+x37*w37+x38*w38+x39*w39+x40*w40+x41*w41+x42*w42+x43*w43+x44*w44+x45*w45+x46*w46+x47*w47)+(x48*w48+x49*w49+x50*w50+x51*w51+x52*w52+x53*w53+x54*w54+x55*w55+x56*w56+x57*w57+x58*w58+x59*w59+x60*w60+x61*w61+x62*w62+x63*w63))//den for x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22,x23,x24,x25,x26,x27,x28,x29,x30,x31,x32,x33,x34,x35,x36,x37,x38,x39,x40,x41,x42,x43,x44,x45,x46,x47,x48,x49,x50,x51,x52,x53,x54,x55,x56,x57,x58,x59,x60,x61,x62,x63 in rows]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21052.0,
+        "candidate_ns": 12188.25,
+        "p95_ns": [
+          21417.5,
+          12829.5
+        ],
+        "speedup": 1.7205,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 0,
+      "tag": "X04-0",
+      "judges": [
+        {
+          "N": 31,
+          "S": 87,
+          "F": 68,
+          "V": 69,
+          "why": "스칼라 치환과 루프 펼치기다. 행 분해의 CPU 결과만으로 선행 연산과의 직접 연결이나 전치 제거를 확인하기 어렵고 레지스터 압박이 남는다."
+        },
+        {
+          "N": 26,
+          "S": 82,
+          "F": 62,
+          "V": 53,
+          "why": "생산자·소비자 융합과 스칼라 치환이 선례다. 이미 생성된 행을 푸는 코드로는 선행 연산의 출력 배치나 중간 전송 생략을 입증할 수 없다."
+        }
+      ],
+      "N": 28.5,
+      "S": 84.5,
+      "F": 65,
+      "V": 61,
+      "merit": 59.025,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21750.5,
+        "candidate_ns": 12476.25,
+        "p95_ns": [
+          22659.5,
+          13150.0
+        ],
+        "speedup": 1.7437,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21818.0,
+        "candidate_ns": 12198.75,
+        "p95_ns": [
+          23595.5,
+          13065.0
+        ],
+        "speedup": 1.8094,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 5,
+          "why": "입력과 가중치를 변수에 풀어 내적을 묶음별로 전개한다."
+        },
+        {
+          "N": 8,
+          "why": "입력과 가중치를 변수로 풀어 고정 길이 내적을 전개했다."
+        }
+      ],
+      "code_N": 6.5
+    },
+    {
+      "generation": 5,
+      "parent": "67986d3ea24477a2dce2f9adf69f09562a1e4c7bcf781525ffdf746e7e7842dc",
+      "hash": "c5dd7277420d5356f0b65c2bc1a449322c1729171a560c5c747ef13a3d4c58e9",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "일곱 관절의 나눗셈을 모은 벡터 정규화",
+        "mechanism": "현재 관측의 가중치 방송과 행 일괄 분해를 유지한다. HTP 한 그래프에서 7×64 내적을 중단 없이 마치고 7개 넓은 분자를 로컬 8레인에 한 칸 패딩하여 공통 분모로 일괄 정수 나눗셈한다. 실제 7개만 전송한다.",
+        "delta": "CPU 1.7205배 경로에서 매 행의 나눗셈을 내적 루프 밖으로 옮긴다. SmolVLA XDNA의 normalization precision 문제와 달리 같은 분모를 갖는 명령을 한 번에 확정한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "분모 양수, 넓은 누산기. 파이썬 컴프리헨션 변수 접근 차이가 분리 효과로 보일 수 있다.",
+        "experiment": "같은 명시적 루프에서 즉시 나눗셈과 지연 나눗셈을 대조한다. 분모 배수 ±1과 8번째 패딩 오염을 주입하고 임시 저장 비용을 포함한다.",
+        "metric": "카메라 노출부터 첫 실제 동작 적용까지 p95(전처리·큐·복사·제어 포함), 읽기 바이트, 명령 불일치 수와 조작 성공률. 불일치 또는 지연 개선 부재 시 기각. CPU 결과만으로 기기 이득을 주장하지 않는다.",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24,w25,w26,w27,w28,w29,w30,w31,w32,w33,w34,w35,w36,w37,w38,w39,w40,w41,w42,w43,w44,w45,w46,w47,w48,w49,w50,w51,w52,w53,w54,w55,w56,w57,w58,w59,w60,w61,w62,w63=p\n    sums=[]\n    for x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22,x23,x24,x25,x26,x27,x28,x29,x30,x31,x32,x33,x34,x35,x36,x37,x38,x39,x40,x41,x42,x43,x44,x45,x46,x47,x48,x49,x50,x51,x52,x53,x54,x55,x56,x57,x58,x59,x60,x61,x62,x63 in rows:\n        sums.append((x0*w0+x1*w1+x2*w2+x3*w3+x4*w4+x5*w5+x6*w6+x7*w7+x8*w8+x9*w9+x10*w10+x11*w11+x12*w12+x13*w13+x14*w14+x15*w15)+(x16*w16+x17*w17+x18*w18+x19*w19+x20*w20+x21*w21+x22*w22+x23*w23+x24*w24+x25*w25+x26*w26+x27*w27+x28*w28+x29*w29+x30*w30+x31*w31)+(x32*w32+x33*w33+x34*w34+x35*w35+x36*w36+x37*w37+x38*w38+x39*w39+x40*w40+x41*w41+x42*w42+x43*w43+x44*w44+x45*w45+x46*w46+x47*w47)+(x48*w48+x49*w49+x50*w50+x51*w51+x52*w52+x53*w53+x54*w54+x55*w55+x56*w56+x57*w57+x58*w58+x59*w59+x60*w60+x61*w61+x62*w62+x63*w63))\n    return [s//den for s in sums]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21775.5,
+        "candidate_ns": 12463.5,
+        "p95_ns": [
+          22368.5,
+          13195.0
+        ],
+        "speedup": 1.751,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 0,
+      "tag": "X05-2",
+      "judges": [
+        {
+          "N": 32,
+          "S": 91,
+          "F": 64,
+          "V": 69,
+          "why": "루프 분할에 의한 일괄 정규화다. 코드가 여전히 스칼라 나눗셈 일곱 번을 수행해 넓은 정수 벡터 나눗셈과 패딩 비용을 검증하지 않는다."
+        },
+        {
+          "N": 24,
+          "S": 86,
+          "F": 53,
+          "V": 50,
+          "why": "루프 분리와 SIMD 패딩이 선례다. 파이썬은 여전히 일곱 번 나누므로 넓은 정수 벡터 나눗셈의 지원과 패킹 이득을 판단하기 어렵다."
+        }
+      ],
+      "N": 28,
+      "S": 88.5,
+      "F": 58.5,
+      "V": 59.5,
+      "merit": 57.15,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21317.0,
+        "candidate_ns": 12020.75,
+        "p95_ns": [
+          22033.5,
+          12814.0
+        ],
+        "speedup": 1.7703,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21583.0,
+        "candidate_ns": 12115.75,
+        "p95_ns": [
+          23485.5,
+          13129.5
+        ],
+        "speedup": 1.7993,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 5,
+          "why": "64항 내적을 16항씩 묶어 펼치고 나눗셈을 분리했다."
+        },
+        {
+          "N": 9,
+          "why": "내적 전개와 나눗셈 단계 분리는 일반적인 구현 변경이다."
+        }
+      ],
+      "code_N": 7
+    },
+    {
+      "generation": 6,
+      "parent": "de5c27e59115e52b445789059ea168f9db5e821fb0cebde73874430df60c5836",
+      "hash": "b0c29f3c0e1afc30575dad59698d2b84f56efd9f78726700fbdc267439e450b1",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "나머지 검증을 붙인 공통 역수 양자화",
+        "mechanism": "7개 분자를 모은 뒤 분모의 48비트 하향 역수를 한 번 구한다. 각 곱의 상위 비트로 몫을 추정하고 나머지가 허용 구간 밖이면 나머지의 바닥몫을 더한다. 단일 HTP 그래프에서 분자와 보정 마스크를 로컬에 두고 7개 결과만 반출한다.",
+        "delta": "CPU 1.751배 경로의 일곱 일반 나눗셈을 역수 공유와 검증으로 바꾼다. SmolVLA XDNA의 normalization precision과 달리 근사 몫을 증명 없이 사용하지 않는다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "7×64, 양의 분모와 다중 워드 곱. Python 큰 정수 비용 및 장치에서 모든 레인에 보정이 실행되는 비용이 교란이다.",
+        "experiment": "직접 나누기와 같은 입력으로 교차 측정하고 정확한 배수에서 전 레인이 보정되는 조건과 큰 분자를 검사한다. 보정률과 로컬 임시 공간을 기록한다.",
+        "metric": "카메라 노출부터 첫 실제 동작 적용까지 p95(전처리·큐·복사·제어 포함), 읽기 바이트, 명령 불일치 수와 조작 성공률. 불일치 또는 지연 개선 부재 시 기각. CPU 결과만으로 기기 이득을 주장하지 않는다.",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24,w25,w26,w27,w28,w29,w30,w31,w32,w33,w34,w35,w36,w37,w38,w39,w40,w41,w42,w43,w44,w45,w46,w47,w48,w49,w50,w51,w52,w53,w54,w55,w56,w57,w58,w59,w60,w61,w62,w63=p\n    sums=[]\n    for x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22,x23,x24,x25,x26,x27,x28,x29,x30,x31,x32,x33,x34,x35,x36,x37,x38,x39,x40,x41,x42,x43,x44,x45,x46,x47,x48,x49,x50,x51,x52,x53,x54,x55,x56,x57,x58,x59,x60,x61,x62,x63 in rows:\n        sums.append((x0*w0+x1*w1+x2*w2+x3*w3+x4*w4+x5*w5+x6*w6+x7*w7+x8*w8+x9*w9+x10*w10+x11*w11+x12*w12+x13*w13+x14*w14+x15*w15)+(x16*w16+x17*w17+x18*w18+x19*w19+x20*w20+x21*w21+x22*w22+x23*w23+x24*w24+x25*w25+x26*w26+x27*w27+x28*w28+x29*w29+x30*w30+x31*w31)+(x32*w32+x33*w33+x34*w34+x35*w35+x36*w36+x37*w37+x38*w38+x39*w39+x40*w40+x41*w41+x42*w42+x43*w43+x44*w44+x45*w45+x46*w46+x47*w47)+(x48*w48+x49*w49+x50*w50+x51*w51+x52*w52+x53*w53+x54*w54+x55*w55+x56*w56+x57*w57+x58*w58+x59*w59+x60*w60+x61*w61+x62*w62+x63*w63))\n    inv=(1<<48)//den\n    out=[]\n    for s in sums:\n        k=(s*inv)>>48\n        t=s-k*den\n        out.append(k if 0<=t<den else k+t//den)\n    return out\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21467.75,
+        "candidate_ns": 13027.5,
+        "p95_ns": [
+          22013.0,
+          13885.5
+        ],
+        "speedup": 1.6501,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 0,
+      "tag": "X06-1",
+      "judges": [
+        {
+          "N": 37,
+          "S": 93,
+          "F": 54,
+          "V": 76,
+          "why": "고정소수점 역수와 나머지 보정이다. 다중 워드 곱 외에 전 레인 추가 나눗셈이 가능하며 보정률과 직접 나눗셈 대비 이득이 제시되지 않았다."
+        },
+        {
+          "N": 38,
+          "S": 90,
+          "F": 49,
+          "V": 65,
+          "why": "고정소수점 역수 기반 나눗셈과 잔차 보정이다. 잔차의 재나눗셈으로 정확하지만 다중 워드 곱과 보정 레인의 빈도에 따라 일반 나눗셈보다 비쌀 수 있다."
+        }
+      ],
+      "N": 37.5,
+      "S": 91.5,
+      "F": 51.5,
+      "V": 70.5,
+      "merit": 59.775,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21695.0,
+        "candidate_ns": 13142.5,
+        "p95_ns": [
+          23205.0,
+          13816.0
+        ],
+        "speedup": 1.6635,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21587.75,
+        "candidate_ns": 12839.5,
+        "p95_ns": [
+          23455.5,
+          14517.0
+        ],
+        "speedup": 1.7061,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 23,
+          "why": "48비트 역수로 근사한 몫을 나머지의 정수 나눗셈으로 보정하는 기존 방식이다."
+        },
+        {
+          "N": 29,
+          "why": "48비트 역수로 몫을 추정하고 잔여분을 나누어 보정하는 기존 방식이다."
+        }
+      ],
+      "code_N": 26
+    },
+    {
+      "generation": 7,
+      "parent": "f6063131aca8734e0ff1ab0a9dd437214618fca09de481e3c25f5e0009391d8c",
+      "hash": "d3f100b7c84ff1d4eb7a73fd831dafed12616f7edec97cdc5bbe244acbf2898f",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "분자 범위 인증으로 보정 없는 역수 나눗셈",
+        "mechanism": "7개 분자의 최솟값과 최댓값으로 0≤s 및 s·분모<2⁸⁰을 한 번 검사한다. 통과하면 상향 역수 곱을 80비트 이동한다. 오차가 1/분모 미만이라 몫 경계를 넘지 않는다. 실패하면 전체를 직접 나눈다. HTP 단일 그래프에서 로컬 범위 축약과 다중 워드 곱을 수행해 7개만 반출한다.",
+        "delta": "CPU 1.6501배 경로의 레인별 나머지 계산과 보정 마스크를 행 집합 인증으로 대체한다. SmolVLA XDNA의 normalization precision은 해당 정수 경계 인증을 다루지 않는다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "양수 분모, 7×64 정수. 장치가 조건 양쪽을 실행하거나 긴 곱을 분할하는 비용이 최대 교란이다.",
+        "experiment": "동일 분자에서 하향 보정판과 상향 인증판을 비교한다. 인증 한계 양쪽 및 분모 배수 직전, 한 레인만 음수인 입력에서 우회 비용을 잰다.",
+        "metric": "카메라 노출부터 첫 실제 동작 적용까지 p95(전처리·큐·복사·제어 포함), 읽기 바이트, 명령 불일치 수와 조작 성공률. 불일치 또는 지연 개선 부재 시 기각. CPU 결과만으로 기기 이득을 주장하지 않는다.",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24,w25,w26,w27,w28,w29,w30,w31,w32,w33,w34,w35,w36,w37,w38,w39,w40,w41,w42,w43,w44,w45,w46,w47,w48,w49,w50,w51,w52,w53,w54,w55,w56,w57,w58,w59,w60,w61,w62,w63=p\n    sums=[]\n    for x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22,x23,x24,x25,x26,x27,x28,x29,x30,x31,x32,x33,x34,x35,x36,x37,x38,x39,x40,x41,x42,x43,x44,x45,x46,x47,x48,x49,x50,x51,x52,x53,x54,x55,x56,x57,x58,x59,x60,x61,x62,x63 in rows:\n        sums.append((x0*w0+x1*w1+x2*w2+x3*w3+x4*w4+x5*w5+x6*w6+x7*w7+x8*w8+x9*w9+x10*w10+x11*w11+x12*w12+x13*w13+x14*w14+x15*w15)+(x16*w16+x17*w17+x18*w18+x19*w19+x20*w20+x21*w21+x22*w22+x23*w23+x24*w24+x25*w25+x26*w26+x27*w27+x28*w28+x29*w29+x30*w30+x31*w31)+(x32*w32+x33*w33+x34*w34+x35*w35+x36*w36+x37*w37+x38*w38+x39*w39+x40*w40+x41*w41+x42*w42+x43*w43+x44*w44+x45*w45+x46*w46+x47*w47)+(x48*w48+x49*w49+x50*w50+x51*w51+x52*w52+x53*w53+x54*w54+x55*w55+x56*w56+x57*w57+x58*w58+x59*w59+x60*w60+x61*w61+x62*w62+x63*w63))\n    scale=1<<80\n    if min(sums)>=0 and max(sums)*den<scale:\n        inv=(scale+den-1)//den\n        return [(s*inv)>>80 for s in sums]\n    return [s//den for s in sums]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 36748.25,
+        "candidate_ns": 21682.75,
+        "p95_ns": [
+          39354.5,
+          24252.0
+        ],
+        "speedup": 1.6244,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 0,
+      "tag": "X07-0",
+      "judges": [
+        {
+          "N": 43,
+          "S": 94,
+          "F": 46,
+          "V": 73,
+          "why": "상향 역수에 의한 정수 나눗셈의 범위 검사다. 인증은 맞지만 80비트 역수 생성과 다중 워드 곱 비용, 음수 우회율이 미측정이다."
+        },
+        {
+          "N": 42,
+          "S": 91,
+          "F": 43,
+          "V": 62,
+          "why": "올림 역수의 정수 나눗셈 오차 한계를 일괄 검사한다. 충분조건은 정확하지만 80비트 역수 생성과 다중 워드 곱을 일곱 몫에 배분하기 어렵고 통과 빈도도 없다."
+        }
+      ],
+      "N": 42.5,
+      "S": 92.5,
+      "F": 44.5,
+      "V": 67.5,
+      "merit": 59.225,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 22313.75,
+        "candidate_ns": 13195.0,
+        "p95_ns": [
+          23340.0,
+          14096.5
+        ],
+        "speedup": 1.6918,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21389.75,
+        "candidate_ns": 12977.0,
+        "p95_ns": [
+          23010.0,
+          13895.5
+        ],
+        "speedup": 1.6802,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 25,
+          "why": "내적 전개와 범위 검사 후 고정소수점 역수를 곱하는 기존 나눗셈 기법이다."
+        },
+        {
+          "N": 28,
+          "why": "범위 조건과 80비트 역수 곱을 이용한 표준 정수 나눗셈 변환이다."
+        }
+      ],
+      "code_N": 26.5
+    },
+    {
+      "generation": 8,
+      "parent": "42485990e910180b6184e71144f9343358911b0464296f28be48b258405ddae2",
+      "hash": "873001e382008c7c4c8a5532a7e26c621b46ac5e008429123115cc115c0f29d5",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "균일 어텐션에서 가중치 방송 자체 제거",
+        "mechanism": "관측별 64개 계수가 모두 동일할 때 공통 계수를 약분하고 7행을 단순 합산한다. 이외에는 행 직접 연결과 정확한 정수 나눗셈을 사용한다. 단일 HTP 그래프에서 계수 일치 플래그를 로컬로 만들고 균일할 때 값 벡터만 축약해 7개를 보낸다.",
+        "delta": "CPU 1.6244배였던 범위 인증은 매번 큰 곱이 필요했다. SmolVLA XDNA의 buffers and weights 재사용을 넘어 양자화가 만든 동일 계수 조건에서 448개 곱 자체를 없앤다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "7×64, 분모 양수. 실제 균일 빈도와 HTP 분기 실행 방식이 최대 교란이다.",
+        "experiment": "균일 빈도를 0~100%로 바꾸고 마지막 열만 1 차이인 입력에서 검사 부하를 측정한다. 동일 직접 나눗셈을 쓰는 무분기 대조군을 포함한다.",
+        "metric": "카메라 노출부터 첫 실제 동작 적용까지 p95(전처리·큐·복사·제어 포함), 읽기 바이트, 명령 불일치 수와 조작 성공률. 불일치 또는 지연 개선 부재 시 기각. CPU 결과만으로 기기 이득을 주장하지 않는다.",
+        "code": "def sample(data):\n    p,rows,q=data\n    if p.count(p[0])==64:\n        return [sum(r)//(64*q) for r in rows]\n    den=sum(p)*q\n    w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24,w25,w26,w27,w28,w29,w30,w31,w32,w33,w34,w35,w36,w37,w38,w39,w40,w41,w42,w43,w44,w45,w46,w47,w48,w49,w50,w51,w52,w53,w54,w55,w56,w57,w58,w59,w60,w61,w62,w63=p\n    return [((x0*w0+x1*w1+x2*w2+x3*w3+x4*w4+x5*w5+x6*w6+x7*w7+x8*w8+x9*w9+x10*w10+x11*w11+x12*w12+x13*w13+x14*w14+x15*w15)+(x16*w16+x17*w17+x18*w18+x19*w19+x20*w20+x21*w21+x22*w22+x23*w23+x24*w24+x25*w25+x26*w26+x27*w27+x28*w28+x29*w29+x30*w30+x31*w31)+(x32*w32+x33*w33+x34*w34+x35*w35+x36*w36+x37*w37+x38*w38+x39*w39+x40*w40+x41*w41+x42*w42+x43*w43+x44*w44+x45*w45+x46*w46+x47*w47)+(x48*w48+x49*w49+x50*w50+x51*w51+x52*w52+x53*w53+x54*w54+x55*w55+x56*w56+x57*w57+x58*w58+x59*w59+x60*w60+x61*w61+x62*w62+x63*w63))//den for x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22,x23,x24,x25,x26,x27,x28,x29,x30,x31,x32,x33,x34,x35,x36,x37,x38,x39,x40,x41,x42,x43,x44,x45,x46,x47,x48,x49,x50,x51,x52,x53,x54,x55,x56,x57,x58,x59,x60,x61,x62,x63 in rows]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21602.75,
+        "candidate_ns": 13037.25,
+        "p95_ns": [
+          23445.5,
+          14852.5
+        ],
+        "speedup": 1.6636,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 0,
+      "tag": "X08-0",
+      "judges": [
+        {
+          "N": 34,
+          "S": 94,
+          "F": 72,
+          "V": 63,
+          "why": "동일 가중치 평균의 공통 인자 약분이다. 64개 완전 일치 빈도가 없고 검사 후에도 값 행은 전부 읽어야 한다."
+        },
+        {
+          "N": 31,
+          "S": 91,
+          "F": 69,
+          "V": 50,
+          "why": "동일 가중치의 평균 풀링 약분이다. 균일한 경우 정확하지만 완전 일치 횟수와 일반 경로 단독 대조가 없어 448곱 생략의 기여를 확인할 수 없다."
+        }
+      ],
+      "N": 32.5,
+      "S": 92.5,
+      "F": 70.5,
+      "V": 56.5,
+      "merit": 62.425,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 22318.5,
+        "candidate_ns": 12847.25,
+        "p95_ns": [
+          31758.0,
+          17416.5
+        ],
+        "speedup": 1.7408,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21322.5,
+        "candidate_ns": 12228.0,
+        "p95_ns": [
+          23235.0,
+          13325.0
+        ],
+        "speedup": 1.7659,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 14,
+          "why": "균일 가중치일 때 공통 인수를 약분해 행 합을 사용한다."
+        },
+        {
+          "N": 15,
+          "why": "균일 가중치의 약분과 내적 루프 전개는 통상적이다."
+        }
+      ],
+      "code_N": 14.5
+    },
+    {
+      "generation": 9,
+      "parent": "0d6d96ce354aaac6e56ac589f3b9d4fab0f2a072ca4cf511ff28c058a6323688",
+      "hash": "1eec33ac3cd34e9127e8d90fc35c27703fcbd4c5688b3a01f72a6f2af66d0a61",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "준균일 어텐션을 공통항과 네 잔차로 분해",
+        "mechanism": "첫 가중치와 같은 열이 60개 이상이면 행합에 공통값을 곱하고 다른 위치의 부호 있는 차이만 곱해 더한다. HTP 단일 그래프에서 차이와 위치를 로컬 4칸에 0 패딩하고 각 행이 로컬에 있을 때 수정한다. 7개 몫만 전송한다.",
+        "delta": "CPU 1.6636배였던 완전 균일 판정의 적용 범위를 늘린다. SmolVLA XDNA의 buffers and weights 재사용과 달리 계수의 반복을 이용해 예외 열만 정확히 복원한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "7×64, 넓은 부호 누산. 첫 계수가 예외이면 기회를 놓치며 위치 수집 비용이 절감분보다 클 수 있다.",
+        "experiment": "예외 0~5개를 첫 열과 마지막 열에 번갈아 배치한다. 음수 잔차가 몫을 바꾸는 경우와 완전 비균일 입력에서 수집 비용과 직접 내적 대비 손익을 잰다.",
+        "metric": "카메라 노출부터 첫 실제 동작 적용까지 p95(전처리·큐·복사·제어 포함), 읽기 바이트, 명령 불일치 수와 조작 성공률. 불일치 또는 지연 개선 부재 시 기각. CPU 결과만으로 기기 이득을 주장하지 않는다.",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    b=p[0]\n    if p.count(b)>=60:\n        residual=[(i,w-b) for i,w in enumerate(p) if w!=b]\n        if not residual:\n            return [sum(r)//(64*q) for r in rows]\n        return [(sum(r)*b+sum(r[i]*d for i,d in residual))//den for r in rows]\n    w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24,w25,w26,w27,w28,w29,w30,w31,w32,w33,w34,w35,w36,w37,w38,w39,w40,w41,w42,w43,w44,w45,w46,w47,w48,w49,w50,w51,w52,w53,w54,w55,w56,w57,w58,w59,w60,w61,w62,w63=p\n    return [((x0*w0+x1*w1+x2*w2+x3*w3+x4*w4+x5*w5+x6*w6+x7*w7+x8*w8+x9*w9+x10*w10+x11*w11+x12*w12+x13*w13+x14*w14+x15*w15)+(x16*w16+x17*w17+x18*w18+x19*w19+x20*w20+x21*w21+x22*w22+x23*w23+x24*w24+x25*w25+x26*w26+x27*w27+x28*w28+x29*w29+x30*w30+x31*w31)+(x32*w32+x33*w33+x34*w34+x35*w35+x36*w36+x37*w37+x38*w38+x39*w39+x40*w40+x41*w41+x42*w42+x43*w43+x44*w44+x45*w45+x46*w46+x47*w47)+(x48*w48+x49*w49+x50*w50+x51*w51+x52*w52+x53*w53+x54*w54+x55*w55+x56*w56+x57*w57+x58*w58+x59*w59+x60*w60+x61*w61+x62*w62+x63*w63))//den for x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22,x23,x24,x25,x26,x27,x28,x29,x30,x31,x32,x33,x34,x35,x36,x37,x38,x39,x40,x41,x42,x43,x44,x45,x46,x47,x48,x49,x50,x51,x52,x53,x54,x55,x56,x57,x58,x59,x60,x61,x62,x63 in rows]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 37211.25,
+        "candidate_ns": 22185.75,
+        "p95_ns": [
+          38072.5,
+          22894.5
+        ],
+        "speedup": 1.6752,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 0,
+      "tag": "X09-3",
+      "judges": [
+        {
+          "N": 45,
+          "S": 92,
+          "F": 64,
+          "V": 63,
+          "why": "공통값과 희소 잔차의 내적 분해다. 첫 계수가 예외이면 기회를 놓치고 60열 일치 빈도와 가변 위치 수집 비용이 불명이다."
+        },
+        {
+          "N": 42,
+          "S": 88,
+          "F": 62,
+          "V": 49,
+          "why": "공통 성분과 희소 보정의 내적 분해다. 첫 열이 예외이면 경로를 놓치며 전체 행 읽기와 잔차 위치 수집이 필요하다. 60개 이상 일치한 관측 수가 없다."
+        }
+      ],
+      "N": 43.5,
+      "S": 90,
+      "F": 63,
+      "V": 56,
+      "merit": 63.725,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21687.75,
+        "candidate_ns": 12944.75,
+        "p95_ns": [
+          22729.5,
+          14051.5
+        ],
+        "speedup": 1.6737,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21615.5,
+        "candidate_ns": 9346.25,
+        "p95_ns": [
+          23476.0,
+          13385.5
+        ],
+        "speedup": 2.1017,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 31,
+          "why": "첫 가중치를 기준으로 공통항과 희소 잔차를 분리하는 기존 분해법이다."
+        },
+        {
+          "N": 33,
+          "why": "공통 가중치와 희소 차분으로 분해하는 알려진 내적 변형이다."
+        }
+      ],
+      "code_N": 32
+    },
+    {
+      "generation": 10,
+      "parent": "47cf183d17b8b4191bd37a54073fdf85ed8c2701e074c645bfef9224d3aab4c2",
+      "hash": "0455f1d8f15255450712cca6187ddd7383323e4fbc95e039b14179545f5f4986",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "9열 중앙값과 빈도 하한으로 잔차 경로 선별",
+        "mechanism": "64열 중 등간격 8개와 마지막 열을 읽는다. 예외가 4개 이하면 표본 9개 중 5개 이상이 공통값이므로 중앙값을 후보로 정한다. 표본에서 과반이 아니면 전체 빈도 검사를 생략한다. HTP 한 그래프에서 표본 비교망과 4칸 잔차를 로컬에 두고 행을 한 번씩 읽어 7개 몫만 보낸다.",
+        "delta": "CPU 1.6752배 경로는 첫 열이 예외면 실패했고 매번 64열을 재검사했다. SmolVLA XDNA의 data layouts와 달리 고정 위치 표본으로 잔차 표현 가능성을 손실 없이 선별한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "7×64 정수, 넓은 부호 누산. 분산 표본의 셔플과 정렬 비용이 전수 검사보다 클 수 있다.",
+        "experiment": "첫 열 포함 예외 4개와 표본만 균일한 적대 입력을 교차한다. 첫 열 방식과 전체 빈도 방식 대비 경로 검출률, 셔플 비용과 실효 지연을 측정한다.",
+        "metric": "카메라 노출부터 첫 실제 동작 적용까지 p95(전처리·큐·복사·제어 포함), 읽기 바이트, 명령 불일치 수와 조작 성공률. 불일치 또는 지연 개선 부재 시 기각. CPU 결과만으로 기기 이득을 주장하지 않는다.",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    probe=[p[0],p[8],p[16],p[24],p[32],p[40],p[48],p[56],p[63]]\n    b=sorted(probe)[4]\n    if probe.count(b)>=5 and p.count(b)>=60:\n        residual=[(i,w-b) for i,w in enumerate(p) if w!=b]\n        if not residual:\n            return [sum(r)//(64*q) for r in rows]\n        return [(sum(r)*b+sum(r[i]*d for i,d in residual))//den for r in rows]\n    w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15,w16,w17,w18,w19,w20,w21,w22,w23,w24,w25,w26,w27,w28,w29,w30,w31,w32,w33,w34,w35,w36,w37,w38,w39,w40,w41,w42,w43,w44,w45,w46,w47,w48,w49,w50,w51,w52,w53,w54,w55,w56,w57,w58,w59,w60,w61,w62,w63=p\n    return [((x0*w0+x1*w1+x2*w2+x3*w3+x4*w4+x5*w5+x6*w6+x7*w7+x8*w8+x9*w9+x10*w10+x11*w11+x12*w12+x13*w13+x14*w14+x15*w15)+(x16*w16+x17*w17+x18*w18+x19*w19+x20*w20+x21*w21+x22*w22+x23*w23+x24*w24+x25*w25+x26*w26+x27*w27+x28*w28+x29*w29+x30*w30+x31*w31)+(x32*w32+x33*w33+x34*w34+x35*w35+x36*w36+x37*w37+x38*w38+x39*w39+x40*w40+x41*w41+x42*w42+x43*w43+x44*w44+x45*w45+x46*w46+x47*w47)+(x48*w48+x49*w49+x50*w50+x51*w51+x52*w52+x53*w53+x54*w54+x55*w55+x56*w56+x57*w57+x58*w58+x59*w59+x60*w60+x61*w61+x62*w62+x63*w63))//den for x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18,x19,x20,x21,x22,x23,x24,x25,x26,x27,x28,x29,x30,x31,x32,x33,x34,x35,x36,x37,x38,x39,x40,x41,x42,x43,x44,x45,x46,x47,x48,x49,x50,x51,x52,x53,x54,x55,x56,x57,x58,x59,x60,x61,x62,x63 in rows]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21482.75,
+        "candidate_ns": 12932.0,
+        "p95_ns": [
+          22094.0,
+          13915.5
+        ],
+        "speedup": 1.652,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 0,
+      "tag": "X10-3",
+      "judges": [
+        {
+          "N": 46,
+          "S": 94,
+          "F": 62,
+          "V": 66,
+          "why": "과반 원소의 중앙값 성질을 이용한 후보 검증이다. 예외 네 개까지 보장하지만 분산 표본 정렬과 전수 확인의 중복 비용 및 실제 적중률이 미측정이다."
+        },
+        {
+          "N": 46,
+          "S": 93,
+          "F": 60,
+          "V": 55,
+          "why": "오염 표본에 강한 중앙값과 과반 후보 검증이 선례다. 네 예외를 놓치지 않지만 분산된 아홉 값을 정렬해야 하고 전수 비교 대비 절감과 예외 경로 이용률이 확인되지 않았다."
+        }
+      ],
+      "N": 46,
+      "S": 93.5,
+      "F": 61,
+      "V": 60.5,
+      "merit": 64.8,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21873.25,
+        "candidate_ns": 13024.75,
+        "p95_ns": [
+          23671.0,
+          14502.0
+        ],
+        "speedup": 1.6799,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21850.25,
+        "candidate_ns": 9912.5,
+        "p95_ns": [
+          23685.5,
+          13761.0
+        ],
+        "speedup": 2.1319,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 41,
+          "why": "예외가 네 개 이하일 때 아홉 표본의 중앙값으로 공통 가중치를 찾고 희소 보정을 적용한다."
+        },
+        {
+          "N": 38,
+          "why": "표본 중앙값으로 공통 가중치를 찾은 뒤 희소 차분 내적을 적용한다."
+        }
+      ],
+      "code_N": 39.5
+    },
+    {
+      "generation": 1,
+      "parent": "00f4d380c902d7219ce209ded334ddce48eb3df91505499f736c33136b6e5eec",
+      "hash": "3cd2583ba695c61b2caea891ea4cf525bc2e55e17990df59c1d1f2855e4cb7fc",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "SmolVLA 패치 경계의 보간 동치류 투영",
+        "mechanism": "고정 2배 보간에서 좌표 클램프로 항상 같은 값이 되는 두 열과 두 행을 동시에 접는다. 7×7 대표값만 한 번 반올림하고 대응하는 가중치를 합산해 49항 내적으로 바꾼다.",
+        "delta": "XDNA 논문의 moved intermediate results와 전송 문제를 공유하지만, 중간 버퍼 재사용만으로는 경계의 중복 곱을 제거하지 못한다. 원본 영상의 실제 경계에만 적용한다.",
+        "assumptions": "단일 HTP 그래프에서 현재 4×4 타일을 DMA로 읽고 HVX가 대표값과 행별 합산 가중치를 로컬에 배치한 뒤 순차적으로 int32 누적하고 16개만 전송한다. 고정 모델은 합산을 사전 처리할 수 있으나 코드는 매번 포함한다.",
+        "experiment": "일반 보간, 49개 계산 후 64개 복원, 직접 축약을 비교한다. 모서리 단일점, 반올림 동점과 내부 타일을 시험한다. 주요 교란은 49열 정렬 패딩과 실제 영상 경계 비율이다.",
+        "metric": "정수 불일치 0건과 행동 성공률 유지 조건에서 전송량과 카메라부터 첫 행동 적용까지 p95를 비교한다. CPU 기준 1배이며 장치 이득은 미측정이다.",
+        "code": "def sample(data):\n    x,w=data\n    y=[]\n    for i in range(7):\n        a=i//2*4\n        b=(i+1)//2*4\n        p,q,r,s=[x[a+k]+x[b+k] for k in range(4)]\n        y.extend(((p+1)//2,(p+q+2)//4,(q+1)//2,(q+r+2)//4,(r+1)//2,(r+s+2)//4,(s+1)//2))\n    out=[]\n    for row in w:\n        z=0\n        for i in range(7):\n            j=i*8\n            a,b,c,d,e,f,g=y[i*7:i*7+7]\n            u=row[j:j+8]\n            if i==6:\n                u=[u[k]+row[56+k] for k in range(8)]\n            z+=a*u[0]+b*u[1]+c*u[2]+d*u[3]+e*u[4]+f*u[5]+g*(u[6]+u[7])\n        out.append(z)\n    return out\n",
+        "nearest": "https://arxiv.org/abs/2612.04387"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 75269.0,
+        "candidate_ns": 63028.25,
+        "p95_ns": [
+          98093.5,
+          80011.5
+        ],
+        "speedup": 1.2203,
+        "wins": 22
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 1,
+      "tag": "X01-1",
+      "judges": [
+        {
+          "N": 51,
+          "S": 90,
+          "F": 65,
+          "V": 84,
+          "why": "중복 특성의 선형 계수 병합을 클램프 경계에 적용해 반올림을 보존했다. 실제 경계 비율과 49열 패딩, 합산 가중치의 비트 폭 확대가 관건이다."
+        },
+        {
+          "N": 52,
+          "S": 88,
+          "F": 63,
+          "V": 81,
+          "why": "중복 열 병합과 상수 접기가 선례다. 반올림 뒤에도 같은 경계값의 가중치를 접는 구체적 이점은 있으나 실제 경계 비율과 49항 패딩, 확장된 가중치 폭이 절감량을 제한한다."
+        }
+      ],
+      "N": 51.5,
+      "S": 89,
+      "F": 64,
+      "V": 82.5,
+      "merit": 65.1795,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74517.75,
+        "candidate_ns": 60431.5,
+        "p95_ns": [
+          79645.5,
+          66280.5
+        ],
+        "speedup": 1.2293,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 78108.25,
+        "candidate_ns": 62033.75,
+        "p95_ns": [
+          111644.0,
+          69705.5
+        ],
+        "speedup": 1.263,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 28,
+          "why": "세로 부분합으로 7×7 격자를 만들고 복제 경계의 가중치를 합친다."
+        },
+        {
+          "N": 24,
+          "why": "세로 합을 재사용하고 복제된 행과 열의 계수를 합산한다."
+        }
+      ],
+      "code_N": 26
+    },
+    {
+      "generation": 2,
+      "parent": "650aee7d46b79d49f29860d28785a271c099b07e6935c4ebf8bab27290293145",
+      "hash": "74495e35b6eb951c1c3d056be492062b0b6560cb2a3974f216e8e3baef80c95b",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "행 위상별 생성과 경계 가중치의 즉시 누산",
+        "mechanism": "입력 행은 그대로 통과시키고 사이 행은 세로 합에서만 생성한다. 7열의 마지막 값은 레지스터에서 두 계수에 공유한다. 마지막 행 쌍은 별도 커널 없이 고정 꼬리식으로 합산해 49칸 복사와 가중치 슬라이스를 없앤다.",
+        "delta": "Deploying and Optimizing SmolVLA의 reused buffers and와 메모리 재사용은 겹치지만, 보간 위상으로 원본 위치의 산술을 생략하고 64열 주소를 유지한 채 경계를 누산하는 차이가 있다. 부모 CPU 1.2203배의 동치류를 보존한다.",
+        "assumptions": "단일 HTP 연산에서 현재 16화소와 16×64 가중치를 DMA로 들여온 후 HVX가 7개 행 묶음을 생성하고 원래 순서로 int32 내적한다. 결과만 다음 연산에 전달하며 중첩은 가정하지 않는다.",
+        "experiment": "같은 행 전개로 전부 보간하는 대조군과 비교해 파이썬 슬라이싱 절감 효과를 분리한다. 교차 극값과 우하단 4계수 부호 반전에서 검증하고 비정렬 행 시작 시 추가 로드를 센다.",
+        "metric": "정수 오차 0, SmolVLA 과제 성공률 유지, 전송량 및 카메라부터 첫 행동 적용 p95를 검증한다. 레지스터 유출로 p95가 줄지 않으면 기각한다. 기기 미측정.",
+        "code": "def sample(data):\n    x,w=data\n    y=[]\n    for i in range(0,16,4):\n        a,b,c,d=x[i:i+4]\n        y.append((a,(a+b+1)//2,b,(b+c+1)//2,c,(c+d+1)//2,d))\n        if i<12:\n            p,q,r,s=a+x[i+4],b+x[i+5],c+x[i+6],d+x[i+7]\n            y.append(((p+1)//2,(p+q+2)//4,(q+1)//2,(q+r+2)//4,(r+1)//2,(r+s+2)//4,(s+1)//2))\n    t=y.pop()\n    out=[]\n    for u in w:\n        a,b,c,d,e,f,g=t\n        z=a*(u[48]+u[56])+b*(u[49]+u[57])+c*(u[50]+u[58])+d*(u[51]+u[59])+e*(u[52]+u[60])+f*(u[53]+u[61])+g*(u[54]+u[55]+u[62]+u[63])\n        j=0\n        for a,b,c,d,e,f,g in y:\n            z+=a*u[j]+b*u[j+1]+c*u[j+2]+d*u[j+3]+e*u[j+4]+f*u[j+5]+g*(u[j+6]+u[j+7])\n            j+=8\n        out.append(z)\n    return out\n",
+        "nearest": "https://arxiv.org/abs/2612.04387"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 73892.25,
+        "candidate_ns": 42251.5,
+        "p95_ns": [
+          123737.5,
+          63556.0
+        ],
+        "speedup": 1.8192,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 1,
+      "tag": "X02-1",
+      "judges": [
+        {
+          "N": 41,
+          "S": 92,
+          "F": 72,
+          "V": 83,
+          "why": "다상 보간과 꼬리 루프 분리로 기존 경계 병합을 구현했다. 원래 64계수의 읽기는 남고 최대 4개를 합친 계수의 확장과 벡터 정렬이 필요하다."
+        },
+        {
+          "N": 36,
+          "S": 88,
+          "F": 66,
+          "V": 78,
+          "why": "다상 보간과 꼬리 루프 특수화가 선례다. 이전의 경계 병합은 유지되고 코드에는 49값 자체가 남는다. 마지막 네 가중치 합의 확장과 셔플이 관건이다."
+        }
+      ],
+      "N": 38.5,
+      "S": 90,
+      "F": 69,
+      "V": 80.5,
+      "merit": 66.225,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74565.5,
+        "candidate_ns": 42391.75,
+        "p95_ns": [
+          78754.5,
+          46175.0
+        ],
+        "speedup": 1.7476,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 72419.5,
+        "candidate_ns": 39760.0,
+        "p95_ns": [
+          76480.5,
+          44101.5
+        ],
+        "speedup": 1.7988,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 28,
+          "why": "7×7 보간 결과에 복제 경계의 가중치를 합산하는 표준 중복 제거다."
+        },
+        {
+          "N": 24,
+          "why": "마지막 행을 따로 누적하는 기존 경계 계수 병합의 변형이다."
+        }
+      ],
+      "code_N": 26
+    },
+    {
+      "generation": 3,
+      "parent": "6a2ca085aad710f17edcfda033e3747c11af3062d0c05f5c67e277fe1157072a",
+      "hash": "6948cbdc7fcab672bdd64a8775aa0c30aaf3ac31b4aaeb6d679d6757d8c804f2",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "미반올림 수평합을 넘기는 패치 투영",
+        "mechanism": "세 수평합을 각 원본 행에서 한 번 계산한다. 같은 합을 수평 반올림과 다음 행의 대각 보간에 함께 쓰고 직전 행의 합만 유지한다. 49개 결과는 고정 주소 내적의 피연산자로 바로 연결한다.",
+        "delta": "부모 CPU 1.8192배의 경계 축약을 유지하면서 대각선 9곳의 추가 인접합을 없앤다. SmolVLA 논문의 reused buffers and는 버퍼 공유와 일치하나 반올림 이전의 합을 서로 다른 위상에서 소비하는 의존성까지 설명하지 않는다.",
+        "assumptions": "HTP 단일 그래프에 4×4 화소와 16×64 가중치를 DMA로 반입한다. HVX에서 16비트 수평합과 이전 행을 로컬에 두고 32비트 투영 후 16개만 넘긴다. 직렬 실행을 가정한다.",
+        "experiment": "같은 고정 주소 내적에 부모 보간과 수평합 재사용을 교차 배치해 인터프리터 루프 제거 효과를 분리한다. 홀짝 체커보드에서 이중 반올림과 누적 오차, 큰 패치의 레지스터 유출을 검사한다.",
+        "metric": "정수 완전 일치와 과제 성공률 유지, 로컬 읽기량과 카메라부터 첫 행동 적용 p95 감소가 채택 기준이다. 장치 결과는 없다.",
+        "code": "def sample(data):\n    x,w=data\n    vals=[]\n    for pos in range(0,16,4):\n        a,b,c,d=x[pos:pos+4]\n        e,f,g=a+b,b+c,c+d\n        if pos:\n            vals.extend(((p+a+1)//2,(s+e+2)//4,(q+b+1)//2,(t+f+2)//4,(r+c+1)//2,(u+g+2)//4,(v+d+1)//2))\n        vals.extend((a,(e+1)//2,b,(f+1)//2,c,(g+1)//2,d))\n        p,q,r,v,s,t,u=a,b,c,d,e,f,g\n    a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w0,y,z,aa,ab,ac,ad,ae,af,ag,ah,ai,aj,ak,al,am,an,ao,ap,aq,ar,as0,at,au,av,aw,ax=vals\n    return [(a*R[0]+b*R[1]+c*R[2]+d*R[3]+e*R[4]+f*R[5]+g*(R[6]+R[7])\n             +h*R[8]+i*R[9]+j*R[10]+k*R[11]+l*R[12]+m*R[13]+n*(R[14]+R[15])\n             +o*R[16]+p*R[17]+q*R[18]+r*R[19]+s*R[20]+t*R[21]+u*(R[22]+R[23])\n             +v*R[24]+w0*R[25]+y*R[26]+z*R[27]+aa*R[28]+ab*R[29]+ac*(R[30]+R[31])\n             +ad*R[32]+ae*R[33]+af*R[34]+ag*R[35]+ah*R[36]+ai*R[37]+aj*(R[38]+R[39])\n             +ak*R[40]+al*R[41]+am*R[42]+an*R[43]+ao*R[44]+ap*R[45]+aq*(R[46]+R[47])\n             +ar*(R[48]+R[56])+as0*(R[49]+R[57])+at*(R[50]+R[58])+au*(R[51]+R[59])+av*(R[52]+R[60])+aw*(R[53]+R[61])+ax*(R[54]+R[55]+R[62]+R[63])) for R in w]\n",
+        "nearest": "https://arxiv.org/abs/2612.04387"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74818.0,
+        "candidate_ns": 34417.0,
+        "p95_ns": [
+          82470.0,
+          38162.5
+        ],
+        "speedup": 2.2003,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 1,
+      "tag": "X03-0",
+      "judges": [
+        {
+          "N": 37,
+          "S": 84,
+          "F": 69,
+          "V": 75,
+          "why": "분리형 보간의 수평합 재사용이다. 기존 세로 합도 중점과 중심에서 공유하므로 9회 순절감은 불명확하며 49개 변수로 전개한 효과가 섞였다."
+        },
+        {
+          "N": 40,
+          "S": 90,
+          "F": 69,
+          "V": 79,
+          "why": "분리형 보간의 행 버퍼와 공통 부분식 재사용이 선례다. 중간 반올림을 피하지만 코드에 49값이 남아 레지스터 부담이 있고 완전 전개와 합 재사용 효과가 섞인다."
+        }
+      ],
+      "N": 38.5,
+      "S": 87,
+      "F": 69,
+      "V": 77,
+      "merit": 65.575,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74225.0,
+        "candidate_ns": 31983.5,
+        "p95_ns": [
+          79525.0,
+          35348.5
+        ],
+        "speedup": 2.2784,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73143.25,
+        "candidate_ns": 33736.25,
+        "p95_ns": [
+          77017.0,
+          37827.0
+        ],
+        "speedup": 2.185,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 30,
+          "why": "가로 부분합을 행 사이에서 재사용하고 경계 복제를 가중치 합으로 처리하는 기존 기법의 결합이다."
+        },
+        {
+          "N": 25,
+          "why": "이전 행의 쌍별 합을 재사용하고 중복 경계 계수를 묶는 기존 방식이다."
+        }
+      ],
+      "code_N": 27.5
+    },
+    {
+      "generation": 4,
+      "parent": "f457759178e4b94132979b9358d5d4033897231220ee7eba176d0388f99886e1",
+      "hash": "cb20bec06b10c83ce901c63514fd9b99007209ba135dbacb8487cfb9006ba7f2",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "수평합에 반올림 편향을 분배하는 다중 위상 투영",
+        "mechanism": "각 수평 간선에 1을 더한 합을 만들면 이를 2로 나눠 간선값을 얻고 인접한 두 편향합을 더해 4로 나눠 중심값을 얻는다. 편향이 정확히 2가 되어 중심의 별도 보정 9회가 사라진다. 입력과 파생값을 위상별로 직접 배선한다.",
+        "delta": "부모 CPU 2.2003배의 49항 투영을 보존한다. Deploying and Optimizing의 moved intermediate results와 중간 이동 감소는 같지만 편향 보존식이 있어 7행 임시 배열까지 없앤다.",
+        "assumptions": "현재 영상의 동일 위상 패치들을 고정 개수로 묶어 HTP 단일 그래프에 DMA한다. HVX에서 16비트 편향합을 유지하고 지역 메모리의 가중치로 32비트 누적한 뒤 투영만 내보낸다. 연산과 전송은 직렬이다.",
+        "experiment": "동일한 직접 배선에서 편향을 늦추는 대조군으로 루프 삭제와 산술 효과를 분리한다. 255 포화와 합의 나머지 0~3을 모두 시험하고 위상별 패킹 및 레지스터 유출 비용을 포함한다.",
+        "metric": "정수 오차 0과 SmolVLA 성공률 유지 하에 이동 바이트 및 카메라부터 첫 행동 적용 p95를 비교한다. 패킹이 절감을 상쇄하면 기각한다. 기기 미측정.",
+        "code": "def sample(data):\n    x,w=data\n    a,c,e,g,o,q,s,u,ad,af,ah,aj,ar,at,av,ax=x\n    A,B,C=a+c+1,c+e+1,e+g+1\n    D,E,F=o+q+1,q+s+1,s+u+1\n    G,H,I=ad+af+1,af+ah+1,ah+aj+1\n    J,K,L=ar+at+1,at+av+1,av+ax+1\n    b,d,f=A//2,B//2,C//2\n    p,r,t=D//2,E//2,F//2\n    ae,ag,ai=G//2,H//2,I//2\n    as0,au,aw=J//2,K//2,L//2\n    h,j,l,n=(a+o+1)//2,(c+q+1)//2,(e+s+1)//2,(g+u+1)//2\n    v,y,aa,ac=(o+ad+1)//2,(q+af+1)//2,(s+ah+1)//2,(u+aj+1)//2\n    ak,am,ao,aq=(ad+ar+1)//2,(af+at+1)//2,(ah+av+1)//2,(aj+ax+1)//2\n    i,k,m=(A+D)//4,(B+E)//4,(C+F)//4\n    w0,z,ab=(D+G)//4,(E+H)//4,(F+I)//4\n    al,an,ap=(G+J)//4,(H+K)//4,(I+L)//4\n    return [(a*R[0]+b*R[1]+c*R[2]+d*R[3]+e*R[4]+f*R[5]+g*(R[6]+R[7])\n             +h*R[8]+i*R[9]+j*R[10]+k*R[11]+l*R[12]+m*R[13]+n*(R[14]+R[15])\n             +o*R[16]+p*R[17]+q*R[18]+r*R[19]+s*R[20]+t*R[21]+u*(R[22]+R[23])\n             +v*R[24]+w0*R[25]+y*R[26]+z*R[27]+aa*R[28]+ab*R[29]+ac*(R[30]+R[31])\n             +ad*R[32]+ae*R[33]+af*R[34]+ag*R[35]+ah*R[36]+ai*R[37]+aj*(R[38]+R[39])\n             +ak*R[40]+al*R[41]+am*R[42]+an*R[43]+ao*R[44]+ap*R[45]+aq*(R[46]+R[47])\n             +ar*(R[48]+R[56])+as0*(R[49]+R[57])+at*(R[50]+R[58])+au*(R[51]+R[59])+av*(R[52]+R[60])+aw*(R[53]+R[61])+ax*(R[54]+R[55]+R[62]+R[63])) for R in w]\n",
+        "nearest": "https://arxiv.org/abs/2612.04387"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74057.0,
+        "candidate_ns": 32514.5,
+        "p95_ns": [
+          76306.0,
+          34007.0
+        ],
+        "speedup": 2.2909,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 1,
+      "tag": "X04-3",
+      "judges": [
+        {
+          "N": 46,
+          "S": 95,
+          "F": 71,
+          "V": 83,
+          "why": "분리형 고정소수점 보간의 편향 분배로 중심 보정을 흡수한다. 식은 정확하나 위상 패킹과 49개 피연산자 유지 비용이 남고 전개 효과가 섞였다."
+        },
+        {
+          "N": 48,
+          "S": 93,
+          "F": 69,
+          "V": 79,
+          "why": "고정소수점 보간에서 편향을 분배하는 상수 접기다. 중심 보정 9회를 없애지만 전체 전개 효과와 분리되지 않고 위상별 패치 정렬 및 레지스터 부담이 남는다."
+        }
+      ],
+      "N": 47,
+      "S": 94,
+      "F": 70,
+      "V": 81,
+      "merit": 69.95,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73997.0,
+        "candidate_ns": 32822.0,
+        "p95_ns": [
+          76621.0,
+          35664.0
+        ],
+        "speedup": 2.2386,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73636.25,
+        "candidate_ns": 32224.0,
+        "p95_ns": [
+          85354.0,
+          34402.0
+        ],
+        "speedup": 2.3111,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 31,
+          "why": "반올림 상수를 가로 부분합에 포함해 재사용하고 경계 가중치를 병합한다."
+        },
+        {
+          "N": 26,
+          "why": "반올림 상수를 포함한 쌍별 합을 공유하고 경계 계수를 묶는다."
+        }
+      ],
+      "code_N": 28.5
+    },
+    {
+      "generation": 5,
+      "parent": "e9f9a3da2c389efa462d344f1df161f24a405dfd9bead3ea649ff05e2ccb34c0",
+      "hash": "9867af59348e01fd249660e5a52c7a6c8c87bba2fbe36bbfef388629f8864e7b",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "상수 보존을 이용한 관측별 패치 투영의 차원 축소",
+        "mechanism": "현재 패치의 16화소가 모두 같으면 보간과 반올림은 그 값을 보존한다. 이때 출력별 가중치 총합 하나에 공통 밝기를 곱한다. 나머지 패치만 편향 분배식과 경계 축약으로 처리한다.",
+        "delta": "부모 CPU 2.2909배 경로 앞에 정확한 1차원 부분공간 검사를 둔다. XDNA 초록의 cache reuse와 재사용은 겹치지만 과거 피처가 아니라 현재 관측의 상수성과 가중치 합만 이용한다. 코드에서 합 계산도 포함한다.",
+        "assumptions": "SmolVLA의 고정 4×4 블록을 DMA로 반입한 뒤 단일 HTP 사용자 연산에서 HVX로 최소·최대 동등성을 판정한다. 일치 시 고정 가중치 합 16개, 그 외에는 16×64 계수를 차례로 읽어 동일한 int32 출력 슬롯을 채운다.",
+        "experiment": "단색 벽과 센서 잡음, 한 화소만 1 차이인 패치를 섞어 비율을 바꾼다. 가장 큰 교란인 상수 패치 편중을 배제하기 위해 검출만 하고 항상 부모를 실행하는 대조군을 둔다.",
+        "metric": "정수 오차 0, 성공률 유지, 계수 전송량 및 카메라부터 첫 행동 적용 p95를 기록한다. 실제 상수 비율에서 검사 비용을 회수하지 못하면 기각한다. 기기 미측정.",
+        "code": "def sample(data):\n    x,w=data\n    a,c,e,g,o,q,s,u,ad,af,ah,aj,ar,at,av,ax=x\n    if a==c==e==g==o==q==s==u==ad==af==ah==aj==ar==at==av==ax:\n        return [a*sum(R) for R in w]\n    A,B,C=a+c+1,c+e+1,e+g+1\n    D,E,F=o+q+1,q+s+1,s+u+1\n    G,H,I=ad+af+1,af+ah+1,ah+aj+1\n    J,K,L=ar+at+1,at+av+1,av+ax+1\n    b,d,f=A//2,B//2,C//2\n    p,r,t=D//2,E//2,F//2\n    ae,ag,ai=G//2,H//2,I//2\n    as0,au,aw=J//2,K//2,L//2\n    h,j,l,n=(a+o+1)//2,(c+q+1)//2,(e+s+1)//2,(g+u+1)//2\n    v,y,aa,ac=(o+ad+1)//2,(q+af+1)//2,(s+ah+1)//2,(u+aj+1)//2\n    ak,am,ao,aq=(ad+ar+1)//2,(af+at+1)//2,(ah+av+1)//2,(aj+ax+1)//2\n    i,k,m=(A+D)//4,(B+E)//4,(C+F)//4\n    w0,z,ab=(D+G)//4,(E+H)//4,(F+I)//4\n    al,an,ap=(G+J)//4,(H+K)//4,(I+L)//4\n    return [(a*R[0]+b*R[1]+c*R[2]+d*R[3]+e*R[4]+f*R[5]+g*(R[6]+R[7])\n             +h*R[8]+i*R[9]+j*R[10]+k*R[11]+l*R[12]+m*R[13]+n*(R[14]+R[15])\n             +o*R[16]+p*R[17]+q*R[18]+r*R[19]+s*R[20]+t*R[21]+u*(R[22]+R[23])\n             +v*R[24]+w0*R[25]+y*R[26]+z*R[27]+aa*R[28]+ab*R[29]+ac*(R[30]+R[31])\n             +ad*R[32]+ae*R[33]+af*R[34]+ag*R[35]+ah*R[36]+ai*R[37]+aj*(R[38]+R[39])\n             +ak*R[40]+al*R[41]+am*R[42]+an*R[43]+ao*R[44]+ap*R[45]+aq*(R[46]+R[47])\n             +ar*(R[48]+R[56])+as0*(R[49]+R[57])+at*(R[50]+R[58])+au*(R[51]+R[59])+av*(R[52]+R[60])+aw*(R[53]+R[61])+ax*(R[54]+R[55]+R[62]+R[63])) for R in w]\n",
+        "nearest": "https://arxiv.org/abs/2612.04387"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74395.25,
+        "candidate_ns": 32902.25,
+        "p95_ns": [
+          82865.5,
+          36375.5
+        ],
+        "speedup": 2.2639,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 1,
+      "tag": "X05-3",
+      "judges": [
+        {
+          "N": 46,
+          "S": 93,
+          "F": 65,
+          "V": 62,
+          "why": "상수 블록 검출과 필터 직류 이득의 곱이다. 센서 잡음 아래 일치율과 분기 비용이 불명이며 코드가 계수합을 재계산해 읽기 절감은 확인되지 않았다."
+        },
+        {
+          "N": 45,
+          "S": 91,
+          "F": 68,
+          "V": 54,
+          "why": "상수 블록 검출과 필터 계수 합을 쓰는 평탄 영역 최적화다. 분기 자체는 정확하지만 실제 영상의 완전 일치율과 조건부 계수 읽기 절감이 확인되지 않았다."
+        }
+      ],
+      "N": 45.5,
+      "S": 92,
+      "F": 66.5,
+      "V": 58,
+      "merit": 65.875,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73889.5,
+        "candidate_ns": 33500.75,
+        "p95_ns": [
+          92285.0,
+          37547.0
+        ],
+        "speedup": 2.2563,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 71991.5,
+        "candidate_ns": 30982.0,
+        "p95_ns": [
+          87066.5,
+          35128.0
+        ],
+        "speedup": 2.321,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 33,
+          "why": "부분합 재사용과 경계 병합에 상수 패치용 분기를 추가했다."
+        },
+        {
+          "N": 27,
+          "why": "상수 패치 분기와 인접 합 공유 및 경계 계수 병합을 조합했다."
+        }
+      ],
+      "code_N": 30
+    },
+    {
+      "generation": 6,
+      "parent": "b131093893f02d53c8cece5bb688c234eeb3c7ce7d59b602669d3a0df748b2e9",
+      "hash": "e16bb8b56d22ed800024c1406a3bc705fb390c604f2404e0d42bf163b1ff1a24",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "단일 화소 편차의 부호 보존 국소 투영",
+        "mechanism": "첫 세 화소에서 다수 후보를 고르고 실제로 15개 이상인지 검증한다. 바탕값의 가중치 총합에 예외점 주변 최대 9개 항만 더한다. 편차 d의 영향은 d, ⌊(d+1)/2⌋, ⌊(d+2)/4⌋이고 끝점 복제도 반영한다.",
+        "delta": "부모 CPU 2.2639배의 상수 경로를 한 점 변동까지 확장한다. XDNA의 moved intermediate results와 중간값 절약은 겹치지만 음수 편차까지 정확히 국소 보정한다. 총합과 지지집합 구성도 호출에 포함한다.",
+        "assumptions": "현재 4×4 입력을 DMA한 뒤 단일 HTP 연산의 HVX에서 불일치 마스크를 센다. 고정 9칸 표의 무효 항을 0으로 두고 가중치 합과 해당 열을 순차 반입해 int32 누적한다. 예외 둘 이상이면 49항 경로를 쓴다.",
+        "experiment": "16개 위치별 양·음 홀수 편차와 두 점 이상을 대조한다. 강한 교란은 비연속 열 읽기와 후보 탐색 비용이다. 잡음 세기별로 검사만 추가한 부모와 실제 분기를 비교한다.",
+        "metric": "정수 일치, 성공률 유지 조건에서 읽은 캐시라인 수와 카메라부터 첫 행동 적용 p95를 측정한다. 단일점 빈도가 손익분기 미만이면 기각한다. 기기 미측정.",
+        "code": "def sample(data):\n    x,w=data\n    a,c,e,g,o,q,s,u,ad,af,ah,aj,ar,at,av,ax=x\n    base=a if a==c or a==e else c\n    if x.count(base)>=15:\n        if x.count(base)==16:\n            return [base*sum(R) for R in w]\n        pos=[idx for idx,val in enumerate(x) if val!=base][0]\n        r=2*(pos//4)\n        t=2*(pos%4)\n        diff=x[pos]-base\n        half=(diff+1)//2\n        quarter=(diff+2)//4\n        taps=[]\n        for row in range(max(0,r-1),r+2):\n            for col in range(max(0,t-1),t+2):\n                level=(min(row,6)!=r)+(min(col,6)!=t)\n                taps.append((8*row+col,(diff,half,quarter)[level]))\n        return [base*sum(R)+sum(R[idx]*val for idx,val in taps) for R in w]\n    A,B,C=a+c+1,c+e+1,e+g+1\n    D,E,F=o+q+1,q+s+1,s+u+1\n    G,H,I=ad+af+1,af+ah+1,ah+aj+1\n    J,K,L=ar+at+1,at+av+1,av+ax+1\n    b,d,f=A//2,B//2,C//2\n    p,r,t=D//2,E//2,F//2\n    ae,ag,ai=G//2,H//2,I//2\n    as0,au,aw=J//2,K//2,L//2\n    h,j,l,n=(a+o+1)//2,(c+q+1)//2,(e+s+1)//2,(g+u+1)//2\n    v,y,aa,ac=(o+ad+1)//2,(q+af+1)//2,(s+ah+1)//2,(u+aj+1)//2\n    ak,am,ao,aq=(ad+ar+1)//2,(af+at+1)//2,(ah+av+1)//2,(aj+ax+1)//2\n    i,k,m=(A+D)//4,(B+E)//4,(C+F)//4\n    w0,z,ab=(D+G)//4,(E+H)//4,(F+I)//4\n    al,an,ap=(G+J)//4,(H+K)//4,(I+L)//4\n    return [(a*R[0]+b*R[1]+c*R[2]+d*R[3]+e*R[4]+f*R[5]+g*(R[6]+R[7])\n             +h*R[8]+i*R[9]+j*R[10]+k*R[11]+l*R[12]+m*R[13]+n*(R[14]+R[15])\n             +o*R[16]+p*R[17]+q*R[18]+r*R[19]+s*R[20]+t*R[21]+u*(R[22]+R[23])\n             +v*R[24]+w0*R[25]+y*R[26]+z*R[27]+aa*R[28]+ab*R[29]+ac*(R[30]+R[31])\n             +ad*R[32]+ae*R[33]+af*R[34]+ag*R[35]+ah*R[36]+ai*R[37]+aj*(R[38]+R[39])\n             +ak*R[40]+al*R[41]+am*R[42]+an*R[43]+ao*R[44]+ap*R[45]+aq*(R[46]+R[47])\n             +ar*(R[48]+R[56])+as0*(R[49]+R[57])+at*(R[50]+R[58])+au*(R[51]+R[59])+av*(R[52]+R[60])+aw*(R[53]+R[61])+ax*(R[54]+R[55]+R[62]+R[63])) for R in w]\n",
+        "nearest": "https://arxiv.org/abs/2612.04387"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 122833.5,
+        "candidate_ns": 50829.75,
+        "p95_ns": [
+          126201.0,
+          53425.5
+        ],
+        "speedup": 2.3705,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 1,
+      "tag": "X06-2",
+      "judges": [
+        {
+          "N": 59,
+          "S": 94,
+          "F": 60,
+          "V": 65,
+          "why": "희소 잔차 필터링을 반올림과 복제 경계까지 정확하게 확장했다. 15화소 일치 빈도와 비연속 계수 접근 비용이 관건이고 단일 예외 경로의 측정 비중이 없다."
+        },
+        {
+          "N": 57,
+          "S": 92,
+          "F": 58,
+          "V": 55,
+          "why": "희소 잔차 투영과 국소 임펄스 응답이 선례다. 음수 반올림과 복제 경계까지 처리하는 확장은 구체적이나 단일 예외 발생률과 비연속 가중치 접근 비용이 빠졌다."
+        }
+      ],
+      "N": 58,
+      "S": 93,
+      "F": 59,
+      "V": 60,
+      "merit": 68.3,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74535.5,
+        "candidate_ns": 34797.75,
+        "p95_ns": [
+          77111.5,
+          38052.5
+        ],
+        "speedup": 2.137,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73283.5,
+        "candidate_ns": 26084.5,
+        "p95_ns": [
+          81173.0,
+          36751.0
+        ],
+        "speedup": 2.774,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 46,
+          "why": "상수 배경에서 예외 한 점의 보간 영향을 세 단계로 나눠 주변 투영값만 보정한다."
+        },
+        {
+          "N": 44,
+          "why": "상수 배경에 단일 예외가 있을 때 국소 보간 계수만 적용하는 희소 계산이다."
+        }
+      ],
+      "code_N": 45
+    },
+    {
+      "generation": 7,
+      "parent": "61950c24163eb4d661dd430c43c6afb0c40067c79df72fe0ac8c2bb7b8348c39",
+      "hash": "3a7ebe4eccdf998451811abed4a840fc872decbdd683a2723ed83288d967ec16",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "겹치는 화소 편차의 반올림 전 충돌 병합",
+        "mechanism": "첫 세 값 중 일치쌍이 있으면 그 값의 전체 빈도를 검증한다. 차이가 두 점 이하일 때 각각의 영향을 분모 4의 정수 질량으로 출력 주소에 모은 뒤 한 번 반올림한다. 상쇄된 항은 읽지 않는다. 검사 실패 시 49항 경로가 항상 유효하다.",
+        "delta": "CPU 부모 2.3705배의 단일 편차식을 독립 합산하면 두 +1이 겹친 중점에서 2가 되므로 분자 병합으로 1을 복원한다. SmolVLA 초록의 the Connector reduction과 축소 연산은 유사하나 양자화 경계 이전의 중복 처리다.",
+        "assumptions": "현재 4×4 패치를 DMA로 들인 단일 HTP 연산에서 HVX가 고정 64칸 int16 버퍼에 두 번 순차 가산한다. 최대 18칸 마스크로 가중치 열과 총합을 읽어 int32 결과 16개를 넘긴다. 코드는 총합 계산을 포함한다.",
+        "experiment": "인접한 양수쌍, 상쇄쌍, 모서리 및 첫 세 값이 모두 다른 경우를 시험한다. 마스크 구축과 불연속 DMA가 가장 큰 교란이므로 동일 검출에 밀집 투영을 붙인 대조군과 비교한다.",
+        "metric": "불일치 0, 과제 성공률 유지, 충돌률별 전송량과 카메라부터 첫 행동 적용 p95를 비교한다. 일반 관측의 검사 손실이 크면 기각한다. 기기 미측정.",
+        "code": "def sample(data):\n    x,w=data\n    a,c,e,g,o,q,s,u,ad,af,ah,aj,ar,at,av,ax=x\n    if a==c or a==e or c==e:\n        base=a if a==c or a==e else c\n        count=x.count(base)\n        if count>=14:\n            if count==16:\n                return [base*sum(R) for R in w]\n            mass={}\n            for pos,val in enumerate(x):\n                if val==base:\n                    continue\n                r,t=2*(pos//4),2*(pos%4)\n                for row in range(max(0,r-1),r+2):\n                    dr=2 if min(row,6)==r else 1\n                    for col in range(max(0,t-1),t+2):\n                        idx=8*row+col\n                        dc=2 if min(col,6)==t else 1\n                        mass[idx]=mass.get(idx,0)+(val-base)*dr*dc\n            taps=[(idx,(val+2)//4) for idx,val in mass.items() if (val+2)//4]\n            return [base*sum(R)+sum(R[idx]*val for idx,val in taps) for R in w]\n    A,B,C=a+c+1,c+e+1,e+g+1\n    D,E,F=o+q+1,q+s+1,s+u+1\n    G,H,I=ad+af+1,af+ah+1,ah+aj+1\n    J,K,L=ar+at+1,at+av+1,av+ax+1\n    b,d,f=A//2,B//2,C//2\n    p,r,t=D//2,E//2,F//2\n    ae,ag,ai=G//2,H//2,I//2\n    as0,au,aw=J//2,K//2,L//2\n    h,j,l,n=(a+o+1)//2,(c+q+1)//2,(e+s+1)//2,(g+u+1)//2\n    v,y,aa,ac=(o+ad+1)//2,(q+af+1)//2,(s+ah+1)//2,(u+aj+1)//2\n    ak,am,ao,aq=(ad+ar+1)//2,(af+at+1)//2,(ah+av+1)//2,(aj+ax+1)//2\n    i,k,m=(A+D)//4,(B+E)//4,(C+F)//4\n    w0,z,ab=(D+G)//4,(E+H)//4,(F+I)//4\n    al,an,ap=(G+J)//4,(H+K)//4,(I+L)//4\n    return [(a*R[0]+b*R[1]+c*R[2]+d*R[3]+e*R[4]+f*R[5]+g*(R[6]+R[7])\n             +h*R[8]+i*R[9]+j*R[10]+k*R[11]+l*R[12]+m*R[13]+n*(R[14]+R[15])\n             +o*R[16]+p*R[17]+q*R[18]+r*R[19]+s*R[20]+t*R[21]+u*(R[22]+R[23])\n             +v*R[24]+w0*R[25]+y*R[26]+z*R[27]+aa*R[28]+ab*R[29]+ac*(R[30]+R[31])\n             +ad*R[32]+ae*R[33]+af*R[34]+ag*R[35]+ah*R[36]+ai*R[37]+aj*(R[38]+R[39])\n             +ak*R[40]+al*R[41]+am*R[42]+an*R[43]+ao*R[44]+ap*R[45]+aq*(R[46]+R[47])\n             +ar*(R[48]+R[56])+as0*(R[49]+R[57])+at*(R[50]+R[58])+au*(R[51]+R[59])+av*(R[52]+R[60])+aw*(R[53]+R[61])+ax*(R[54]+R[55]+R[62]+R[63])) for R in w]\n",
+        "nearest": "https://arxiv.org/abs/2612.04387"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 72630.25,
+        "candidate_ns": 31244.75,
+        "p95_ns": [
+          76606.0,
+          37331.0
+        ],
+        "speedup": 2.3201,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 1,
+      "tag": "X07-3",
+      "judges": [
+        {
+          "N": 61,
+          "S": 94,
+          "F": 55,
+          "V": 63,
+          "why": "희소 산포 누산과 지연 반올림에 가깝다. 두 편차가 겹칠 때 생기는 오차를 경계 복제까지 처리한 점이 구체적이다. 충돌 사례 비중과 마스크 구축 및 열 수집 비용은 검증되지 않았다."
+        },
+        {
+          "N": 61,
+          "S": 91,
+          "F": 53,
+          "V": 54,
+          "why": "희소 산포 누적과 지연 반올림이 선례다. 복제 경계에서 두 잔차의 반올림 충돌과 상쇄를 함께 처리하는 구체적 차이가 있다. 첫 세 값에 예외가 둘이면 경로를 놓칠 수 있고 충돌별 실측과 열 수집 비용이 없다."
+        }
+      ],
+      "N": 61,
+      "S": 92.5,
+      "F": 54,
+      "V": 58.5,
+      "merit": 67.65,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74295.25,
+        "candidate_ns": 35391.0,
+        "p95_ns": [
+          85343.5,
+          40606.5
+        ],
+        "speedup": 2.1356,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 71959.0,
+        "candidate_ns": 24614.25,
+        "p95_ns": [
+          75705.0,
+          35228.5
+        ],
+        "speedup": 2.7428,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 55,
+          "why": "상수 배경에서 두 예외의 보간 기여를 중첩 위치별로 합친 뒤 반올림하는 희소 연산의 응용이다."
+        },
+        {
+          "N": 53,
+          "why": "상수 배경 위 두 예외의 보간 기여를 합쳐 한 번 반올림하는 희소 보정 방식이다."
+        }
+      ],
+      "code_N": 54
+    },
+    {
+      "generation": 8,
+      "parent": "b30de5dff513614ee199b06b8451feb15e30bba33810cea5b30a74b588668fb6",
+      "hash": "7b0617e1524fc12e1b5fa50df36a8d09ab4ae945dd46ae4b4d445972ee0ed2cb",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "조명 경사의 공간 모멘트와 국소 잔차 투영",
+        "mechanism": "현재 패치에서 두 축 기울기가 짝수인 평면을 추정한다. 전체 화소 검증 후 예외가 두 개 이하이면 클램프 좌표의 가중치 0차·1차 모멘트 세 개로 평면을 투영한다. 보간된 바탕이 정수이므로 잔차 분자만 병합해 반올림한다. 나머지는 49항으로 복귀한다.",
+        "delta": "CPU 부모 2.3201배의 상수 바탕을 기울기까지 확장한다. XDNA의 reused buffers and와 재사용 대상이 다르다. 고정 가중치의 공간 모멘트를 관측 간 공유할 수 있으나 코드는 매번 다시 구한다.",
+        "assumptions": "단일 HTP 그래프에서 현재 16화소를 DMA하고 HVX로 평면을 검증한다. 모델 고정 시 16×3 모멘트와 잔차 열을 순차 반입해 int32로 누산한다. 일반 경로의 계수 복사본도 저장 비용에 포함한다.",
+        "experiment": "조명 경사에 점 잡음을 얹고 기울기를 홀수로 바꾸거나 모서리를 훼손한다. 최대 교란인 모멘트 사전 계산의 상각 여부와 재배열 비용을 분리해 고정·교체 가중치 모두 비교한다.",
+        "metric": "정수 불일치 0과 SmolVLA 성공률 유지, 경로 적중률별 바이트와 카메라부터 첫 행동 적용 p95를 기록한다. 재계산 손실이 우세하면 기각한다. 장치 미측정.",
+        "code": "def sample(data):\n    x,w=data\n    a,c,e,g,o,q,s,u,ad,af,ah,aj,ar,at,av,ax=x\n    if a+e==2*c and a+s==e+o and (c-a)%2==0 and (o-a)%2==0:\n        dx,dy=(c-a)//2,(o-a)//2\n        errors=[(pos,val-a-2*(pos%4)*dx-2*(pos//4)*dy) for pos,val in enumerate(x) if val!=a+2*(pos%4)*dx+2*(pos//4)*dy]\n        if len(errors)<=2:\n            if not errors and dx==dy==0:\n                return [a*sum(R) for R in w]\n            mass={}\n            for pos,diff in errors:\n                r,t=2*(pos//4),2*(pos%4)\n                for row in range(max(0,r-1),r+2):\n                    dr=2 if min(row,6)==r else 1\n                    for col in range(max(0,t-1),t+2):\n                        idx=8*row+col\n                        dc=2 if min(col,6)==t else 1\n                        mass[idx]=mass.get(idx,0)+diff*dr*dc\n            taps=[(idx,(val+2)//4) for idx,val in mass.items() if (val+2)//4]\n            out=[]\n            for R in w:\n                rows=[sum(R[j:j+8]) for j in range(0,64,8)]\n                sx=sum(R[j+1]+2*R[j+2]+3*R[j+3]+4*R[j+4]+5*R[j+5]+6*(R[j+6]+R[j+7]) for j in range(0,64,8))\n                sy=sum(min(j,6)*v0 for j,v0 in enumerate(rows))\n                out.append(a*sum(rows)+dx*sx+dy*sy+sum(R[idx]*val for idx,val in taps))\n            return out\n    A,B,C=a+c+1,c+e+1,e+g+1\n    D,E,F=o+q+1,q+s+1,s+u+1\n    G,H,I=ad+af+1,af+ah+1,ah+aj+1\n    J,K,L=ar+at+1,at+av+1,av+ax+1\n    b,d,f=A//2,B//2,C//2\n    p,r,t=D//2,E//2,F//2\n    ae,ag,ai=G//2,H//2,I//2\n    as0,au,aw=J//2,K//2,L//2\n    h,j,l,n=(a+o+1)//2,(c+q+1)//2,(e+s+1)//2,(g+u+1)//2\n    v,y,aa,ac=(o+ad+1)//2,(q+af+1)//2,(s+ah+1)//2,(u+aj+1)//2\n    ak,am,ao,aq=(ad+ar+1)//2,(af+at+1)//2,(ah+av+1)//2,(aj+ax+1)//2\n    i,k,m=(A+D)//4,(B+E)//4,(C+F)//4\n    w0,z,ab=(D+G)//4,(E+H)//4,(F+I)//4\n    al,an,ap=(G+J)//4,(H+K)//4,(I+L)//4\n    return [(a*R[0]+b*R[1]+c*R[2]+d*R[3]+e*R[4]+f*R[5]+g*(R[6]+R[7])\n             +h*R[8]+i*R[9]+j*R[10]+k*R[11]+l*R[12]+m*R[13]+n*(R[14]+R[15])\n             +o*R[16]+p*R[17]+q*R[18]+r*R[19]+s*R[20]+t*R[21]+u*(R[22]+R[23])\n             +v*R[24]+w0*R[25]+y*R[26]+z*R[27]+aa*R[28]+ab*R[29]+ac*(R[30]+R[31])\n             +ad*R[32]+ae*R[33]+af*R[34]+ag*R[35]+ah*R[36]+ai*R[37]+aj*(R[38]+R[39])\n             +ak*R[40]+al*R[41]+am*R[42]+an*R[43]+ao*R[44]+ap*R[45]+aq*(R[46]+R[47])\n             +ar*(R[48]+R[56])+as0*(R[49]+R[57])+at*(R[50]+R[58])+au*(R[51]+R[59])+av*(R[52]+R[60])+aw*(R[53]+R[61])+ax*(R[54]+R[55]+R[62]+R[63])) for R in w]\n",
+        "nearest": "https://arxiv.org/abs/2612.04387"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74292.75,
+        "candidate_ns": 33155.25,
+        "p95_ns": [
+          77122.5,
+          36164.5
+        ],
+        "speedup": 2.2642,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 1,
+      "tag": "X08-3",
+      "judges": [
+        {
+          "N": 65,
+          "S": 92,
+          "F": 56,
+          "V": 59,
+          "why": "다항식 모멘트 투영과 희소 보정의 결합이다. 짝수 기울기로 클램프 후에도 잔차만 반올림하는 차이가 있다. 실제 평면 적중률과 별도 모멘트 저장 비용이 불명이고 코드가 모멘트를 매번 재산출한다."
+        },
+        {
+          "N": 65,
+          "S": 91,
+          "F": 60,
+          "V": 54,
+          "why": "평면 예측과 모멘트 투영이 선례다. 짝수 기울기로 반올림을 잔차에 한정해 복제 경계와 충돌을 함께 보존한다. 추정 기준점의 잡음에 취약하고 실제 통과율과 모멘트 상각 효과가 분리되지 않았다."
+        }
+      ],
+      "N": 65,
+      "S": 91.5,
+      "F": 58,
+      "V": 56.5,
+      "merit": 69.95,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74074.5,
+        "candidate_ns": 34299.75,
+        "p95_ns": [
+          99761.0,
+          42855.0
+        ],
+        "speedup": 2.1827,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73859.5,
+        "candidate_ns": 34639.75,
+        "p95_ns": [
+          97507.5,
+          115214.5
+        ],
+        "speedup": 2.1809,
+        "wins": 37
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 65,
+          "why": "짝수 기울기의 평면을 가중치 모멘트로 직접 투영하고 겹치는 국소 잔차만 합쳐 반올림하는 결합이 특징이다."
+        },
+        {
+          "N": 67,
+          "why": "정수 기울기 평면을 가중치 모멘트로 투영하고 겹치는 희소 잔차를 반올림 전에 합치는 결합이 독특하다."
+        }
+      ],
+      "code_N": 66
+    },
+    {
+      "generation": 9,
+      "parent": "62b22afa727035e36b8494b8484f405444a32c962e027944c0f3976eb21a0376",
+      "hash": "06caaecb241b62f94aee549b1419ae27fe0159eebcac2d1f8ff26d66ffa0bf6c",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "홀수 경사의 반올림을 위상 마스크로 이동한 투영",
+        "mechanism": "평면의 정수 기울기 두 개를 홀짝으로 나누어 클램프 좌표에서 반정수인 위치를 판별한다. 가중치 공간 모멘트와 해당 위치의 가중치 합을 더한 후 정확히 2로 나눈다. 두 예외까지 겹친 잔차 분자 m은 위상 b별로 ⌊(m+2−2b)/4⌋만 더한다.",
+        "delta": "부모 CPU 2.2642배의 짝수 제한을 제거한다. Deploying and Optimizing의 normalization precision and와 정밀도 문제는 겹치지만 위상별 잔차 문턱을 달리해 음수 반올림까지 복원한다. 검증 실패 시 49항으로 돌아간다.",
+        "assumptions": "단일 HTP 그래프에서 현재 16화소를 DMA한 뒤 HVX가 4개 위상 중 하나를 고른다. 고정 가중치 모멘트와 마스크별 합, 최대 18개 잔차 열을 차례로 읽어 int32 누적한다. 코드는 합을 호출마다 계산한다.",
+        "experiment": "기울기 부호와 홀짝 네 조합, 모서리 상쇄 잔차를 모두 넣어 위상 무시 대조군과 비교한다. 가장 큰 교란은 상수표 상주 여부이므로 콜드 로드와 표 생성 비용을 따로 기록한다.",
+        "metric": "정수 오차 0과 과제 성공률 유지 조건에서 표 용량과 카메라부터 첫 행동 적용 p95를 본다. 적중률 상승이 표 읽기 비용을 넘지 못하면 기각한다. 장치 미측정.",
+        "code": "def sample(data):\n    x,w=data\n    a,c,e,g,o,q,s,u,ad,af,ah,aj,ar,at,av,ax=x\n    if a+e==2*c and a+s==e+o:\n        dx,dy=c-a,o-a\n        errors=[(pos,val-a-(pos%4)*dx-(pos//4)*dy) for pos,val in enumerate(x) if val!=a+(pos%4)*dx+(pos//4)*dy]\n        if len(errors)<=2:\n            if not errors and dx==dy==0:\n                return [a*sum(R) for R in w]\n            mass={}\n            for pos,diff in errors:\n                r,t=2*(pos//4),2*(pos%4)\n                for row in range(max(0,r-1),r+2):\n                    dr=2 if min(row,6)==r else 1\n                    for col in range(max(0,t-1),t+2):\n                        idx=8*row+col\n                        dc=2 if min(col,6)==t else 1\n                        mass[idx]=mass.get(idx,0)+diff*dr*dc\n            phase=[(min(idx%8,6)*dx+min(idx//8,6)*dy)%2 for idx in range(64)]\n            taps=[(idx,(val+2-2*phase[idx])//4) for idx,val in mass.items()]\n            out=[]\n            for R in w:\n                rows=[sum(R[j:j+8]) for j in range(0,64,8)]\n                sx=sum(R[j+1]+2*R[j+2]+3*R[j+3]+4*R[j+4]+5*R[j+5]+6*(R[j+6]+R[j+7]) for j in range(0,64,8))\n                sy=sum(min(j,6)*v0 for j,v0 in enumerate(rows))\n                bias=sum(R[idx] for idx,bit in enumerate(phase) if bit)\n                out.append(a*sum(rows)+(dx*sx+dy*sy+bias)//2+sum(R[idx]*val for idx,val in taps))\n            return out\n    A,B,C=a+c+1,c+e+1,e+g+1\n    D,E,F=o+q+1,q+s+1,s+u+1\n    G,H,I=ad+af+1,af+ah+1,ah+aj+1\n    J,K,L=ar+at+1,at+av+1,av+ax+1\n    b,d,f=A//2,B//2,C//2\n    p,r,t=D//2,E//2,F//2\n    ae,ag,ai=G//2,H//2,I//2\n    as0,au,aw=J//2,K//2,L//2\n    h,j,l,n=(a+o+1)//2,(c+q+1)//2,(e+s+1)//2,(g+u+1)//2\n    v,y,aa,ac=(o+ad+1)//2,(q+af+1)//2,(s+ah+1)//2,(u+aj+1)//2\n    ak,am,ao,aq=(ad+ar+1)//2,(af+at+1)//2,(ah+av+1)//2,(aj+ax+1)//2\n    i,k,m=(A+D)//4,(B+E)//4,(C+F)//4\n    w0,z,ab=(D+G)//4,(E+H)//4,(F+I)//4\n    al,an,ap=(G+J)//4,(H+K)//4,(I+L)//4\n    return [(a*R[0]+b*R[1]+c*R[2]+d*R[3]+e*R[4]+f*R[5]+g*(R[6]+R[7])\n             +h*R[8]+i*R[9]+j*R[10]+k*R[11]+l*R[12]+m*R[13]+n*(R[14]+R[15])\n             +o*R[16]+p*R[17]+q*R[18]+r*R[19]+s*R[20]+t*R[21]+u*(R[22]+R[23])\n             +v*R[24]+w0*R[25]+y*R[26]+z*R[27]+aa*R[28]+ab*R[29]+ac*(R[30]+R[31])\n             +ad*R[32]+ae*R[33]+af*R[34]+ag*R[35]+ah*R[36]+ai*R[37]+aj*(R[38]+R[39])\n             +ak*R[40]+al*R[41]+am*R[42]+an*R[43]+ao*R[44]+ap*R[45]+aq*(R[46]+R[47])\n             +ar*(R[48]+R[56])+as0*(R[49]+R[57])+at*(R[50]+R[58])+au*(R[51]+R[59])+av*(R[52]+R[60])+aw*(R[53]+R[61])+ax*(R[54]+R[55]+R[62]+R[63])) for R in w]\n",
+        "nearest": "https://arxiv.org/abs/2612.04387"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74122.5,
+        "candidate_ns": 33057.25,
+        "p95_ns": [
+          76766.5,
+          35218.5
+        ],
+        "speedup": 2.2339,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 1,
+      "tag": "X09-2",
+      "judges": [
+        {
+          "N": 70,
+          "S": 95,
+          "F": 55,
+          "V": 62,
+          "why": "다상 보간과 공간 모멘트가 선례다. 홀짝 마스크로 기저 편향과 잔차 문턱을 동시에 보정해 홀수 기울기까지 정확히 처리한다. 해당 경로 적중률과 상수표 및 비연속 잔차 읽기 비용이 미측정이다."
+        },
+        {
+          "N": 67,
+          "S": 93,
+          "F": 57,
+          "V": 52,
+          "why": "다상 보간과 평면 모멘트 투영이 선례다. 홀수 기울기의 반정수 마스크를 바탕 투영과 겹친 잔차의 문턱에 함께 쓰는 차이가 뚜렷하다. 해당 위상별 검증 수와 표 저장 및 산발적 열 접근 비용이 없다."
+        }
+      ],
+      "N": 68.5,
+      "S": 94,
+      "F": 56,
+      "V": 57,
+      "merit": 70.875,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74369.75,
+        "candidate_ns": 34104.5,
+        "p95_ns": [
+          81053.0,
+          37151.0
+        ],
+        "speedup": 2.1994,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 72635.0,
+        "candidate_ns": 34903.0,
+        "p95_ns": [
+          76285.5,
+          133813.0
+        ],
+        "speedup": 2.1205,
+        "wins": 30
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 76,
+          "why": "평면의 가중치 모멘트와 위치별 홀짝 정보를 이용해 희소 오차가 반올림에 미치는 영향까지 보정한다."
+        },
+        {
+          "N": 75,
+          "why": "평면 모멘트 투영과 홀짝 위상 보정을 결합해 희소 잔차의 반올림까지 분리했다."
+        }
+      ],
+      "code_N": 75.5
+    },
+    {
+      "generation": 10,
+      "parent": "42aba04d6de72942481bc631fc09393653ef68bfa4b02fb72857548ddd3f9382",
+      "hash": "7a553667ed975b78b095b90bcb5efa58d623559df7983534c2ffef5f434b23a9",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "교차 모멘트와 16개 나머지 표로 이중선형 패치 투영",
+        "mechanism": "네 화소로 a+dx·열+dy·행+m·행·열을 추정해 전체를 검증한다. 예외 두 점 이하면 확대 좌표에서 바탕 분자 N을 0차·축별·교차 모멘트로 투영한다. r=(N+2) mod 4를 이용해 바탕에는 2−r을 더한 뒤 4로 나누고 잔차 분자 E에는 ⌊(E+r)/4⌋를 적용한다. 실패 시 49항 경로를 쓴다.",
+        "delta": "부모 CPU 2.2339배의 평면을 혼합차분 m이 있는 곡면으로 확장한다. dx,dy의 홀짝과 m mod 4만으로 보정 표 16개가 충분하다. XDNA의 reused buffers and와 달리 고정 가중치의 반올림 보정 내적을 재사용한다.",
+        "assumptions": "SmolVLA 현재 4×4 입력만 DMA한 단일 HTP 연산에서 HVX 검증 후 출력당 모멘트 4개와 선택된 보정 1개, 잔차 최대 18열을 순차 반입해 int32로 누적한다. 고정 모델의 표 저장량을 포함하며 코드에서는 매번 필요한 항을 생성한다.",
+        "experiment": "교차계수의 네 나머지와 음수 경사, 경계 충돌, 기준점 오염을 교차한다. 최대 교란은 표 재사용 가정이다. 동일 검출의 평면·곡면·밀집 경로를 비교하고 가중치 교체와 비정렬 읽기 비용을 포함한다.",
+        "metric": "정수 불일치 0, 성공률 유지 조건에서 실제 패치 적중률과 전송량, 카메라부터 첫 행동 적용 p95를 비교한다. 표 반입과 검증이 이득을 상쇄하면 기각한다. 장치 미측정.",
+        "code": "def sample(data):\n    x,w=data\n    a,c,e,g,o,q,s,u,ad,af,ah,aj,ar,at,av,ax=x\n    if a+e==2*c and a+s==e+o+2*(a+q-c-o):\n        dx,dy,mix=c-a,o-a,a+q-c-o\n        errors=[(pos,val-a-(pos%4)*dx-(pos//4)*dy-mix*(pos%4)*(pos//4)) for pos,val in enumerate(x) if val!=a+(pos%4)*dx+(pos//4)*dy+mix*(pos%4)*(pos//4)]\n        if len(errors)<=2:\n            if not errors and dx==dy==mix==0:\n                return [a*sum(R) for R in w]\n            mass={}\n            for pos,diff in errors:\n                r,t=2*(pos//4),2*(pos%4)\n                for row in range(max(0,r-1),r+2):\n                    dr=2 if min(row,6)==r else 1\n                    for col in range(max(0,t-1),t+2):\n                        idx=8*row+col\n                        dc=2 if min(col,6)==t else 1\n                        mass[idx]=mass.get(idx,0)+diff*dr*dc\n            axis=(0,1,2,3,4,5,6,6)\n            carry=[(2+2*col*dx+2*row*dy+row*col*mix)%4 for row in axis for col in axis]\n            taps=[(idx,(val+carry[idx])//4) for idx,val in mass.items()]\n            out=[]\n            for R in w:\n                rows=[sum(R[j:j+8]) for j in range(0,64,8)]\n                mom=[R[j+1]+2*R[j+2]+3*R[j+3]+4*R[j+4]+5*R[j+5]+6*(R[j+6]+R[j+7]) for j in range(0,64,8)]\n                sy=sum(min(j,6)*v0 for j,v0 in enumerate(rows))\n                cross=sum(t*b0 for t,b0 in zip(axis,mom))\n                bias=sum((2-bit)*coef for bit,coef in zip(carry,R))\n                out.append(a*sum(rows)+(2*dx*sum(mom)+2*dy*sy+mix*cross+bias)//4+sum(R[idx]*val for idx,val in taps))\n            return out\n    A,B,C=a+c+1,c+e+1,e+g+1\n    D,E,F=o+q+1,q+s+1,s+u+1\n    G,H,I=ad+af+1,af+ah+1,ah+aj+1\n    J,K,L=ar+at+1,at+av+1,av+ax+1\n    b,d,f=A//2,B//2,C//2\n    p,r,t=D//2,E//2,F//2\n    ae,ag,ai=G//2,H//2,I//2\n    as0,au,aw=J//2,K//2,L//2\n    h,j,l,n=(a+o+1)//2,(c+q+1)//2,(e+s+1)//2,(g+u+1)//2\n    v,y,aa,ac=(o+ad+1)//2,(q+af+1)//2,(s+ah+1)//2,(u+aj+1)//2\n    ak,am,ao,aq=(ad+ar+1)//2,(af+at+1)//2,(ah+av+1)//2,(aj+ax+1)//2\n    i,k,m=(A+D)//4,(B+E)//4,(C+F)//4\n    w0,z,ab=(D+G)//4,(E+H)//4,(F+I)//4\n    al,an,ap=(G+J)//4,(H+K)//4,(I+L)//4\n    return [(a*R[0]+b*R[1]+c*R[2]+d*R[3]+e*R[4]+f*R[5]+g*(R[6]+R[7])\n             +h*R[8]+i*R[9]+j*R[10]+k*R[11]+l*R[12]+m*R[13]+n*(R[14]+R[15])\n             +o*R[16]+p*R[17]+q*R[18]+r*R[19]+s*R[20]+t*R[21]+u*(R[22]+R[23])\n             +v*R[24]+w0*R[25]+y*R[26]+z*R[27]+aa*R[28]+ab*R[29]+ac*(R[30]+R[31])\n             +ad*R[32]+ae*R[33]+af*R[34]+ag*R[35]+ah*R[36]+ai*R[37]+aj*(R[38]+R[39])\n             +ak*R[40]+al*R[41]+am*R[42]+an*R[43]+ao*R[44]+ap*R[45]+aq*(R[46]+R[47])\n             +ar*(R[48]+R[56])+as0*(R[49]+R[57])+at*(R[50]+R[58])+au*(R[51]+R[59])+av*(R[52]+R[60])+aw*(R[53]+R[61])+ax*(R[54]+R[55]+R[62]+R[63])) for R in w]\n",
+        "nearest": "https://arxiv.org/abs/2612.04387"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74532.75,
+        "candidate_ns": 34011.75,
+        "p95_ns": [
+          124654.0,
+          49169.5
+        ],
+        "speedup": 2.2404,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "off",
+      "line": 1,
+      "tag": "X10-2",
+      "judges": [
+        {
+          "N": 72,
+          "S": 95,
+          "F": 53,
+          "V": 61,
+          "why": "다항식 모멘트와 다상 필터링에 가깝다. 교차항을 포함한 16가지 나머지로 바탕과 충돌 잔차를 함께 보정하는 차이가 명확하다. 실제 곡면 적중률과 표 상주 비용이 불명이고 매번 표를 생성한 결과로는 재사용 효과를 알 수 없다."
+        },
+        {
+          "N": 69,
+          "S": 92,
+          "F": 55,
+          "V": 52,
+          "why": "이중선형 다항식 모멘트 투영과 나머지 표가 선례다. 교차항의 네 위상과 두 축 홀짝으로 바탕 보정 및 희소 잔차 반올림을 함께 결정하는 차이가 있다. 실제 적합률과 16개 표의 메모리 비용, 예외별 검증이 부족하다."
+        }
+      ],
+      "N": 70.5,
+      "S": 93.5,
+      "F": 54,
+      "V": 56.5,
+      "merit": 70.875,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73373.5,
+        "candidate_ns": 32742.0,
+        "p95_ns": [
+          76686.0,
+          36049.5
+        ],
+        "speedup": 2.2523,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 72037.0,
+        "candidate_ns": 35446.75,
+        "p95_ns": [
+          77196.5,
+          178760.5
+        ],
+        "speedup": 2.0727,
+        "wins": 30
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 82,
+          "why": "쌍선형 바탕을 가중치 모멘트로 투영하고 겹친 희소 오차를 반올림 나머지와 함께 국소 보정하는 결합이 독창적이다."
+        },
+        {
+          "N": 82,
+          "why": "쌍선형 배경의 교차 모멘트와 4로 나눈 나머지를 이용해 투영 편향과 희소 잔차를 함께 보정한다."
+        }
+      ],
+      "code_N": 82
+    },
+    {
+      "generation": 1,
+      "parent": "cced5c02f3a0f0f1b5e473b37f1dd6c43bef850d94e09886a2596c16110e835d",
+      "hash": "75134881ae0a7a62c297d0e9195f60ce9dfb66b2def58d85ce745055d155c58e",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "관절 축을 고정한 토큰 타일 누산",
+        "mechanism": "SmolVLA 첫 명령의 7개 분자를 동시에 유지하고 토큰마다 가중치 한 개를 일곱 행에 방송한다. 분모는 마지막에 한 번만 만든다.",
+        "delta": "Recursive Attention의 weighted partial outputs와 부분합은 겹치지만 정규화 상태 병합 없이 가중치 재독을 없앤다. 행별 순차 접근을 일곱 스트림으로 바꾸는 비용이 관건이다.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "assumptions": "현재 7×64 정수 입력. HTP 단일 그래프에서 연속 행을 VTCM에 DMA한 뒤 HVX로 동일 열 블록을 곱해 64비트 누산하고 명령 7개만 반환한다. 단계는 직렬이다.",
+        "experiment": "동일 레이아웃의 행별 내적과 비교한다. 비정렬 행, 균등 가중치, 단일 극값에서 전치와 DMA를 포함한다. Python 반복자 제거 효과를 별도 대조한다.",
+        "metric": "정수 불일치 0건과 폐루프 성공률 보존을 조건으로 카메라부터 첫 적용까지 p95와 읽기 바이트를 비교한다. 기기 효과 미측정.",
+        "code": "def sample(data):\n    p,rows,q=data\n    a,b,c,d,e,f,g=rows\n    u=v=w=x=y=z=t=0\n    for i,k in enumerate(p):\n        u+=a[i]*k\n        v+=b[i]*k\n        w+=c[i]*k\n        x+=d[i]*k\n        y+=e[i]*k\n        z+=f[i]*k\n        t+=g[i]*k\n    den=sum(p)*q\n    return [s//den for s in (u,v,w,x,y,z,t)]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21705.25,
+        "candidate_ns": 15789.25,
+        "p95_ns": [
+          22178.5,
+          16800.0
+        ],
+        "speedup": 1.3805,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 0,
+      "tag": "X01-3",
+      "judges": [
+        {
+          "N": 34,
+          "S": 89,
+          "F": 69,
+          "V": 85,
+          "why": "레지스터 블로킹 GEMV의 입력 방송이다. 일곱 행 스트림의 정렬과 64비트 누산 비용이 있고 분모 계산에서 가중치를 다시 읽는다."
+        },
+        {
+          "N": 28,
+          "S": 88,
+          "F": 66,
+          "V": 80,
+          "why": "GEMV 레지스터 블로킹과 루프 교환이 직접 선례다. 일곱 행 동시 접근과 넓은 누산 비용이 남고 분모를 위해 가중치를 다시 읽는다."
+        }
+      ],
+      "N": 31,
+      "S": 88.5,
+      "F": 67.5,
+      "V": 82.5,
+      "merit": 61.4075,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21392.25,
+        "candidate_ns": 15919.0,
+        "p95_ns": [
+          22038.0,
+          17216.5
+        ],
+        "speedup": 1.3435,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21192.25,
+        "candidate_ns": 15426.0,
+        "p95_ns": [
+          23650.5,
+          16925.5
+        ],
+        "speedup": 1.376,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 9,
+          "why": "입력 열을 순회하면서 일곱 행의 내적을 동시에 누산한다."
+        },
+        {
+          "N": 12,
+          "why": "일곱 행의 누적 연산을 한 루프에 모았다."
+        }
+      ],
+      "code_N": 10.5
+    },
+    {
+      "generation": 2,
+      "parent": "807f58e0d8065dd9ae99bcdb15ed8d3c1e9330a1e7472a395b66545cefc7953f",
+      "hash": "fc9cd0fd9cc8c629e43073382b59b3f099d126d5c8abdd69c9bfe2eb1e0f2563",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "가중치 총량으로 증명하는 8열 동기 축약",
+        "mechanism": "가중치와 7개 관절을 동기 스트림으로 묶는다. 총량 S로 65535S 이하를 증명하면 각 열 곱을 무부호 32비트로 끝까지 누산한다. Python은 임의 정밀도로 같은 정수식을 실행한다.",
+        "delta": "부모 CPU 1.38배의 방송을 유지하며 인덱스 조회를 없앤다. Recursive Attention의 weighted partial outputs와 달리 분모가 누산 폭도 결정한다.",
+        "assumptions": "현재 7×64, 음이 아닌 16비트 값. HTP 단일 그래프에서 8개 연속 벡터를 DMA 후 HVX로 동시 순회한다. S>65537이면 64비트 누산한다. 전치 없이 최종 7개만 복사한다.",
+        "experiment": "zip 비용과 폭 축소 효과를 분리해 동일 동기 순회의 64비트형과 비교한다. 총량 경계 양쪽과 최대값 행에서 오버플로와 비정렬 DMA 지연을 확인한다.",
+        "metric": "카메라부터 첫 명령 적용까지 p95, 전송량, 정수 불일치 0건, 폐루프 성공률 비열화. HTP 효과는 미측정.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "code": "def sample(data):\n    p,rows,q=data\n    mass=sum(p)\n    den=mass*q\n    u=v=w=x=y=z=t=0\n    for k,a,b,c,d,e,f,g in zip(p,*rows):\n        u+=a*k\n        v+=b*k\n        w+=c*k\n        x+=d*k\n        y+=e*k\n        z+=f*k\n        t+=g*k\n    return [s//den for s in (u,v,w,x,y,z,t)]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21464.75,
+        "candidate_ns": 15430.5,
+        "p95_ns": [
+          21883.5,
+          16805.0
+        ],
+        "speedup": 1.383,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 0,
+      "tag": "X02-3",
+      "judges": [
+        {
+          "N": 50,
+          "S": 86,
+          "F": 57,
+          "V": 60,
+          "why": "범위 분석에 의한 누산 폭 선택이다. 부호 없는 32비트 경계는 타당하나 임의 정밀도 코드는 폭 선택을 시험하지 않으며 단일 그래프 내 전환과 분모 폭 처리가 남는다."
+        },
+        {
+          "N": 48,
+          "S": 84,
+          "F": 62,
+          "V": 59,
+          "why": "정수 내적의 범위 분석을 가중치 총량에 적용한 점이 차이다. 부호 없는 값에서 한계는 맞지만 분모 폭과 고정 그래프 내 폭 전환이 남으며 파이썬은 그 전환을 시험하지 않았다."
+        }
+      ],
+      "N": 49,
+      "S": 85,
+      "F": 59.5,
+      "V": 59.5,
+      "merit": 62.695,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21948.0,
+        "candidate_ns": 15701.5,
+        "p95_ns": [
+          22714.5,
+          17020.5
+        ],
+        "speedup": 1.3968,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21925.5,
+        "candidate_ns": 15954.25,
+        "p95_ns": [
+          24382.0,
+          17972.0
+        ],
+        "speedup": 1.3933,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 9,
+          "why": "반복문 순서를 바꾸고 일곱 누산기를 둔 행렬 벡터 곱이다."
+        },
+        {
+          "N": 12,
+          "why": "루프 순서를 바꿔 일곱 내적을 동시에 누적한다."
+        }
+      ],
+      "code_N": 10.5
+    },
+    {
+      "generation": 3,
+      "parent": "9b72b82c367ef3eaecf9f32cbf57155c7e414e1e4c0973b52164e4f2459cbe0c",
+      "hash": "f28be86a81473ad7bf5510fb4c6d98f8dadf007ae7786f54b503ff2710583b92",
+      "donor": "15f36aa3bafa538a9357154c99b824e15f2ba08ebf475ac3d9bb40b83c87f2d0",
+      "transfer": {
+        "role": "titletokens10",
+        "source": "74495e35b6eb951c1c3d056be492062b0b6560cb2a3974f216e8e3baef80c95b"
+      },
+      "proposal": {
+        "title": "복제 경계의 가중치 역방향 합산",
+        "mechanism": "공여자의 끝점 복제 순열을 역으로 적용한다. 7개 행 끝이 모두 같은 최대 연속 구간의 가중치를 먼저 합쳐 대표 토큰 하나에 방송한다. 분모는 보존된다.",
+        "delta": "부모 CPU 1.383배의 동기 순회에서 동일 끝점의 곱 자체를 제거한다. Recursive Attention의 weighted partial outputs 병합은 값의 동일성을 쓰지 않는다.",
+        "assumptions": "현재 7×64. 단일 HTP 그래프에서 DMA 후 HVX로 행별 이웃 비교와 마스크 AND를 수행한다. VTCM 고정 버퍼에서 뒤쪽 완전 중복 블록만 생략하고 잔여 레인은 가린다. 누산은 64비트다.",
+        "experiment": "복제 길이 1~64와 한 관절만 끝이 다른 반례를 시험한다. 비교는 유지하고 역합산만 끄는 대조군으로 절감량을 분리한다. 이미 DMA한 값과 마스크 비용이 최대 교란이다.",
+        "metric": "카메라부터 첫 명령 적용까지 p95, 전송량, 정수 불일치 0건, 폐루프 성공률 비열화. HTP 효과는 미측정.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    tail=len(p)-1\n    while tail and all(row[tail]==row[tail-1] for row in rows):\n        tail-=1\n    if tail<len(p)-1:\n        p=p[:tail]+[sum(p[tail:])]\n    u=v=w=x=y=z=t=0\n    for k,a,b,c,d,e,f,g in zip(p,*rows):\n        u+=a*k\n        v+=b*k\n        w+=c*k\n        x+=d*k\n        y+=e*k\n        z+=f*k\n        t+=g*k\n    return [s//den for s in (u,v,w,x,y,z,t)]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 22118.75,
+        "candidate_ns": 16620.25,
+        "p95_ns": [
+          22910.0,
+          21853.0
+        ],
+        "speedup": 1.3367,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 0,
+      "tag": "X03-1",
+      "judges": [
+        {
+          "N": 49,
+          "S": 84,
+          "F": 52,
+          "V": 61,
+          "why": "런 길이 압축과 동일 열 계수 병합을 결합했다. 일곱 행이 동시에 반복되는 빈도가 불명이며 이미 읽은 값의 비교와 마스크가 필요해 실제 생략 효과가 분리되지 않았다."
+        },
+        {
+          "N": 49,
+          "S": 84,
+          "F": 48,
+          "V": 52,
+          "why": "연속 중복값 압축과 가중치 병합이 선례다. 일곱 관절이 동시에 같은 꼬리의 빈도와 건너뛴 블록 수가 없어 비교 마스크 비용을 만회할지 모른다."
+        }
+      ],
+      "N": 49,
+      "S": 84,
+      "F": 50,
+      "V": 56.5,
+      "merit": 58.7505,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21605.0,
+        "candidate_ns": 16933.25,
+        "p95_ns": [
+          21998.5,
+          18649.0
+        ],
+        "speedup": 1.2744,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21800.5,
+        "candidate_ns": 24071.5,
+        "p95_ns": [
+          23280.5,
+          34868.0
+        ],
+        "speedup": 0.9556,
+        "wins": 24
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 26,
+          "why": "모든 행에서 동일하게 반복되는 끝 열들을 찾아 대응 가중치를 합치는 중복 제거다."
+        },
+        {
+          "N": 26,
+          "why": "동일한 후미 열들의 가중치를 합치는 통상적인 중복 제거다."
+        }
+      ],
+      "code_N": 26
+    },
+    {
+      "generation": 4,
+      "parent": "3e44f014abbb47f85faa1ab2307fbfd92a6dc0d6d9f71cb23b8e8f982f82811e",
+      "hash": "9a15b0017cc89c99ebe79c12a016c678eadcd933e3136148de0181ffcd78b662",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "공유 역수와 잔차로 관절 명령을 정확히 복원",
+        "mechanism": "분자 최댓값이 2³² 미만이면 분모 D의 내림 역수 floor(2³²/D)를 공유한다. 곱의 상위 32비트가 진짜 몫보다 최대 1 작으므로 잔차가 D 이상일 때만 1을 더한다. 그 외에는 직접 나눈다.",
+        "delta": "CPU 1.3367배 부모의 끝점 검사 대신 모든 관절의 나눗셈을 한 번으로 합친다. Recursive Attention과 weighted partial outputs는 유사하나 이 방식은 최종 정수 경계까지 보증한다.",
+        "assumptions": "현재 양수 가중치와 비음수 값. 고정 7×64 단일 HTP 그래프에서 행 DMA 후 HVX로 누산하고 64비트 곱과 비교를 VTCM에서 처리해 일곱 몫만 내보낸다.",
+        "experiment": "D 배수 ±1, 2³² 경계, 넓은 분모에서 직접 나눗셈과 비교한다. 컴파일러의 자동 역수 공유가 최대 교란이므로 실제 나눗셈 수와 레이아웃 복사도 센다.",
+        "metric": "카메라부터 첫 명령 적용까지 p95, 전송량, 정수 불일치 0건, 폐루프 성공률 비열화. HTP 효과는 미측정.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    u=v=w=x=y=z=t=0\n    for k,a,b,c,d,e,f,g in zip(p,*rows):\n        u+=a*k\n        v+=b*k\n        w+=c*k\n        x+=d*k\n        y+=e*k\n        z+=f*k\n        t+=g*k\n    scores=(u,v,w,x,y,z,t)\n    if max(scores)>=4294967296:\n        return [s//den for s in scores]\n    inv=4294967296//den\n    out=[]\n    for s in scores:\n        h=(s*inv)>>32\n        out.append(h+(s-h*den>=den))\n    return out\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21600.0,
+        "candidate_ns": 16953.0,
+        "p95_ns": [
+          22669.5,
+          18693.5
+        ],
+        "speedup": 1.277,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 0,
+      "tag": "X04-2",
+      "judges": [
+        {
+          "N": 39,
+          "S": 94,
+          "F": 61,
+          "V": 76,
+          "why": "불변 제수의 역수 곱셈과 잔차 보정이다. 오차 한계는 타당하나 64비트 곱과 넓은 분자 대체 경로의 비용, 실제 경로 비중이 불명이다."
+        },
+        {
+          "N": 42,
+          "S": 91,
+          "F": 61,
+          "V": 68,
+          "why": "불변 제수의 역수 곱셈과 잔차 보정이 선례다. 비음수 범위에서 증명은 맞으나 7개 출력에 역수 생성과 넓은 곱이 필요하며 직접 나눗셈 경로의 빈도가 없다."
+        }
+      ],
+      "N": 40.5,
+      "S": 92.5,
+      "F": 61,
+      "V": 72,
+      "merit": 60.58,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21557.75,
+        "candidate_ns": 17090.5,
+        "p95_ns": [
+          22363.5,
+          18883.5
+        ],
+        "speedup": 1.2646,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21670.25,
+        "candidate_ns": 16557.5,
+        "p95_ns": [
+          23360.0,
+          19975.0
+        ],
+        "speedup": 1.3126,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 24,
+          "why": "32비트 역수로 몫을 추정한 뒤 나머지로 한 번 보정하는 기존 정수 나눗셈 방식이다."
+        },
+        {
+          "N": 30,
+          "why": "32비트 역수 곱으로 구한 몫을 나머지 비교로 보정하는 표준 기법이다."
+        }
+      ],
+      "code_N": 27
+    },
+    {
+      "generation": 5,
+      "parent": "1513e719e4ba1eac03f81e19c091a7fd95e48cd7d41c6f529178e0eb9aeb855a",
+      "hash": "a1ac94ed14a2f9ce022f434bb33944b88519203720ba2debe164dc47ba1b5150",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "분모와 최대 분자의 곱으로 무보정 나눗셈 인증",
+        "mechanism": "M=2⁶⁴, 분모 D, 최대 분자 A에 대해 AD<M이면 ceil(M/D)의 곱을 우측 64비트 이동한다. 양의 오차가 1/D 미만이라 다음 몫으로 넘어가지 않는다. 실패 시 정확히 나눈다.",
+        "delta": "부모 CPU 1.277배에서 관절별 잔차 곱과 비교를 전체 인증 한 번으로 바꾼다. Recursive Attention의 weighted partial outputs는 정수 몫 경계와 곱 폭을 연결하지 않는다.",
+        "assumptions": "현재 7×64 비음수 입력. 한 HTP 그래프에서 연속 DMA 후 VTCM 누산한다. HVX에서 32비트 부분곱과 올림으로 상위 곱을 만든다. 인증 곱도 확장하고 D=1은 그대로 반환한다.",
+        "experiment": "기존 보정형과 동일 버퍼로 비교한다. AD가 경계 양쪽이고 분자가 D 배수 직전인 사례를 넣는다. 넓은 곱 분해와 레인 재배열 비용이 절감을 상쇄하는지 측정한다.",
+        "metric": "카메라부터 첫 명령 적용까지 p95, 전송량, 정수 불일치 0건, 폐루프 성공률 비열화. HTP 효과는 미측정.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "code": "def sample(data):\n    p,rows,q=data\n    mass=sum(p)\n    den=mass*q\n    u=v=w=x=y=z=t=0\n    for k,a,b,c,d,e,f,g in zip(p,*rows):\n        u+=a*k\n        v+=b*k\n        w+=c*k\n        x+=d*k\n        y+=e*k\n        z+=f*k\n        t+=g*k\n    scores=(u,v,w,x,y,z,t)\n    if den*max(scores)<18446744073709551616:\n        inv=(18446744073709551615//den)+1\n        return [(s*inv)>>64 for s in scores]\n    return [s//den for s in scores]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21778.0,
+        "candidate_ns": 16742.75,
+        "p95_ns": [
+          22469.0,
+          18222.5
+        ],
+        "speedup": 1.2976,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 0,
+      "tag": "X05-1",
+      "judges": [
+        {
+          "N": 47,
+          "S": 94,
+          "F": 52,
+          "V": 74,
+          "why": "상향 역수 곱셈의 표준 범위 보증을 관절 전체에 적용했다. 충분조건은 맞지만 64비트 상위 곱 분해와 인증 실패 빈도가 관건이다."
+        },
+        {
+          "N": 45,
+          "S": 92,
+          "F": 49,
+          "V": 65,
+          "why": "상수 제수 나눗셈의 올림 역수 오차 경계를 공유한다. 조건은 충분하지만 확장 인증과 상위 64비트 곱의 부분곱 비용, 인증 통과율이 측정되지 않았다."
+        }
+      ],
+      "N": 46,
+      "S": 93,
+      "F": 50.5,
+      "V": 69.5,
+      "merit": 59.464,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21985.5,
+        "candidate_ns": 16875.5,
+        "p95_ns": [
+          23055.0,
+          18738.5
+        ],
+        "speedup": 1.3092,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21632.5,
+        "candidate_ns": 16998.5,
+        "p95_ns": [
+          23816.5,
+          19324.5
+        ],
+        "speedup": 1.289,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 26,
+          "why": "일곱 출력을 동시에 누산한 뒤 범위에 따라 64비트 역수 곱셈을 쓰는 통상적 조합이다."
+        },
+        {
+          "N": 28,
+          "why": "범위 검사 후 고정소수점 역수 곱으로 나눗셈을 대체하는 기존 방식이다."
+        }
+      ],
+      "code_N": 27
+    },
+    {
+      "generation": 6,
+      "parent": "73df9b25c6c8b58f1b0791a294f0de89544f0d46a9ba399072144b04e31a9409",
+      "hash": "27ff2c944a8a65697a02520ebb40623b197aaa72f69003d8048822b2aaf960d5",
+      "donor": "0b1a40c993ded6754d72d372f5a5f280170f9ea7672c303d263b341814eedf29",
+      "transfer": {
+        "role": "abstracttokens11",
+        "source": "0b42262febad98ddd45496808df8783c92f3916afb1f9be54ac616887aed1914"
+      },
+      "proposal": {
+        "title": "동일 어텐션 블록의 쌍대 계수 병합",
+        "mechanism": "공여자의 동일 좌표별 계수 합을 쌍대로 옮긴다. 가중치 벡터의 앞뒤 절반이 정확히 같으면 두 관절값을 먼저 합쳐 가중치 하나로 곱한다. 분모는 원래 총량을 쓴다. 불일치 시 방송 내적을 쓴다.",
+        "delta": "CPU 1.2976배 부모의 넓은 역수곱을 빼고 448곱을 조건부 224곱으로 바꾼다. Recursive Attention의 weighted partial outputs는 동일 가중치가 곱을 공유하지 않는다.",
+        "assumptions": "현재 7×64 입력. 단일 HTP 그래프에서 가중치만 먼저 DMA해 HVX 전체 비교 후 7행을 VTCM으로 읽는다. 정렬된 두 절반을 32비트로 더하고 64비트 누산한다. 출력 7개만 복사한다.",
+        "experiment": "동일성 검사를 남기고 계수 병합만 끈 대조군과 반복 블록, 마지막 한 비트 불일치, 최대값에서 비교한다. 절반 레인 공백과 동일한 입력 전송량이 주요 교란이다.",
+        "metric": "카메라부터 첫 명령 적용까지 p95, 전송량, 정수 불일치 0건, 폐루프 성공률 비열화. HTP 효과는 미측정.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    n=len(p)//2\n    if p[:n]==p[n:]:\n        return [sum((r[i]+r[i+n])*p[i] for i in range(n))//den for r in rows]\n    u=v=w=x=y=z=t=0\n    for k,a,b,c,d,e,f,g in zip(p,*rows):\n        u+=a*k\n        v+=b*k\n        w+=c*k\n        x+=d*k\n        y+=e*k\n        z+=f*k\n        t+=g*k\n    return [s//den for s in (u,v,w,x,y,z,t)]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21252.0,
+        "candidate_ns": 16154.75,
+        "p95_ns": [
+          22078.5,
+          17411.5
+        ],
+        "speedup": 1.3287,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 0,
+      "tag": "X06-0",
+      "judges": [
+        {
+          "N": 41,
+          "S": 89,
+          "F": 67,
+          "V": 61,
+          "why": "대칭 FIR 필터의 공통 계수 선합산과 같다. 32쌍이 전부 일치할 빈도가 불명이고 입력 전송은 그대로라 검사 비용 회수가 관건이다."
+        },
+        {
+          "N": 38,
+          "S": 87,
+          "F": 64,
+          "V": 46,
+          "why": "같은 계수의 공통인수 추출이다. 두 절반 32개가 전부 같은 입력 비율이 없고 일반 방송 경로만으로도 측정된 차이를 설명할 수 있다."
+        }
+      ],
+      "N": 39.5,
+      "S": 88,
+      "F": 65.5,
+      "V": 53.5,
+      "merit": 60.0555,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21680.5,
+        "candidate_ns": 16647.5,
+        "p95_ns": [
+          22439.0,
+          18092.5
+        ],
+        "speedup": 1.3159,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21410.0,
+        "candidate_ns": 16517.75,
+        "p95_ns": [
+          23330.5,
+          18778.5
+        ],
+        "speedup": 1.3308,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 20,
+          "why": "가중치의 앞뒤 절반이 같을 때 대응 입력을 더해 묶는 분배법칙의 응용이다."
+        },
+        {
+          "N": 24,
+          "why": "앞뒤 가중치가 같으면 대응 입력을 합치는 분배법칙의 적용이다."
+        }
+      ],
+      "code_N": 22
+    },
+    {
+      "generation": 7,
+      "parent": "7fe29fdc3edfd07fda1d27aa8ad6803a9f3fd155b4adb3c282fa2cf895762299",
+      "hash": "cf83ac7f7eed7d80b084a4138bff453cde8adeb078cb701f1de671dea9a607bf",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "평탄한 어텐션의 단일 잔차 투영",
+        "mechanism": "첫 세 가중치에서 다수 후보를 고른 뒤 전체 개수를 검증한다. 예외가 한 개 이하면 행 합에 공통 계수를 곱하고 예외 열의 차이만 보정한다. 나머지는 방송 누산한다.",
+        "delta": "부모 CPU 1.3287배의 반쪽 일치 조건은 예외가 한 곳이면 실패한다. Recursive Attention의 weighted partial outputs와 달리 전역 상수 성분을 분리해 예외 위치에 무관하게 곱을 14개 이하로 줄인다.",
+        "assumptions": "현재 7×64. 단일 HTP 그래프에서 가중치 DMA 후 HVX 불일치 마스크를 축약한다. 관절 행은 순차 DMA로 VTCM에 두고 32비트 행 합과 부호 있는 64비트 보정을 적용한다.",
+        "experiment": "첫 위치의 음의 잔차, 두 예외, 완전 비정형 입력에서 부모와 비교한다. 기저 일치율과 예외 추출용 순열 비용을 분리한다. 메모리 대역폭이 지배하면 이득이 사라진다.",
+        "metric": "카메라부터 첫 명령 적용까지 p95, 전송량, 정수 불일치 0건, 폐루프 성공률 비열화. HTP 효과는 미측정.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    base=p[0] if p[0]==p[1] else p[2]\n    count=p.count(base)\n    if count==len(p):\n        return [sum(r)//(len(p)*q) for r in rows]\n    if count==len(p)-1:\n        for i,k in enumerate(p):\n            if k!=base:\n                return [(base*sum(r)+(k-base)*r[i])//den for r in rows]\n    u=v=w=x=y=z=t=0\n    for k,a,b,c,d,e,f,g in zip(p,*rows):\n        u+=a*k\n        v+=b*k\n        w+=c*k\n        x+=d*k\n        y+=e*k\n        z+=f*k\n        t+=g*k\n    return [s//den for s in (u,v,w,x,y,z,t)]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21470.25,
+        "candidate_ns": 16189.5,
+        "p95_ns": [
+          22159.0,
+          17050.5
+        ],
+        "speedup": 1.3278,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 0,
+      "tag": "X07-2",
+      "judges": [
+        {
+          "N": 47,
+          "S": 92,
+          "F": 64,
+          "V": 62,
+          "why": "상수 성분과 희소 잔차로 내적을 분해했다. 63개 이상이 같아야 하며 전 행을 읽어야 하므로 적중률과 열 추출 비용이 핵심이다."
+        },
+        {
+          "N": 44,
+          "S": 88,
+          "F": 63,
+          "V": 48,
+          "why": "공통 계수와 희소 잔차로 내적을 분해하는 방법이다. 행 전체를 읽어야 하고 63개 이상 일치하는 사례의 비중이 없어 일반 방송 대비 효과를 분리하기 어렵다."
+        }
+      ],
+      "N": 45.5,
+      "S": 90,
+      "F": 63.5,
+      "V": 55,
+      "merit": 61.892,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 26537.5,
+        "candidate_ns": 16745.25,
+        "p95_ns": [
+          27401.5,
+          18177.5
+        ],
+        "speedup": 1.597,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21645.0,
+        "candidate_ns": 15425.75,
+        "p95_ns": [
+          23240.5,
+          18322.5
+        ],
+        "speedup": 1.3754,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 26,
+          "why": "균일 가중치와 한 곳만 다른 경우를 행 합과 단일 잔차로 처리한다."
+        },
+        {
+          "N": 30,
+          "why": "균일 가중치에서 한 항만 다를 때 차분을 더하는 표준 분해다."
+        }
+      ],
+      "code_N": 28
+    },
+    {
+      "generation": 8,
+      "parent": "fd7958983b6ddab2b890c615b680021f3790b17993dc07aabd5fe75d9c47f636",
+      "hash": "aa3e3ffb6bd67a67731c1960f53311c322a4da9bda93fad3d70adcb95dbfe0af",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "양자화 경계로 판정하는 관절별 후미 읽기",
+        "mechanism": "마지막 16개 가중치 총량에 65535를 곱해 생략 오차 상한 U를 얻는다. 분모 D보다 작을 때만 앞 48개를 먼저 누산한다. 부분합과 부분합+U가 같은 몫이면 그 행 후미를 읽지 않는다.",
+        "delta": "CPU 1.3278배 부모의 일정한 배경 조건을 없앤다. Recursive Attention의 weighted partial outputs 병합과 달리 몫이 확정된 관절은 마지막 상태 자체를 필요로 하지 않는다.",
+        "assumptions": "현재 7×64 uint16 값, 비음수 가중치. 단일 HTP 사용자 연산에서 가중치 DMA 후 앞 블록과 미확정 행의 뒤 블록을 차례로 전송해 HVX 64비트 누산한다. 고정 오프셋을 유지한다.",
+        "experiment": "몫 경계 직전, 후미 최대값, 확산된 가중치에서 전체 읽기와 비교한다. 32바이트 후미가 앞 블록과 같은 전송 단위이면 이득이 사라지므로 실제 DMA 바이트와 정렬 비용을 포함한다.",
+        "metric": "카메라부터 첫 명령 적용까지 p95, 전송량, 정수 불일치 0건, 폐루프 성공률 비열화. HTP 효과는 미측정.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    limit=65535*sum(p[-16:])\n    head=p[:-16] if limit<den else p\n    u=v=w=x=y=z=t=0\n    for k,a,b,c,d,e,f,g in zip(head,*rows):\n        u+=a*k\n        v+=b*k\n        w+=c*k\n        x+=d*k\n        y+=e*k\n        z+=f*k\n        t+=g*k\n    scores=(u,v,w,x,y,z,t)\n    if limit>=den:\n        return [s//den for s in scores]\n    out=[]\n    for s,r in zip(scores,rows):\n        h=s//den\n        if s+limit>=(h+1)*den:\n            s+=sum(a*k for a,k in zip(r[-16:],p[-16:]))\n            h=s//den\n        out.append(h)\n    return out\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21237.5,
+        "candidate_ns": 16022.0,
+        "p95_ns": [
+          21687.5,
+          17576.5
+        ],
+        "speedup": 1.328,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 0,
+      "tag": "X08-2",
+      "judges": [
+        {
+          "N": 62,
+          "S": 94,
+          "F": 52,
+          "V": 63,
+          "why": "구간 상한 기반 조기 종료를 관절별 정수 몫과 후미 DMA에 연결했다. 상한 통과율이 불명이며 32바이트 후미가 같은 전송 단위에 있으면 읽기 절감이 없다."
+        },
+        {
+          "N": 56,
+          "S": 93,
+          "F": 54,
+          "V": 53,
+          "why": "구간 상한을 쓰는 내적 조기 종료가 선례다. 관절별 몫 경계로 읽기를 생략하는 차이는 타당하나 후미 질량이 충분히 작은 비율과 32바이트 단위 분할 전송의 실효성이 미확인이다."
+        }
+      ],
+      "N": 59,
+      "S": 93.5,
+      "F": 53,
+      "V": 58,
+      "merit": 64.12,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21755.5,
+        "candidate_ns": 16775.5,
+        "p95_ns": [
+          23139.5,
+          19515.0
+        ],
+        "speedup": 1.304,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21397.25,
+        "candidate_ns": 16076.75,
+        "p95_ns": [
+          23109.5,
+          19755.5
+        ],
+        "speedup": 1.3324,
+        "wins": 47
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 54,
+          "why": "끝 블록의 기여 상한과 다음 양자화 경계를 비교하는 구간 기반 조기 종료의 응용이다."
+        },
+        {
+          "N": 49,
+          "why": "꼬리 기여 상한으로 몫이 확정되는지 검사하는 기존 구간 가지치기의 적용이다."
+        }
+      ],
+      "code_N": 51.5
+    },
+    {
+      "generation": 9,
+      "parent": "8065270af01de96dcf68e859f949645eca4a17f524ff12837a37ddd64f8023f7",
+      "hash": "d6fa2aea7724577e57d0fd94e9fa4dffd0a1dc0eac6025a53bae3e95eb68e212",
+      "donor": "be4a565f6728631905298edfe178dfe6f6c82554a6949fea8728bd4da272769d",
+      "transfer": {
+        "role": "abstractstems11",
+        "source": "2e0e4eda8b1dc99e6d337cf412823dc8ba71cc4539c3e43bd5eadf044d50e983"
+      },
+      "proposal": {
+        "title": "최소 질량 블록을 지연하는 이중 축약",
+        "mechanism": "공여자의 16항 독립 부분합 네 개를 가중치에 적용한다. 이진 합으로 분모를 만들고 최솟값과 위치로 지연할 블록을 정한다. 나머지 분자와 65535배 최소 질량 상한이 같은 몫을 주면 지연 블록을 생략한다.",
+        "delta": "부모 CPU 1.328배의 후미 고정을 풀어 생략 오차 상한을 최소화한다. Recursive Attention의 weighted partial outputs와 달리 병합 전에 블록을 결정한다.",
+        "assumptions": "현재 7×64 uint16 값과 양수 가중치. 단일 HTP 그래프가 DMA 후 HVX로 질량을 축약한다. 고정 오프셋 네 개에서 선택한 세 블록과 미확정 행의 나머지를 차례로 읽고 64비트 합산한다.",
+        "experiment": "독립 축약을 제거해 마지막 블록만 쓰는 부모와 비교한다. 네 질량은 계산하되 선택만 끄는 대조도 둔다. 최소 블록이 중앙이거나 동률일 때 분산 DMA와 Python 복사 비용을 분리한다.",
+        "metric": "카메라부터 첫 명령 적용까지 p95, 전송량, 정수 불일치 0건, 폐루프 성공률 비열화. HTP 효과는 미측정.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "code": "def sample(data):\n    p,rows,q=data\n    masses=(sum(p[:16]),sum(p[16:32]),sum(p[32:48]),sum(p[48:]))\n    den=((masses[0]+masses[1])+(masses[2]+masses[3]))*q\n    small=min(masses)\n    limit=65535*small\n    head=p\n    inputs=rows\n    if limit<den:\n        j=masses.index(small)*16\n        head=p[:j]+p[j+16:]\n        inputs=[r[:j]+r[j+16:] for r in rows]\n    u=v=w=x=y=z=t=0\n    for k,a,b,c,d,e,f,g in zip(head,*inputs):\n        u+=a*k\n        v+=b*k\n        w+=c*k\n        x+=d*k\n        y+=e*k\n        z+=f*k\n        t+=g*k\n    scores=(u,v,w,x,y,z,t)\n    if limit>=den:\n        return [s//den for s in scores]\n    out=[]\n    for s,r in zip(scores,rows):\n        h=s//den\n        if s+limit>=(h+1)*den:\n            s+=sum(a*k for a,k in zip(r[j:j+16],p[j:j+16]))\n            h=s//den\n        out.append(h)\n    return out\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21755.5,
+        "candidate_ns": 20055.5,
+        "p95_ns": [
+          37757.0,
+          29465.0
+        ],
+        "speedup": 1.2202,
+        "wins": 23
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 0,
+      "tag": "X09-1",
+      "judges": [
+        {
+          "N": 54,
+          "S": 94,
+          "F": 50,
+          "V": 66,
+          "why": "상한 기반 조기 종료에 최소 질량 우선 선택을 더했다. 상한 최소화가 몫 확정률 최대화를 보장하지 않으며 중앙 블록 생략은 분산 전송을 유발한다."
+        },
+        {
+          "N": 50,
+          "S": 92,
+          "F": 53,
+          "V": 60,
+          "why": "상한 기반 조기 종료에서 기여도가 작은 블록을 뒤로 보내는 순서 선택이다. 상한 최소화가 실제 몫 확정 수를 보장하지 않으며 분할 읽기와 재배열 비용이 남는다."
+        }
+      ],
+      "N": 52,
+      "S": 93,
+      "F": 51.5,
+      "V": 63,
+      "merit": 60.053,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21629.75,
+        "candidate_ns": 16960.75,
+        "p95_ns": [
+          22674.5,
+          20851.5
+        ],
+        "speedup": 1.2731,
+        "wins": 47
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21575.25,
+        "candidate_ns": 16913.0,
+        "p95_ns": [
+          23200.5,
+          23801.0
+        ],
+        "speedup": 1.2857,
+        "wins": 43
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 59,
+          "why": "가중치 합이 최소인 블록을 보류하고 몫이 바뀔 수 있는 행만 보완하는 적응형 가지치기다."
+        },
+        {
+          "N": 55,
+          "why": "가중치 합이 가장 작은 블록을 보류해 몫 경계를 확인하는 구간 가지치기 변형이다."
+        }
+      ],
+      "code_N": 57
+    },
+    {
+      "generation": 10,
+      "parent": "a7625167619a1744df9e1c0ebce8faa9f71fbcf486cf050500734cfe0dd02856",
+      "hash": "5ba5d87bbba89d618db157f3f282fff25087a52f6676a10eef10408bbdceb1b5",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "역방향 오차 예산으로 연속 읽기 길이 결정",
+        "mechanism": "끝에서 16열씩 가중치 질량을 더해 65535배가 분모 미만인 가장 긴 연속 꼬리를 찾는다. 앞부분만 방송 누산하고 상한을 더해도 몫이 같은 관절은 종료한다. 미결 관절은 원위치에서 이어 읽는다.",
+        "delta": "부모 CPU 1.2202배의 최소 블록 탐색과 중간 행 재배열을 없앤다. Recursive Attention의 weighted partial outputs와 달리 오차 예산으로 DMA 종료 주소를 먼저 정하며 여러 블록을 한 번에 생략할 수 있다.",
+        "assumptions": "현재 7×64 uint16 값과 양수 가중치. HTP 단일 사용자 연산에서 가중치 DMA 후 HVX로 역방향 질량을 구하고 고정 VTCM의 행별 연속 구간을 순차 DMA한다. 64비트 누산 후 일곱 몫만 반환한다.",
+        "experiment": "같은 입력에 후미 한 블록 고정형과 최소 블록형을 비교한다. 마지막에 질량이 집중되거나 모든 몫이 경계 직전인 경우를 포함한다. DMA 최소 단위 탓에 논리적 생략이 물리적 전송 감소로 이어지지 않는지 확인한다.",
+        "metric": "카메라부터 첫 명령 적용까지 p95, 전송량, 정수 불일치 0건, 폐루프 성공률 비열화. HTP 효과는 미측정.",
+        "nearest": "https://docs.flashinfer.ai/tutorials/recursive_attention.html",
+        "code": "def sample(data):\n    p,rows,q=data\n    den=sum(p)*q\n    cut=len(p)\n    limit=0\n    while cut>=16:\n        bound=limit+65535*sum(p[cut-16:cut])\n        if bound>=den:\n            break\n        limit=bound\n        cut-=16\n    u=v=w=x=y=z=t=0\n    for k,a,b,c,d,e,f,g in zip(p[:cut] if limit else p,*rows):\n        u+=a*k\n        v+=b*k\n        w+=c*k\n        x+=d*k\n        y+=e*k\n        z+=f*k\n        t+=g*k\n    scores=(u,v,w,x,y,z,t)\n    if not limit:\n        return [s//den for s in scores]\n    out=[]\n    for s,r in zip(scores,rows):\n        h=s//den\n        if s+limit>=(h+1)*den:\n            for i in range(cut,len(p)):\n                s+=r[i]*p[i]\n            h=s//den\n        out.append(h)\n    return out\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 21880.5,
+        "candidate_ns": 16557.75,
+        "p95_ns": [
+          22423.5,
+          19143.5
+        ],
+        "speedup": 1.3302,
+        "wins": 23
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 0,
+      "tag": "X10-1",
+      "judges": [
+        {
+          "N": 53,
+          "S": 93,
+          "F": 59,
+          "V": 66,
+          "why": "구간 상한 조기 종료에서 연속 후미를 역방향 탐색한다. 최장 꼬리는 몫 미확정을 늘릴 수 있고 추가 DMA와 실제 생략 길이가 측정되지 않았다."
+        },
+        {
+          "N": 51,
+          "S": 91,
+          "F": 62,
+          "V": 59,
+          "why": "구간 상한 기반 조기 종료와 역방향 누적합을 결합했다. 연속 전송은 유리하지만 가장 긴 꼬리가 몫 재검사 실패를 늘릴 수 있고 생략 길이와 재독 행 수가 없다."
+        }
+      ],
+      "N": 52,
+      "S": 92,
+      "F": 60.5,
+      "V": 62.5,
+      "merit": 64.253,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21642.75,
+        "candidate_ns": 16129.5,
+        "p95_ns": [
+          22224.0,
+          18343.0
+        ],
+        "speedup": 1.3474,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 21342.5,
+        "candidate_ns": 17173.5,
+        "p95_ns": [
+          24027.0,
+          25639.5
+        ],
+        "speedup": 1.259,
+        "wins": 46
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 58,
+          "why": "여러 끝 블록의 기여 상한을 누적해 보류 길이를 정하고 몫이 달라질 수 있는 행만 재계산하는 가지치기다."
+        },
+        {
+          "N": 54,
+          "why": "몫 경계에 맞춰 생략할 블록 수를 조절하지만 원리는 표준 잔여 상한 검사다."
+        }
+      ],
+      "code_N": 56
+    },
+    {
+      "generation": 1,
+      "parent": "00f4d380c902d7219ce209ded334ddce48eb3df91505499f736c33136b6e5eec",
+      "hash": "3cd2583ba695c61b2caea891ea4cf525bc2e55e17990df59c1d1f2855e4cb7fc",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "SmolVLA 패치 투영용 무반올림 행 버퍼",
+        "mechanism": "4×4 관측을 가로로 두 배 스케일의 합으로 만들고 이웃 행을 합칠 때만 반올림한다. 마지막 행과 열은 복제한다. HTP 단일 그래프에서 HVX가 두 행을 uint16으로 유지하고 64바이트 결과를 VTCM에 써서 16×64 int8 투영과 int32 누산에 넘긴다.",
+        "delta": "XDNA 배포의 reused buffers and 문구와 버퍼 재사용이 겹치지만 여기서는 중간 반올림 오차를 없애는 행 표현 자체로 네 점 재조회와 경계 계산을 제거한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "단일 그래프 직렬 실행. 변동 가중치 전송과 패딩이 절감분을 덮을 수 있다.",
+        "experiment": "동일 가중치 전송 조건에서 원본과 행 버퍼를 비교하고 체커보드와 절반 경계, 매 프레임 가중치 갱신을 시험한다.",
+        "metric": "정수 불일치 0 필수. CPU 시간과 별도로 향후 카메라부터 첫 적용 동작까지 p95, 전송량, 과제 성공률을 측정해 지연 개선이 없거나 성공률이 하락하면 기각한다.",
+        "code": "def sample(data):\n    x,w=data\n    rows=[]\n    for i in range(0,16,4):\n        a,b,c,d=x[i:i+4]\n        rows.append((2*a,a+b,2*b,b+c,2*c,c+d,2*d,2*d))\n    rows.append(rows[3])\n    y=[]\n    for i in range(4):\n        r=rows[i]\n        y.extend([(a+1)//2 for a in r])\n        y.extend([(a+b+2)//4 for a,b in zip(r,rows[i+1])])\n    return [sum(a*b for a,b in zip(row,y)) for row in w]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 73676.5,
+        "candidate_ns": 59547.75,
+        "p95_ns": [
+          77047.0,
+          62725.0
+        ],
+        "speedup": 1.2368,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 1,
+      "tag": "X01-2",
+      "judges": [
+        {
+          "N": 38,
+          "S": 92,
+          "F": 79,
+          "V": 86,
+          "why": "고정소수점 분리형 양선형 보간의 지연 반올림과 행 버퍼다. 64바이트 결과의 부호 변환과 투영용 재배치 비용은 미검증이다."
+        },
+        {
+          "N": 36,
+          "S": 91,
+          "F": 80,
+          "V": 84,
+          "why": "고정소수점 분리형 양선형 보간의 지연 반올림과 같다. 두 행만 유지하는 구현과 부호 없는 출력의 투영 입력 변환 비용은 측정 밖이다."
+        }
+      ],
+      "N": 37,
+      "S": 91.5,
+      "F": 79.5,
+      "V": 85,
+      "merit": 65.502,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73646.5,
+        "candidate_ns": 58772.0,
+        "p95_ns": [
+          92194.0,
+          61588.5
+        ],
+        "speedup": 1.2515,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 72697.5,
+        "candidate_ns": 58058.0,
+        "p95_ns": [
+          90166.5,
+          60326.0
+        ],
+        "speedup": 1.2643,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 16,
+          "why": "가로 보간의 정수 분자를 보존해 세로 결합 후 반올림하는 표준 분리형 보간이다."
+        },
+        {
+          "N": 20,
+          "why": "중간 반올림을 미루는 통상적인 분리형 정수 보간이다."
+        }
+      ],
+      "code_N": 18
+    },
+    {
+      "generation": 2,
+      "parent": "f072a567c008df56b61c50060a18fbc357f6090e770cbdcb5e74da20262e1ce2",
+      "hash": "74495e35b6eb951c1c3d056be492062b0b6560cb2a3974f216e8e3baef80c95b",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "SmolVLA의 모서리 복제 이전 7×7 위상 분해",
+        "mechanism": "원본 16점, 가로·세로 중점 24개, 셀 중심 9개만 생성한다. 세로 합 네 개가 중점과 중심을 공유한다. HTP 단일 그래프에서 HVX의 7×7 유효값을 끝점 복제 순열로 VTCM 64바이트에 기록하고 가중치 16×64를 읽어 순차 투영한다.",
+        "delta": "SmolVLA 배포의 버퍼 재사용과 달리 두 배 행 전체를 저장하지 않고 원점은 산술 없이 통과시킨다. 부모 CPU 1.2368배에서 중복 경계 처리를 줄인다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "uint16 합과 int32 누산. 순열과 비정렬 쓰기가 산술 절감을 압도할 수 있다.",
+        "experiment": "끝 열만 밝은 입력과 홀짝 교차값에서 전체 행 버퍼와 비교하고 정렬 복사 포함 시간을 분리한다.",
+        "metric": "출력 정수 오차 0을 요구한다. CPU 시간과 별개로 향후 카메라부터 첫 적용 동작까지 p95와 과제 성공률을 측정해 지연 미개선 또는 성공률 저하 시 기각한다.",
+        "code": "def sample(data):\n    x,w=data\n    y=[]\n    for i in range(0,16,4):\n        a,b,c,d=x[i:i+4]\n        y.extend((a,(a+b+1)//2,b,(b+c+1)//2,c,(c+d+1)//2,d,d))\n        if i<12:\n            p,q,r,s=a+x[i+4],b+x[i+5],c+x[i+6],d+x[i+7]\n            z=(s+1)//2\n            y.extend(((p+1)//2,(p+q+2)//4,(q+1)//2,(q+r+2)//4,(r+1)//2,(r+s+2)//4,z,z))\n    y.extend(y[-8:])\n    return [sum(a*b for a,b in zip(row,y)) for row in w]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 72269.5,
+        "candidate_ns": 55163.5,
+        "p95_ns": [
+          77653.0,
+          56801.5
+        ],
+        "speedup": 1.3111,
+        "wins": 23
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 1,
+      "tag": "X02-2",
+      "judges": [
+        {
+          "N": 40,
+          "S": 93,
+          "F": 80,
+          "V": 85,
+          "why": "기존 분리형 보간의 위상별 공통식 제거다. 중복 값 생성은 줄지만 64칸 복제 순열과 투영 읽기 비용이 남는다."
+        },
+        {
+          "N": 39,
+          "S": 92,
+          "F": 81,
+          "V": 83,
+          "why": "2배 다상 보간과 공통 부분식 제거를 결합해 원본 위치의 산술을 생략한다. 최종 64항 투영은 그대로라 경계 순열과 저장 비용이 제한한다."
+        }
+      ],
+      "N": 39.5,
+      "S": 92.5,
+      "F": 80.5,
+      "V": 84,
+      "merit": 67.7915,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73589.0,
+        "candidate_ns": 56132.25,
+        "p95_ns": [
+          89676.0,
+          57807.5
+        ],
+        "speedup": 1.3141,
+        "wins": 47
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73288.75,
+        "candidate_ns": 56433.0,
+        "p95_ns": [
+          76751.0,
+          58789.0
+        ],
+        "speedup": 1.3131,
+        "wins": 46
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 14,
+          "why": "짝수와 홀수 위치별로 보간식을 단순화하고 마지막 행을 복사한다."
+        },
+        {
+          "N": 18,
+          "why": "짝수 행과 홀수 행의 보간식을 나눠 계산하고 마지막 행을 복제한다."
+        }
+      ],
+      "code_N": 16
+    },
+    {
+      "generation": 3,
+      "parent": "15f36aa3bafa538a9357154c99b824e15f2ba08ebf475ac3d9bb40b83c87f2d0",
+      "hash": "1df0e7340cb05cad0ed565c031b70be5f54b049fa41a4c12ebf81a506a93d825",
+      "donor": "9b72b82c367ef3eaecf9f32cbf57155c7e414e1e4c0973b52164e4f2459cbe0c",
+      "transfer": {
+        "role": "titletokens11",
+        "source": "fc9cd0fd9cc8c629e43073382b59b3f099d126d5c8abdd69c9bfe2eb1e0f2563"
+      },
+      "proposal": {
+        "title": "SmolVLA 중점 위상과 16채널 동기 축약",
+        "mechanism": "49점 생성 뒤 픽셀마다 16개 투영 행을 동기 순회한다. 공여자의 단일 계수 방송을 이식해 한 픽셀을 모든 누산기에 재사용한다. HTP 한 그래프에 W 16×64를 DMA하고 VTCM에서 HVX 열 묶음을 읽어 int32 누산 16개만 반출한다.",
+        "delta": "XDNA의 reused buffers and 와 달리 공유 단위가 관측 픽셀이다. 부모 CPU 1.3111배의 위상 분해는 유지하고 16개 독립 내적을 하나의 순회로 교체한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "고정 16행. 레지스터 유출과 세로 접근 비용이 가장 큰 교란이다.",
+        "experiment": "방송 제거 시 같은 보간 뒤 행별 내적으로 복귀한다. 혼합 부호 최대치와 비정렬 W에서 전치 포함 시간과 유출량을 비교한다.",
+        "metric": "출력 정수 오차 0을 요구한다. CPU 시간과 별개로 향후 카메라부터 첫 적용 동작까지 p95와 과제 성공률을 측정해 지연 미개선 또는 성공률 저하 시 기각한다.",
+        "code": "def sample(data):\n    x,w=data\n    y=[]\n    for i in range(0,16,4):\n        a,b,c,d=x[i:i+4]\n        y.extend((a,(a+b+1)//2,b,(b+c+1)//2,c,(c+d+1)//2,d,d))\n        if i<12:\n            p,q,r,s=a+x[i+4],b+x[i+5],c+x[i+6],d+x[i+7]\n            z=(s+1)//2\n            y.extend(((p+1)//2,(p+q+2)//4,(q+1)//2,(q+r+2)//4,(r+1)//2,(r+s+2)//4,z,z))\n    y.extend(y[-8:])\n    a=b=c=d=e=f=g=h=i=j=k=l=m=n=o=p=0\n    for t,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P in zip(y,*w):\n        a+=t*A\n        b+=t*B\n        c+=t*C\n        d+=t*D\n        e+=t*E\n        f+=t*F\n        g+=t*G\n        h+=t*H\n        i+=t*I\n        j+=t*J\n        k+=t*K\n        l+=t*L\n        m+=t*M\n        n+=t*N\n        o+=t*O\n        p+=t*P\n    return [a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74543.25,
+        "candidate_ns": 43879.25,
+        "p95_ns": [
+          86321.0,
+          47026.5
+        ],
+        "speedup": 1.7282,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 1,
+      "tag": "X03-2",
+      "judges": [
+        {
+          "N": 35,
+          "S": 91,
+          "F": 65,
+          "V": 81,
+          "why": "입력 방송형 GEMV로 기존 보간 후 루프만 교환했다. 16행의 열 접근을 위한 재배치와 누산기 유출이 관건이고 코드는 64점 버퍼를 유지한다."
+        },
+        {
+          "N": 30,
+          "S": 89,
+          "F": 58,
+          "V": 79,
+          "why": "GEMV의 출력 채널 블로킹이다. 기존 위상 분해 이후 여전히 64개 위치를 읽고 16행의 열 접근과 전치 또는 레지스터 유출 비용이 남는다."
+        }
+      ],
+      "N": 32.5,
+      "S": 90,
+      "F": 61.5,
+      "V": 80,
+      "merit": 61.825,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74983.5,
+        "candidate_ns": 44187.0,
+        "p95_ns": [
+          82740.0,
+          53841.5
+        ],
+        "speedup": 1.6876,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 72539.25,
+        "candidate_ns": 42632.5,
+        "p95_ns": [
+          101634.5,
+          55909.0
+        ],
+        "speedup": 1.7174,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 18,
+          "why": "위치별 보간 뒤 루프 순서를 바꿔 열마다 16개 출력을 함께 누산한다."
+        },
+        {
+          "N": 20,
+          "why": "행별 보간 후 열을 순회하며 16개 투영값을 누적하는 루프 재배치다."
+        }
+      ],
+      "code_N": 19
+    },
+    {
+      "generation": 4,
+      "parent": "2a2088871273c671290d0c85a54dc6520189c249abb31ea08d60fba40dbbd66e",
+      "hash": "6068418551bbe8b65016eaa45810aaf29935d24ee2e62ce45232f976e5996c6c",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "SmolVLA의 경계 중복 가중치 축약",
+        "mechanism": "16채널 방송의 열 접근을 피하도록 출력 한 행씩 연속 읽는다. 끝 두 열은 동일 관측이므로 먼저 계수를 더한다. HTP 단일 그래프의 HVX에서 8열씩 int16 계수로 확장 후 수평 축약하고 VTCM에 있던 64바이트 영상을 재사용한다.",
+        "delta": "부모 CPU 1.7282배의 수직 방송을 수평 계수 병합으로 바꿔 128개 곱을 제거한다. XDNA 버퍼 재사용만으로는 경계 동치를 활용하지 않는다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "8열 정렬을 가정한다. 부분합과 슬라이스 비용, int16 확장이 곱 감소를 상쇄할 수 있다.",
+        "experiment": "동일 수평 스캔에서 마지막 두 곱을 분리해 대조한다. 경계 가중치가 서로 반대이거나 모두 최대인 경우와 비정렬 DMA를 포함한다.",
+        "metric": "출력 정수 오차 0을 요구한다. CPU 시간과 별개로 향후 카메라부터 첫 적용 동작까지 p95와 과제 성공률을 측정해 지연 미개선 또는 성공률 저하 시 기각한다.",
+        "code": "def sample(data):\n    x,w=data\n    y=[]\n    for i in range(0,16,4):\n        a,b,c,d=x[i:i+4]\n        y.extend((a,(a+b+1)//2,b,(b+c+1)//2,c,(c+d+1)//2,d,d))\n        if i<12:\n            p,q,r,s=a+x[i+4],b+x[i+5],c+x[i+6],d+x[i+7]\n            z=(s+1)//2\n            y.extend(((p+1)//2,(p+q+2)//4,(q+1)//2,(q+r+2)//4,(r+1)//2,(r+s+2)//4,z,z))\n    y.extend(y[-8:])\n    out=[]\n    for row in w:\n        total=0\n        for i in range(0,64,8):\n            a,b,c,d,e,f,g,h=row[i:i+8]\n            total+=a*y[i]+b*y[i+1]+c*y[i+2]+d*y[i+3]+e*y[i+4]+f*y[i+5]+(g+h)*y[i+6]\n        out.append(total)\n    return out\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74580.75,
+        "candidate_ns": 52176.5,
+        "p95_ns": [
+          77052.0,
+          55724.5
+        ],
+        "speedup": 1.4327,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 1,
+      "tag": "X04-1",
+      "judges": [
+        {
+          "N": 43,
+          "S": 92,
+          "F": 75,
+          "V": 82,
+          "why": "반복 특성의 계수 병합으로 128개 곱을 줄인다. 64열 전송량은 유지되며 확장과 수평 합산 부담이 있고 이전 방송보다 CPU 배율도 낮다."
+        },
+        {
+          "N": 41,
+          "S": 90,
+          "F": 72,
+          "V": 78,
+          "why": "중복 열 계수 병합의 분배법칙을 경계에 적용했다. 128개 곱은 줄지만 전체 계수 읽기와 확장, 수평 축약이 남고 기존 방송보다 CPU 배속은 낮다."
+        }
+      ],
+      "N": 42,
+      "S": 91,
+      "F": 73.5,
+      "V": 80,
+      "merit": 67.8405,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74557.5,
+        "candidate_ns": 52524.5,
+        "p95_ns": [
+          77788.0,
+          58088.0
+        ],
+        "speedup": 1.4354,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73468.75,
+        "candidate_ns": 53285.75,
+        "p95_ns": [
+          101614.0,
+          82680.0
+        ],
+        "speedup": 1.3718,
+        "wins": 47
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 19,
+          "why": "위치별 보간식을 전개하고 중복된 오른쪽 열의 가중치만 합쳤다."
+        },
+        {
+          "N": 21,
+          "why": "행별 보간과 끝 열 계수 합산은 일반적인 분리 계산이다."
+        }
+      ],
+      "code_N": 20
+    },
+    {
+      "generation": 5,
+      "parent": "ab1ab903e2686562f352d91fb82428df4178c0293d4b7bf12798d9252d3901ac",
+      "hash": "0b42262febad98ddd45496808df8783c92f3916afb1f9be54ac616887aed1914",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "SmolVLA 49점 몫공간 투영",
+        "mechanism": "끝 행과 열의 동일 좌표를 하나의 등가류로 두고 각 클래스 가중치를 합친다. HTP 단일 그래프에서 16×64 계수를 VTCM에 읽고 HVX 고정 순열로 6개 내부 행과 마지막 두 행을 분리 처리한다. 49개 표본과 int16 병합 계수를 곱해 int32로 합친다.",
+        "delta": "수평 병합의 CPU 1.4327배는 방송보다 느렸다. 행 절편 복사까지 없애고 모서리 네 계수를 함께 합쳐 784곱만 남긴다. XDNA의 버퍼 재사용과 계산량부터 다르다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "49개 값의 레지스터 압박과 벡터 꼬리 패딩이 교란한다.",
+        "experiment": "모서리 네 값이 동부호 최대인 경우와 상쇄하는 경우에서 56점 수평형과 비교한다. DMA와 패딩까지 포함해 재측정한다.",
+        "metric": "출력 정수 오차 0을 요구한다. CPU 시간과 별개로 향후 카메라부터 첫 적용 동작까지 p95와 과제 성공률을 측정해 지연 미개선 또는 성공률 저하 시 기각한다.",
+        "code": "def sample(data):\n    x,w=data\n    y=[]\n    for i in range(0,16,4):\n        a,b,c,d=x[i:i+4]\n        y.extend((a,(a+b+1)//2,b,(b+c+1)//2,c,(c+d+1)//2,d))\n        if i<12:\n            p,q,r,s=a+x[i+4],b+x[i+5],c+x[i+6],d+x[i+7]\n            z=(s+1)//2\n            y.extend(((p+1)//2,(p+q+2)//4,(q+1)//2,(q+r+2)//4,(r+1)//2,(r+s+2)//4,z))\n    v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15,v16,v17,v18,v19,v20,v21,v22,v23,v24,v25,v26,v27,v28,v29,v30,v31,v32,v33,v34,v35,v36,v37,v38,v39,v40,v41,v42,v43,v44,v45,v46,v47,v48=y\n    return [(v0*(r[0])+v1*(r[1])+v2*(r[2])+v3*(r[3])+v4*(r[4])+v5*(r[5])+v6*(r[6]+r[7])+v7*(r[8])+v8*(r[9])+v9*(r[10])+v10*(r[11])+v11*(r[12])+v12*(r[13])+v13*(r[14]+r[15])+v14*(r[16])+v15*(r[17])+v16*(r[18])+v17*(r[19])+v18*(r[20])+v19*(r[21])+v20*(r[22]+r[23])+v21*(r[24])+v22*(r[25])+v23*(r[26])+v24*(r[27])+v25*(r[28])+v26*(r[29])+v27*(r[30]+r[31])+v28*(r[32])+v29*(r[33])+v30*(r[34])+v31*(r[35])+v32*(r[36])+v33*(r[37])+v34*(r[38]+r[39])+v35*(r[40])+v36*(r[41])+v37*(r[42])+v38*(r[43])+v39*(r[44])+v40*(r[45])+v41*(r[46]+r[47])+v42*(r[48]+r[56])+v43*(r[49]+r[57])+v44*(r[50]+r[58])+v45*(r[51]+r[59])+v46*(r[52]+r[60])+v47*(r[53]+r[61])+v48*(r[54]+r[55]+r[62]+r[63])) for r in w]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74333.0,
+        "candidate_ns": 33711.0,
+        "p95_ns": [
+          79865.5,
+          35699.0
+        ],
+        "speedup": 2.2137,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 1,
+      "tag": "X05-0",
+      "judges": [
+        {
+          "N": 39,
+          "S": 94,
+          "F": 72,
+          "V": 83,
+          "why": "중복 열 병합을 마지막 행까지 확장했다. 784곱은 맞지만 여전히 1024계수를 읽으며 49점 패딩과 확장 비용은 확인되지 않았다."
+        },
+        {
+          "N": 37,
+          "S": 92,
+          "F": 70,
+          "V": 81,
+          "why": "기존 중복 열 병합을 행에도 적용한 분배법칙이다. 784곱은 타당하나 전체 계수를 읽고 병합해야 하며 49항 패딩과 레지스터 압박이 남는다."
+        }
+      ],
+      "N": 38,
+      "S": 93,
+      "F": 71,
+      "V": 82,
+      "merit": 67.1,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74027.0,
+        "candidate_ns": 33185.0,
+        "p95_ns": [
+          77057.0,
+          36770.5
+        ],
+        "speedup": 2.2381,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 72286.75,
+        "candidate_ns": 32436.5,
+        "p95_ns": [
+          75865.5,
+          36375.0
+        ],
+        "speedup": 2.2729,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 28,
+          "why": "중복 경계를 가중치로 흡수한 49항 내적을 직접 펼쳤다."
+        },
+        {
+          "N": 24,
+          "why": "중복 없는 49개 보간값에 복제 경계 계수를 합쳐 적용한다."
+        }
+      ],
+      "code_N": 26
+    },
+    {
+      "generation": 6,
+      "parent": "0b1a40c993ded6754d72d372f5a5f280170f9ea7672c303d263b341814eedf29",
+      "hash": "260befea08264bc55c9e4ff94b492ee5758246c3fad5f9140d313043ee434210",
+      "donor": "73df9b25c6c8b58f1b0791a294f0de89544f0d46a9ba399072144b04e31a9409",
+      "transfer": {
+        "role": "abstracttrigrams10",
+        "source": "a1ac94ed14a2f9ce022f434bb33944b88519203720ba2debe164dc47ba1b5150"
+      },
+      "proposal": {
+        "title": "SmolVLA 4행 동시 보간의 자리올림 인증",
+        "mechanism": "공여자의 최대값 곱 인증을 4max(x)+2<1024로 이전한다. 비음수 통과 시 네 행을 10비트 간격으로 결합해 열 합을 공유하고 한 자리 이동으로 이웃 행을 더한다. 실패 시 일반 정수 경로로 복귀한다.",
+        "delta": "부모 CPU 2.2137배의 49점 투영을 유지한다. XDNA 버퍼 재사용과 달리 인증으로 행 사이 자리올림을 배제하므로 산술도 공유한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "단일 HTP 그래프의 HVX에서 64비트 열 4개를 조립하고 VTCM 49점과 16×64 가중치를 순차 투영한다. 좁은 입력에서 패킹 비용이 지배할 수 있다.",
+        "experiment": "인증과 패킹을 제거한 부모 및 256 이상 폴백과 비교한다. 255 포화와 행별 교대 패턴에서 상위 자리 간섭을 검사한다.",
+        "metric": "출력 정수 오차 0을 요구한다. CPU 시간과 별개로 향후 카메라부터 첫 적용 동작까지 p95와 과제 성공률을 측정해 지연 미개선 또는 성공률 저하 시 기각한다.",
+        "code": "def sample(data):\n    x,w=data\n    y=[]\n    if min(x)>=0 and 4*max(x)+2<1024:\n        a,b,c,d=[x[j]+(x[j+4]<<10)+(x[j+8]<<20)+(x[j+12]<<30) for j in range(4)]\n        f=(a,a+b,b,b+c,c,c+d,d)\n        for i in range(4):\n            k=i*10\n            y.extend([(a>>k)&255,((f[1]>>(k+1))+(f[1]>>k&1))&255,(b>>k)&255,((f[3]>>(k+1))+(f[3]>>k&1))&255,(c>>k)&255,((f[5]>>(k+1))+(f[5]>>k&1))&255,(d>>k)&255])\n            if i<3:\n                y.extend([(((v+(v>>10))>>k & 1023)+z)//(2*z) for v,z in zip(f,(1,2,1,2,1,2,1))])\n    else:\n        for i in range(0,16,4):\n            a,b,c,d=x[i:i+4]\n            y.extend((a,(a+b+1)//2,b,(b+c+1)//2,c,(c+d+1)//2,d))\n            if i<12:\n                p,q,r,s=a+x[i+4],b+x[i+5],c+x[i+6],d+x[i+7]\n                z=(s+1)//2\n                y.extend(((p+1)//2,(p+q+2)//4,(q+1)//2,(q+r+2)//4,(r+1)//2,(r+s+2)//4,z))\n    v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15,v16,v17,v18,v19,v20,v21,v22,v23,v24,v25,v26,v27,v28,v29,v30,v31,v32,v33,v34,v35,v36,v37,v38,v39,v40,v41,v42,v43,v44,v45,v46,v47,v48=y\n    return [(v0*(r[0])+v1*(r[1])+v2*(r[2])+v3*(r[3])+v4*(r[4])+v5*(r[5])+v6*(r[6]+r[7])+v7*(r[8])+v8*(r[9])+v9*(r[10])+v10*(r[11])+v11*(r[12])+v12*(r[13])+v13*(r[14]+r[15])+v14*(r[16])+v15*(r[17])+v16*(r[18])+v17*(r[19])+v18*(r[20])+v19*(r[21])+v20*(r[22]+r[23])+v21*(r[24])+v22*(r[25])+v23*(r[26])+v24*(r[27])+v25*(r[28])+v26*(r[29])+v27*(r[30]+r[31])+v28*(r[32])+v29*(r[33])+v30*(r[34])+v31*(r[35])+v32*(r[36])+v33*(r[37])+v34*(r[38]+r[39])+v35*(r[40])+v36*(r[41])+v37*(r[42])+v38*(r[43])+v39*(r[44])+v40*(r[45])+v41*(r[46]+r[47])+v42*(r[48]+r[56])+v43*(r[49]+r[57])+v44*(r[50]+r[58])+v45*(r[51]+r[59])+v46*(r[52]+r[60])+v47*(r[53]+r[61])+v48*(r[54]+r[55]+r[62]+r[63])) for r in w]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 76330.75,
+        "candidate_ns": 39870.5,
+        "p95_ns": [
+          86471.0,
+          41808.0
+        ],
+        "speedup": 1.9478,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 1,
+      "tag": "X06-3",
+      "judges": [
+        {
+          "N": 45,
+          "S": 92,
+          "F": 53,
+          "V": 79,
+          "why": "보호 비트를 둔 SWAR 합산이다. 10비트 간격은 충분하지만 64비트 조립과 추출 및 49점 재배치가 필요하고 기존 방식보다 CPU 배율이 낮다."
+        },
+        {
+          "N": 43,
+          "S": 89,
+          "F": 55,
+          "V": 70,
+          "why": "보호 비트를 둔 SWAR 병렬 합산이다. 8비트 입력에서 자리올림 경계는 맞으나 64비트 패킹과 추출을 거쳐 다시 49점으로 풀어야 하며 기존 경로보다 배속이 낮다."
+        }
+      ],
+      "N": 44,
+      "S": 90.5,
+      "F": 54,
+      "V": 74.5,
+      "merit": 63.1,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74057.25,
+        "candidate_ns": 38160.5,
+        "p95_ns": [
+          77051.5,
+          41282.5
+        ],
+        "speedup": 1.9642,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73436.25,
+        "candidate_ns": 37269.0,
+        "p95_ns": [
+          82174.5,
+          43110.5
+        ],
+        "speedup": 2.001,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 42,
+          "why": "10비트 간격으로 행을 묶어 보간하는 워드 내 병렬 연산과 경계 가중치 병합의 응용이다."
+        },
+        {
+          "N": 40,
+          "why": "여유 비트를 둔 정수 패킹으로 여러 행을 처리하는 기존 SWAR 기법이다."
+        }
+      ],
+      "code_N": 41
+    },
+    {
+      "generation": 7,
+      "parent": "5aa986187f1095a152eb2619d445f513a6ae5f994403314c439c93afa98dc1fc",
+      "hash": "56995c9c78aa147cfd9719926b383becf0bc502f0f44355752ffb3204f9370b9",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "SmolVLA의 위상별 생산자 직접 연결",
+        "mechanism": "16개 원점은 투영에 직결하고 가로 합 12개를 인접한 중심과 중점으로 분기한다. 49점 배열과 패킹을 모두 없앤다. 단일 HTP 그래프에서 HVX가 4×4 입력을 읽고 두 줄의 합을 레지스터에 보존해 16×64 가중치의 해당 열들과 순차 누산한다.",
+        "delta": "부모 CPU 1.9478배로 패킹 전보다 하락했다. XDNA의 reused buffers and 보다 좁은 단위인 공유 합을 소비자에 직접 전달한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "uint16 합과 int32 누산을 사용한다. 레지스터 유출과 계수 수집 비용이 핵심 교란이다.",
+        "experiment": "49점 저장형과 같은 순서로 비교한다. 모든 열이 상이한 최대 대비 입력에서 반올림과 VTCM 유출, 계수 이동을 측정한다.",
+        "metric": "출력 정수 오차 0을 요구한다. CPU 시간과 별개로 향후 카메라부터 첫 적용 동작까지 p95와 과제 성공률을 측정해 지연 미개선 또는 성공률 저하 시 기각한다.",
+        "code": "def sample(data):\n    x,w=data\n    a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p=x\n    s00=a+b\n    s01=b+c\n    s02=c+d\n    s10=e+f\n    s11=f+g\n    s12=g+h\n    s20=i+j\n    s21=j+k\n    s22=k+l\n    s30=m+n\n    s31=n+o\n    s32=o+p\n    t01=(s00+1)//2\n    t03=(s01+1)//2\n    t05=(s02+1)//2\n    t10=(a+e+1)//2\n    t11=(s00+s10+2)//4\n    t12=(b+f+1)//2\n    t13=(s01+s11+2)//4\n    t14=(c+g+1)//2\n    t15=(s02+s12+2)//4\n    t16=(d+h+1)//2\n    t21=(s10+1)//2\n    t23=(s11+1)//2\n    t25=(s12+1)//2\n    t30=(e+i+1)//2\n    t31=(s10+s20+2)//4\n    t32=(f+j+1)//2\n    t33=(s11+s21+2)//4\n    t34=(g+k+1)//2\n    t35=(s12+s22+2)//4\n    t36=(h+l+1)//2\n    t41=(s20+1)//2\n    t43=(s21+1)//2\n    t45=(s22+1)//2\n    t50=(i+m+1)//2\n    t51=(s20+s30+2)//4\n    t52=(j+n+1)//2\n    t53=(s21+s31+2)//4\n    t54=(k+o+1)//2\n    t55=(s22+s32+2)//4\n    t56=(l+p+1)//2\n    t61=(s30+1)//2\n    t63=(s31+1)//2\n    t65=(s32+1)//2\n    return [(a*(r[0])+t01*(r[1])+b*(r[2])+t03*(r[3])+c*(r[4])+t05*(r[5])+d*(r[6]+r[7])+t10*(r[8])+t11*(r[9])+t12*(r[10])+t13*(r[11])+t14*(r[12])+t15*(r[13])+t16*(r[14]+r[15])+e*(r[16])+t21*(r[17])+f*(r[18])+t23*(r[19])+g*(r[20])+t25*(r[21])+h*(r[22]+r[23])+t30*(r[24])+t31*(r[25])+t32*(r[26])+t33*(r[27])+t34*(r[28])+t35*(r[29])+t36*(r[30]+r[31])+i*(r[32])+t41*(r[33])+j*(r[34])+t43*(r[35])+k*(r[36])+t45*(r[37])+l*(r[38]+r[39])+t50*(r[40])+t51*(r[41])+t52*(r[42])+t53*(r[43])+t54*(r[44])+t55*(r[45])+t56*(r[46]+r[47])+m*(r[48]+r[56])+t61*(r[49]+r[57])+n*(r[50]+r[58])+t63*(r[51]+r[59])+o*(r[52]+r[60])+t65*(r[53]+r[61])+p*(r[54]+r[55]+r[62]+r[63])) for r in w]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74392.75,
+        "candidate_ns": 31585.25,
+        "p95_ns": [
+          77812.5,
+          34572.0
+        ],
+        "speedup": 2.3365,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 1,
+      "tag": "X07-1",
+      "judges": [
+        {
+          "N": 36,
+          "S": 91,
+          "F": 70,
+          "V": 79,
+          "why": "분리형 보간의 공통식 제거와 스칼라 치환이다. 코드상 49개 값은 여전히 살아 있어 두 줄 레지스터만으로 투영하는 배치를 확인할 수 없다."
+        },
+        {
+          "N": 37,
+          "S": 90,
+          "F": 65,
+          "V": 76,
+          "why": "분리형 보간과 생산자·소비자 융합을 적용했다. 배열은 없어져도 코드에서 49개 피연산자가 동시에 살아 있어 두 줄만 유지할 때 필요한 가중치 열 접근 비용이 드러나지 않는다."
+        }
+      ],
+      "N": 36.5,
+      "S": 90.5,
+      "F": 67.5,
+      "V": 77.5,
+      "merit": 64.825,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74973.25,
+        "candidate_ns": 32414.0,
+        "p95_ns": [
+          77632.5,
+          34197.0
+        ],
+        "speedup": 2.2987,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 71926.5,
+        "candidate_ns": 32003.25,
+        "p95_ns": [
+          75229.5,
+          34512.0
+        ],
+        "speedup": 2.2439,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 30,
+          "why": "가로 인접 합을 공유하고 경계의 동일값에 곱할 계수를 합친 전개식이다."
+        },
+        {
+          "N": 24,
+          "why": "인접 합 재사용과 복제 경계의 계수 병합은 표준 대수 최적화다."
+        }
+      ],
+      "code_N": 27
+    },
+    {
+      "generation": 8,
+      "parent": "8a3a6f58b915d980ddd8fce150055dc33cdd5f9a4dea5b04425d9291159b7a80",
+      "hash": "2e0e4eda8b1dc99e6d337cf412823dc8ba71cc4539c3e43bd5eadf044d50e983",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "SmolVLA 투영의 위상쌍 독립 누산",
+        "mechanism": "원본 행과 다음 중간 행을 한 쌍으로 묶어 계수 16개씩을 읽고 네 독립 부분합을 만든다. 마지막 쌍만 복제 행까지 접는다. 단일 HTP 그래프에서 16×64 계수를 VTCM에 DMA하고 HVX가 네 int32 부분합을 이진 결합한다.",
+        "delta": "부모 CPU 2.3365배의 직접 연결을 유지하며 49개 직렬 덧셈 의존을 최대 14개 항과 두 단계 합으로 바꾼다. XDNA의 버퍼 재사용은 축약 의존성을 다루지 않는다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "벡터 폭이 부족하면 누산기 유출이 늘어난다. DMA와 연산 중첩을 가정하지 않는다.",
+        "experiment": "단일 누산기와 동일한 계수 순서에서 비교한다. 마지막 행만 최대치인 불균형 사례에서 부분합 폭과 유출을 확인한다.",
+        "metric": "출력 정수 오차 0을 요구한다. CPU 시간과 별개로 향후 카메라부터 첫 적용 동작까지 p95와 과제 성공률을 측정해 지연 미개선 또는 성공률 저하 시 기각한다.",
+        "code": "def sample(data):\n    x,w=data\n    a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p=x\n    s00=a+b\n    s01=b+c\n    s02=c+d\n    s10=e+f\n    s11=f+g\n    s12=g+h\n    s20=i+j\n    s21=j+k\n    s22=k+l\n    s30=m+n\n    s31=n+o\n    s32=o+p\n    t01=(s00+1)//2\n    t03=(s01+1)//2\n    t05=(s02+1)//2\n    t10=(a+e+1)//2\n    t11=(s00+s10+2)//4\n    t12=(b+f+1)//2\n    t13=(s01+s11+2)//4\n    t14=(c+g+1)//2\n    t15=(s02+s12+2)//4\n    t16=(d+h+1)//2\n    t21=(s10+1)//2\n    t23=(s11+1)//2\n    t25=(s12+1)//2\n    t30=(e+i+1)//2\n    t31=(s10+s20+2)//4\n    t32=(f+j+1)//2\n    t33=(s11+s21+2)//4\n    t34=(g+k+1)//2\n    t35=(s12+s22+2)//4\n    t36=(h+l+1)//2\n    t41=(s20+1)//2\n    t43=(s21+1)//2\n    t45=(s22+1)//2\n    t50=(i+m+1)//2\n    t51=(s20+s30+2)//4\n    t52=(j+n+1)//2\n    t53=(s21+s31+2)//4\n    t54=(k+o+1)//2\n    t55=(s22+s32+2)//4\n    t56=(l+p+1)//2\n    t61=(s30+1)//2\n    t63=(s31+1)//2\n    t65=(s32+1)//2\n    return [(((a*(r[0])+t01*(r[1])+b*(r[2])+t03*(r[3])+c*(r[4])+t05*(r[5])+d*(r[6]+r[7])+t10*(r[8])+t11*(r[9])+t12*(r[10])+t13*(r[11])+t14*(r[12])+t15*(r[13])+t16*(r[14]+r[15]))+(e*(r[16])+t21*(r[17])+f*(r[18])+t23*(r[19])+g*(r[20])+t25*(r[21])+h*(r[22]+r[23])+t30*(r[24])+t31*(r[25])+t32*(r[26])+t33*(r[27])+t34*(r[28])+t35*(r[29])+t36*(r[30]+r[31])))+((i*(r[32])+t41*(r[33])+j*(r[34])+t43*(r[35])+k*(r[36])+t45*(r[37])+l*(r[38]+r[39])+t50*(r[40])+t51*(r[41])+t52*(r[42])+t53*(r[43])+t54*(r[44])+t55*(r[45])+t56*(r[46]+r[47]))+(m*(r[48]+r[56])+t61*(r[49]+r[57])+n*(r[50]+r[58])+t63*(r[51]+r[59])+o*(r[52]+r[60])+t65*(r[53]+r[61])+p*(r[54]+r[55]+r[62]+r[63])))) for r in w]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 73444.0,
+        "candidate_ns": 33002.75,
+        "p95_ns": [
+          74608.0,
+          34247.0
+        ],
+        "speedup": 2.2155,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 1,
+      "tag": "X08-1",
+      "judges": [
+        {
+          "N": 33,
+          "S": 92,
+          "F": 75,
+          "V": 80,
+          "why": "다중 누산기와 이진 트리 축약이다. 기존 49항을 재결합해 작업량은 유지되며 추가 레지스터와 병렬 발행 가능성이 관건이다."
+        },
+        {
+          "N": 28,
+          "S": 91,
+          "F": 73,
+          "V": 72,
+          "why": "다중 누적기와 이진 트리 축약이 직접 선례다. 이전 49항의 결합 순서만 바뀌며 레지스터 사용량과 장치 의존성 감소를 파이썬으로 확인하기 어렵다."
+        }
+      ],
+      "N": 30.5,
+      "S": 91.5,
+      "F": 74,
+      "V": 76,
+      "merit": 64.625,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73884.5,
+        "candidate_ns": 33718.25,
+        "p95_ns": [
+          77942.5,
+          37296.5
+        ],
+        "speedup": 2.2284,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 72222.0,
+        "candidate_ns": 30711.25,
+        "p95_ns": [
+          101589.0,
+          35283.5
+        ],
+        "speedup": 2.3686,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 30,
+          "why": "가로 합을 재사용하고 중복 경계 가중치를 병합한 내적의 덧셈 순서를 조정했다."
+        },
+        {
+          "N": 24,
+          "why": "인접 합 공유와 복제 경계 계수 병합에 덧셈 순서를 조정했다."
+        }
+      ],
+      "code_N": 27
+    },
+    {
+      "generation": 9,
+      "parent": "be4a565f6728631905298edfe178dfe6f6c82554a6949fea8728bd4da272769d",
+      "hash": "795abbc6afefb40463d4e5183ef1aa401da97715271e57a1b5e0bf150aec55ce",
+      "donor": "8065270af01de96dcf68e859f949645eca4a17f524ff12837a37ddd64f8023f7",
+      "transfer": {
+        "role": "abstractpairs01",
+        "source": "aa3e3ffb6bd67a67731c1960f53311c322a4da9bda93fad3d70adcb95dbfe0af"
+      },
+      "proposal": {
+        "title": "SmolVLA 검은 패딩의 후미 계수 전송 생략",
+        "mechanism": "공여자의 후미 기여 상한 검사를 부호 있는 정확한 내적으로 이식한다. 마지막 네 원점이 모두 0이면 마지막 16표본도 0이므로 모든 출력에서 후미 계수 256개를 읽지 않는다. 나머지 경우 전체를 계산한다.",
+        "delta": "부모 CPU 2.2155배의 네 부분합 중 하나를 조건부로 만든다. 몫 반올림 여유가 없으므로 상한 0만 허용한다. XDNA 버퍼 재사용과 달리 현재 입력이 읽기 자체를 결정한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "단일 HTP 사용자 연산에 고정 16×64 주소를 두고 HVX가 조건 판정 후 앞 48열과 필요한 후미만 순차 DMA한다. 전송 단위가 64바이트 이상이면 절감이 사라질 수 있다.",
+        "experiment": "검사 제거 후 항상 읽는 부모와 비교한다. 검은 패딩 비율을 바꾸고 끝점 하나만 1인 영상과 비정렬 계수에서 실제 이동량을 잰다.",
+        "metric": "출력 정수 오차 0을 요구한다. CPU 시간과 별개로 향후 카메라부터 첫 적용 동작까지 p95와 과제 성공률을 측정해 지연 미개선 또는 성공률 저하 시 기각한다.",
+        "code": "def sample(data):\n    x,w=data\n    a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p=x\n    s00=a+b\n    s01=b+c\n    s02=c+d\n    s10=e+f\n    s11=f+g\n    s12=g+h\n    s20=i+j\n    s21=j+k\n    s22=k+l\n    s30=m+n\n    s31=n+o\n    s32=o+p\n    t01=(s00+1)//2\n    t03=(s01+1)//2\n    t05=(s02+1)//2\n    t10=(a+e+1)//2\n    t11=(s00+s10+2)//4\n    t12=(b+f+1)//2\n    t13=(s01+s11+2)//4\n    t14=(c+g+1)//2\n    t15=(s02+s12+2)//4\n    t16=(d+h+1)//2\n    t21=(s10+1)//2\n    t23=(s11+1)//2\n    t25=(s12+1)//2\n    t30=(e+i+1)//2\n    t31=(s10+s20+2)//4\n    t32=(f+j+1)//2\n    t33=(s11+s21+2)//4\n    t34=(g+k+1)//2\n    t35=(s12+s22+2)//4\n    t36=(h+l+1)//2\n    t41=(s20+1)//2\n    t43=(s21+1)//2\n    t45=(s22+1)//2\n    t50=(i+m+1)//2\n    t51=(s20+s30+2)//4\n    t52=(j+n+1)//2\n    t53=(s21+s31+2)//4\n    t54=(k+o+1)//2\n    t55=(s22+s32+2)//4\n    t56=(l+p+1)//2\n    t61=(s30+1)//2\n    t63=(s31+1)//2\n    t65=(s32+1)//2\n    tail=m or n or o or p\n    return [(a*(r[0])+t01*(r[1])+b*(r[2])+t03*(r[3])+c*(r[4])+t05*(r[5])+d*(r[6]+r[7])+t10*(r[8])+t11*(r[9])+t12*(r[10])+t13*(r[11])+t14*(r[12])+t15*(r[13])+t16*(r[14]+r[15]))+(e*(r[16])+t21*(r[17])+f*(r[18])+t23*(r[19])+g*(r[20])+t25*(r[21])+h*(r[22]+r[23])+t30*(r[24])+t31*(r[25])+t32*(r[26])+t33*(r[27])+t34*(r[28])+t35*(r[29])+t36*(r[30]+r[31]))+(i*(r[32])+t41*(r[33])+j*(r[34])+t43*(r[35])+k*(r[36])+t45*(r[37])+l*(r[38]+r[39])+t50*(r[40])+t51*(r[41])+t52*(r[42])+t53*(r[43])+t54*(r[44])+t55*(r[45])+t56*(r[46]+r[47]))+((m*(r[48]+r[56])+t61*(r[49]+r[57])+n*(r[50]+r[58])+t63*(r[51]+r[59])+o*(r[52]+r[60])+t65*(r[53]+r[61])+p*(r[54]+r[55]+r[62]+r[63])) if tail else 0) for r in w]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 74735.5,
+        "candidate_ns": 34161.75,
+        "p95_ns": [
+          114493.5,
+          37672.5
+        ],
+        "speedup": 2.3025,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 1,
+      "tag": "X09-0",
+      "judges": [
+        {
+          "N": 43,
+          "S": 93,
+          "F": 56,
+          "V": 66,
+          "why": "활성값 블록 영점 생략을 복제 경계까지 적용했다. 16바이트 후미는 앞부분과 함께 전송될 수 있고 영점 블록 적중률도 미제시다."
+        },
+        {
+          "N": 40,
+          "S": 91,
+          "F": 58,
+          "V": 52,
+          "why": "구조적 영 블록 생략이 선례다. 끝 행이 0이면 복제된 두 행을 생략할 수 있으나 행당 16바이트 절감이 DMA 단위에 묻힐 수 있고 실제 패딩 빈도가 없다."
+        }
+      ],
+      "N": 41.5,
+      "S": 92,
+      "F": 57,
+      "V": 59,
+      "merit": 61.725,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 74502.5,
+        "candidate_ns": 36022.0,
+        "p95_ns": [
+          92400.0,
+          38433.0
+        ],
+        "speedup": 2.0655,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 70497.0,
+        "candidate_ns": 28210.0,
+        "p95_ns": [
+          76275.5,
+          35314.0
+        ],
+        "speedup": 2.5308,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 32,
+          "why": "경계 가중치 병합에 마지막 행이 영벡터일 때 해당 기여를 생략하는 분기를 더했다."
+        },
+        {
+          "N": 27,
+          "why": "인접 합 공유와 경계 병합에 영행 생략 분기를 추가했다."
+        }
+      ],
+      "code_N": 29.5
+    },
+    {
+      "generation": 10,
+      "parent": "4c32d695b214e19aefcf14bf18f827d43098ddefa5e429da96f38b218609173a",
+      "hash": "05c81139aa4cf40a567aec6069b0181c663f405bad57df9149db50904b5411c0",
+      "donor": null,
+      "transfer": {
+        "role": null,
+        "source": null
+      },
+      "proposal": {
+        "title": "SmolVLA 균일 패치의 계수합 투영",
+        "mechanism": "현재 16점이 모두 같으면 보간과 49개 곱을 생략하고 출력별 계수합에 한 번만 곱한다. 끝 행만 일정하면 후미 16열에 같은 변환을 적용한다. 0인 부분은 전송도 생략한다.",
+        "delta": "부모 CPU 2.3025배의 검은 패딩 제한을 임의 색으로 넓힌다. XDNA의 reused buffers and 와 달리 상수 보존 성질로 투영 차원을 줄인다. 일반 경로에서 출력마다 하던 분기도 제거한다.",
+        "nearest": "https://arxiv.org/abs/2612.04387",
+        "assumptions": "단일 HTP 사용자 연산에서 HVX가 입력 16바이트를 검사하고 16×64 고정 계수를 순차 DMA해 int32로 합한다. 가중치 변경을 허용하고 사전 합은 가정하지 않는다. 균일 패치 빈도와 DMA 정렬이 교란한다.",
+        "experiment": "원본 후미 판정과 비교해 단색 비율별 손익분기를 찾는다. 한 점만 다른 밝은 패치와 상쇄 계수, 매번 바뀌는 가중치에서 검사 및 합산 비용도 포함한다.",
+        "metric": "출력 정수 오차 0을 요구한다. CPU 시간과 별개로 향후 카메라부터 첫 적용 동작까지 p95와 과제 성공률을 측정해 지연 미개선 또는 성공률 저하 시 기각한다.",
+        "code": "def sample(data):\n    x,w=data\n    a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p=x\n    if x.count(a)==16:\n        if a==0:\n            return [0 for r in w]\n        return [a*sum(r) for r in w]\n    s00=a+b\n    s01=b+c\n    s02=c+d\n    s10=e+f\n    s11=f+g\n    s12=g+h\n    s20=i+j\n    s21=j+k\n    s22=k+l\n    s30=m+n\n    s31=n+o\n    s32=o+p\n    t01=(s00+1)//2\n    t03=(s01+1)//2\n    t05=(s02+1)//2\n    t10=(a+e+1)//2\n    t11=(s00+s10+2)//4\n    t12=(b+f+1)//2\n    t13=(s01+s11+2)//4\n    t14=(c+g+1)//2\n    t15=(s02+s12+2)//4\n    t16=(d+h+1)//2\n    t21=(s10+1)//2\n    t23=(s11+1)//2\n    t25=(s12+1)//2\n    t30=(e+i+1)//2\n    t31=(s10+s20+2)//4\n    t32=(f+j+1)//2\n    t33=(s11+s21+2)//4\n    t34=(g+k+1)//2\n    t35=(s12+s22+2)//4\n    t36=(h+l+1)//2\n    t41=(s20+1)//2\n    t43=(s21+1)//2\n    t45=(s22+1)//2\n    t50=(i+m+1)//2\n    t51=(s20+s30+2)//4\n    t52=(j+n+1)//2\n    t53=(s21+s31+2)//4\n    t54=(k+o+1)//2\n    t55=(s22+s32+2)//4\n    t56=(l+p+1)//2\n    t61=(s30+1)//2\n    t63=(s31+1)//2\n    t65=(s32+1)//2\n    if m==n==o==p:\n        return [a*(r[0])+t01*(r[1])+b*(r[2])+t03*(r[3])+c*(r[4])+t05*(r[5])+d*(r[6]+r[7])+t10*(r[8])+t11*(r[9])+t12*(r[10])+t13*(r[11])+t14*(r[12])+t15*(r[13])+t16*(r[14]+r[15])+e*(r[16])+t21*(r[17])+f*(r[18])+t23*(r[19])+g*(r[20])+t25*(r[21])+h*(r[22]+r[23])+t30*(r[24])+t31*(r[25])+t32*(r[26])+t33*(r[27])+t34*(r[28])+t35*(r[29])+t36*(r[30]+r[31])+i*(r[32])+t41*(r[33])+j*(r[34])+t43*(r[35])+k*(r[36])+t45*(r[37])+l*(r[38]+r[39])+t50*(r[40])+t51*(r[41])+t52*(r[42])+t53*(r[43])+t54*(r[44])+t55*(r[45])+t56*(r[46]+r[47])+(m*sum(r[48:]) if m else 0) for r in w]\n    return [(a*(r[0])+t01*(r[1])+b*(r[2])+t03*(r[3])+c*(r[4])+t05*(r[5])+d*(r[6]+r[7])+t10*(r[8])+t11*(r[9])+t12*(r[10])+t13*(r[11])+t14*(r[12])+t15*(r[13])+t16*(r[14]+r[15])+e*(r[16])+t21*(r[17])+f*(r[18])+t23*(r[19])+g*(r[20])+t25*(r[21])+h*(r[22]+r[23])+t30*(r[24])+t31*(r[25])+t32*(r[26])+t33*(r[27])+t34*(r[28])+t35*(r[29])+t36*(r[30]+r[31])+i*(r[32])+t41*(r[33])+j*(r[34])+t43*(r[35])+k*(r[36])+t45*(r[37])+l*(r[38]+r[39])+t50*(r[40])+t51*(r[41])+t52*(r[42])+t53*(r[43])+t54*(r[44])+t55*(r[45])+t56*(r[46]+r[47])+m*(r[48]+r[56])+t61*(r[49]+r[57])+n*(r[50]+r[58])+t63*(r[51]+r[59])+o*(r[52]+r[60])+t65*(r[53]+r[61])+p*(r[54]+r[55]+r[62]+r[63])) for r in w]\n"
+      },
+      "dev": {
+        "n": 24,
+        "exact": true,
+        "ref_ns": 122733.5,
+        "candidate_ns": 49332.5,
+        "p95_ns": [
+          134414.0,
+          51818.5
+        ],
+        "speedup": 2.3877,
+        "wins": 24
+      },
+      "attempt": 0,
+      "arm": "on",
+      "line": 1,
+      "tag": "X10-0",
+      "judges": [
+        {
+          "N": 40,
+          "S": 93,
+          "F": 70,
+          "V": 68,
+          "why": "상수 블록의 직류 이득 계산이다. 비영 균일 영역은 여전히 모든 계수를 읽어 합산하므로 균일 패치 비율과 분기 비용이 관건이다."
+        },
+        {
+          "N": 39,
+          "S": 92,
+          "F": 69,
+          "V": 57,
+          "why": "평탄 블록 검출과 계수합 필터링을 전체와 후미에 적용했다. 비영 상수이면 계수를 모두 읽어야 하고 균일도별 빈도와 DMA 단위에 따른 이득이 불분명하다."
+        }
+      ],
+      "N": 39.5,
+      "S": 92.5,
+      "F": 69.5,
+      "V": 62.5,
+      "merit": 65.175,
+      "test": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 73809.5,
+        "candidate_ns": 31104.5,
+        "p95_ns": [
+          76395.5,
+          33791.0
+        ],
+        "speedup": 2.38,
+        "wins": 48
+      },
+      "stress": {
+        "n": 48,
+        "exact": true,
+        "ref_ns": 71738.75,
+        "candidate_ns": 26407.5,
+        "p95_ns": [
+          88424.0,
+          32159.0
+        ],
+        "speedup": 2.8015,
+        "wins": 48
+      },
+      "confirmed": false,
+      "code_reviews": [
+        {
+          "N": 35,
+          "why": "상수 패치와 상수 마지막 행을 가중치 합으로 치환하는 특수화다."
+        },
+        {
+          "N": 29,
+          "why": "상수 패치와 마지막 행에 대한 특수 처리를 기존 계수 병합에 더했다."
+        }
+      ],
+      "code_N": 32
+    }
+  ],
+  "ablation": {
+    "tag": "X10-2",
+    "oracle": "def normal(seed):\n    state=seed\n    x=[]\n    for i in range(16):\n        state=(state*48271)%2147483647\n        x.append(state%256 if seed%3 else (state%4)*64)\n    weights=[]\n    for h in range(16):\n        row=[]\n        for j in range(64):\n            state=(state*48271)%2147483647\n            row.append(state%31-15)\n        weights.append(row)\n    return [x,weights]\ndef reference(data):\n    x,w=data\n    y=[]\n    for i in range(8):\n        for j in range(8):\n            a,b=i//2,min(3,(i+1)//2)\n            c,d=j//2,min(3,(j+1)//2)\n            y.append((x[a*4+c]+x[a*4+d]+x[b*4+c]+x[b*4+d]+2)//4)\n    return [sum(a*b for a,b in zip(row,y)) for row in w]\n\ndef sample(seed):\n    x,w=normal(seed)\n    x=[128+((seed%5)-2)*(i%4)+((seed//3)%5-2)*(i//4)+(seed%4)*(i%4)*(i//4) for i in range(16)]\n    if seed%2:x[-1]+=7\n    if seed%3:x[10]-=5\n    return [x,w]\n",
+    "full": {
+      "n": 48,
+      "exact": true,
+      "ref_ns": 74442.5,
+      "candidate_ns": 176224.25,
+      "p95_ns": [
+        124684.0,
+        277510.0
+      ],
+      "speedup": 0.4245,
+      "wins": 0
+    },
+    "fallback": {
+      "n": 48,
+      "exact": true,
+      "ref_ns": 72903.0,
+      "candidate_ns": 33193.25,
+      "p95_ns": [
+        95339.5,
+        36435.0
+      ],
+      "speedup": 2.2174,
+      "wins": 48
+    },
+    "edit": "Replace the first if condition with False."
+  }
+}
