@@ -126,8 +126,8 @@ def stalled(history):
 
 
 def measure(oracle, code, previous, split):
-    seeds = random.Random(132947 if split == "dev" else 9851241).sample(
-        range(1, 10**8), 24 if split == "dev" else 48
+    seeds = random.Random(132947 if split in ("dev", "probe-dev") else 9851241).sample(
+        range(1, 10**8), 24 if split in ("dev", "probe-dev") else 48
     )
     if split == "stress":
         seeds = list(range(24, 72))
@@ -215,10 +215,15 @@ def sibling(a, cfg, ref, i, g, partner):
     contract = CONTRACT.replace("def sample(data)", "def sample(data, enabled=True)")
     if a.topic == "audio":
         contract = contract.replace("fixed-shape HTP", "streaming DSP")
+    if a.topic == "sensor":
+        contract = contract.replace("fixed-shape HTP", "embedded MCU")
     contract += (
         " Use exactly one Boolean switch enabled. False removes ONLY your new mechanism, retaining all other optimizations, without artificial overhead. Both modes must be exact for all inputs. Retire the old switch. Explain the ablation in delta. No repeated ancestor. "
         + strategy
     )
+    policy = getattr(a, "policy", None)
+    if policy:
+        contract, data = policy.prepare(contract, data, i, g)
     errors = []
     for k in range(4):
         key = f"candidate{k}"
@@ -231,6 +236,9 @@ def sibling(a, cfg, ref, i, g, partner):
         )
         x = ask(d, key, "revise", prompt, a.exchange)
         try:
+            submitted = x
+            if policy:
+                x = policy.unpack(x)
             validate(x)
             issue = switch_issue(x["code"])
             if issue:
@@ -243,7 +251,13 @@ def sibling(a, cfg, ref, i, g, partner):
                 raise ValueError("Repeated source")
             v = trial(d, key, oracle, x, p["proposal"], "dev")
             if v["exact"]:
+                extra = (
+                    policy.assess(submitted, d, key, i, g, v, p["proposal"])
+                    if policy
+                    else {}
+                )
                 return {
+                    **extra,
                     "hash": digest(agent),
                     "proposal": x,
                     "dev": v,
@@ -294,7 +308,9 @@ def advance(a, cfg, ref, i):
                 pending = True
         if pending:
             return False
-        winner = choose(options)
+        winner = (
+            a.policy.select(options) if getattr(a, "policy", None) else choose(options)
+        )
         if not (d / "agent").exists():
             with tempfile.TemporaryDirectory(dir=d) as t:
                 shutil.copytree(d / winner / "agent", Path(t) / "copy")
@@ -406,7 +422,12 @@ def collect(a, cfg):
                 or r["line"] != i
                 or r["trigger"] != trigger
                 or set(options) != ({"solo", "cross"} if trigger else {"solo"})
-                or r["winner"] != choose(options)
+                or r["winner"]
+                != (
+                    a.policy.select(options)
+                    if getattr(a, "policy", None)
+                    else choose(options)
+                )
                 or digest(read(d / "agent/bundle.json")) != r["hash"]
                 or r["hash"] == prev["hash"]
                 or any(r[k] != v for k, v in options[r["winner"]].items())
@@ -428,7 +449,8 @@ def collect(a, cfg):
                         and digest(read(f / "agent/partner.json")) != donor["hash"]
                     )
                     or digest(read(f / "agent/bundle.json")) != x["hash"]
-                    or read(f / (x["key"] + ".json")) != x["proposal"]
+                    or read(f / (x["key"] + ".json"))
+                    != dict(x["proposal"], **x.get("question", {}))
                 ):
                     raise ValueError("Invalid sibling")
                 m = {
@@ -436,7 +458,7 @@ def collect(a, cfg):
                     for k, oracle in [
                         ("dev", root["oracle"]),
                         ("test", root["oracle"]),
-                        ("stress", adverse(root)),
+                        ("stress", getattr(a, "stress", adverse)(root)),
                     ]
                 }
                 if m["dev"] != x["dev"]:
