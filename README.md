@@ -1,5 +1,9 @@
 # Braindance
 
+**v0.6** · [개방형 연구 탐색과 10세대 비교](OPEN.md) · [실험 코드와 평가 원본](open_trial.json)
+
+`braindance open`은 문제와 문헌을 입력받아 세대마다 가설, 대조군, 기각 조건과 별도의 Python 실험을 생성한다. 실험 결과와 반론을 다음 연구 에이전트와 아이디어에 반영한다. 실행 가능한 축소 실험에 초점을 둔다.
+
 **v0.5** · [실측 기반 선택과 10세대 비교](EXPERIMENT.md) · [후보, 원시 시간, 심사 결과](experiment.json)
 
 Linux에서 `python -m pip install '.[lab]'`과 `braindance aris install`로 시작한다. `braindance dual --experiment vla --confirm`은 CPU 대리 실험을 수행한다. 신뢰하는 자체 측정기를 연결할 수도 있다. 필수 인자와 재생 방법은 실험 문서에 있다.
