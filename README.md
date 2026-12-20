@@ -1,5 +1,16 @@
 # Braindance
 
+**v0.4** · [ARIS 전체 설치와 이중 진화 실험](DUAL.md) · [NPU·VLA 후보와 외부 심사 원본](trial.json)
+
+```bash
+python -m pip install .
+braindance aris install
+braindance aris doctor
+braindance aris run idea-discovery "Mobile NPU VLA overlap"
+```
+
+원본은 `braindance aris run`으로 실행한다. 연구 에이전트와 가설을 함께 바꾸는 Linux 자동 탐색은 `braindance dual`을 사용한다. 아래의 짧은 별칭은 Braindance 자체 절차다.
+
 **v0.3** · [실행 코드, 스킬, 에이전트 연결 진화 및 6세대 실험](EVOLUTION.md)
 
 Linux에서 설치 후 `braindance dgm --generations 6 --width 4 --run lab`으로 시작한다. 이 모드는 모델 로그인 없이 실행된다. 실제 문헌 조사에 적용하려면 `braindance discover "VLA inference overlap" --agent runs/lab/champion.json`을 사용한다.
