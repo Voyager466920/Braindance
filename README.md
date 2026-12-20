@@ -1,5 +1,9 @@
 # Braindance
 
+**v0.5** · [실측 기반 선택과 10세대 비교](EXPERIMENT.md) · [후보, 원시 시간, 심사 결과](experiment.json)
+
+Linux에서 `python -m pip install '.[lab]'`과 `braindance aris install`로 시작한다. `braindance dual --experiment vla --confirm`은 CPU 대리 실험을 수행한다. 신뢰하는 자체 측정기를 연결할 수도 있다. 필수 인자와 재생 방법은 실험 문서에 있다.
+
 **v0.4** · [ARIS 전체 설치와 이중 진화 실험](DUAL.md) · [NPU·VLA 후보와 외부 심사 원본](trial.json)
 
 ```bash
