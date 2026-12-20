@@ -69,10 +69,17 @@ def restrict():
         raise RuntimeError("Filter failed")
 
 
-def program(source):
+def program(source, experiment=False):
     tree = ast.parse(source)
     funcs = {x.name for x in tree.body if isinstance(x, ast.FunctionDef)}
-    if not {"compute", "mutate"} <= funcs:
+    if experiment:
+        if "sample" not in funcs or any(
+            not isinstance(x, ast.FunctionDef) or x.decorator_list for x in tree.body
+        ):
+            raise ValueError("Only functions including sample(seed) allowed")
+        for name in "exp sqrt sin cos log tanh floor ceil".split():
+            BUILTINS[name] = getattr(math, name)
+    elif not {"compute", "mutate"} <= funcs:
         raise ValueError("Missing entry point")
     for x in ast.walk(tree):
         if isinstance(x, BAD):
@@ -94,6 +101,9 @@ def program(source):
 
 def run(data):
     agent = data["agent"]
+    if data["op"] == "experiment":
+        sample = program(agent["source"], experiment=True)["sample"]
+        return [sample(n) for n in data["seeds"]]
     env = program(agent["source"])
     if data["op"] == "mutate":
         return env["mutate"](agent, data["feedback"], data["nonce"])
