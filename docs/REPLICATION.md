@@ -8,7 +8,7 @@
 
 [기존 기준](STRICT.md)을 사용해 목적지가 바뀌는 계보와 지시가 수정되는 계보를 각각 10세대 실행했다. Explorer, Engineer, Scientist를 맡은 독립 세션들이 작성한 생성기 세 개가 세대, 이전 결과와 부모 정보를 받아 60개 후보와 후속 탐색 전략을 생성했다. 1세대 이후 54개 요청에 부모 정보가 포함됐다. 실제 세대별 요청과 응답은 배포 ZIP의 study 폴더에 있다. 정적 검사를 1차 심사로 이용했다. v0.18의 탐색은 기존 실패 원인을 알고 출발했다.
 
-[보관된 기준 실험](strict_trial.json)에서 v0.17 후보 60개와 ARIS idea-creator 기반 독립 후보 20개의 코드를 가져와 다시 실행했다. 이전 두 방식의 아이디어 생성 과정은 반복하지 않았다. 총 140개 코드를 실행하고 방식마다 세대별 진단 후보 20개를 비교했다. 이전 점수는 배제했다. 독립된 Codex 심사 세션 두 개가 방법명과 역할을 가린 후보 60개를 서로 다른 순서로 검토했다. 각 점수는 100점 척도이며 두 심사의 평균이다. 문헌 신규성이나 실제 배포 가능성을 확정하는 값으로 해석할 수 없다.
+[보관된 기준 실험](../records/strict_trial.json)에서 v0.17 후보 60개와 ARIS idea-creator 기반 독립 후보 20개의 코드를 가져와 다시 실행했다. 이전 두 방식의 아이디어 생성 과정은 반복하지 않았다. 총 140개 코드를 실행하고 방식마다 세대별 진단 후보 20개를 비교했다. 이전 점수는 배제했다. 독립된 Codex 심사 세션 두 개가 방법명과 역할을 가린 후보 60개를 서로 다른 순서로 검토했다. 각 점수는 100점 척도이며 두 심사의 평균이다. 문헌 신규성이나 실제 배포 가능성을 확정하는 값으로 해석할 수 없다.
 
 | 방식 | 참신성 | 구현 가능성 | 두 심사에서 모두 두 항목 60점 이상 | 일반·반례 품질 및 계산량 통과 | 추가 입력 통과 |
 |---|---:|---:|---:|---:|---:|
@@ -42,9 +42,9 @@ Linux와 libseccomp가 필요하다. ZIP의 wheel 설치 후 Braindance 폴더�
 
 ```bash
 braindance aris install --archive aris.tar.gz
-braindance replicate --task premover.txt --papers premover_papers.json \
-  --contract premover.json --baseline strict_trial.json \
+braindance replicate --task examples/premover.txt --papers examples/premover_papers.json \
+  --contract examples/premover.json --baseline records/strict_trial.json \
   --rounds 10 --run ../study --exchange
 ```
 
-[전체 후보, 심사, 제거 실험 결과](replication_trial.json)
+[전체 후보, 심사, 제거 실험 결과](../records/replication_trial.json)

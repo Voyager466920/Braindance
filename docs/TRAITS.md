@@ -2,7 +2,7 @@
 
 ## 주제에서 고유 특성 찾기
 
-`braindance explore --traits --task topic.txt --papers papers.json --run runs/traits`를 사용한다. 주제 파일에 목표와 변경할 수 없는 조건을 적는다. 문헌 입력은 JSON 목록이다. 별도 명세가 없으면 첫 세대 전에 주제에서 전제를 추출한다. 중요한 조건을 직접 고정할 때는 `--contract audio_contract.json`처럼 지정한다. `--exchange`는 외부 세션에서 요청과 응답을 파일로 교환한다. 기본 호출은 인증된 Claude Code와 Codex를 사용하며 비용이 발생할 수 있다. 생성 코드 격리에는 Linux와 libseccomp가 필요하다.
+`braindance explore --traits --task topic.txt --papers papers.json --run runs/traits`를 사용한다. 주제 파일에 목표와 변경할 수 없는 조건을 적는다. 문헌 입력은 JSON 목록이다. 별도 명세가 없으면 첫 세대 전에 주제에서 전제를 추출한다. 중요한 조건을 직접 고정할 때는 `--contract examples/audio_contract.json`처럼 지정한다. `--exchange`는 외부 세션에서 요청과 응답을 파일로 교환한다. 기본 호출은 인증된 Claude Code와 Codex를 사용하며 비용이 발생할 수 있다. 생성 코드 격리에는 Linux와 libseccomp가 필요하다.
 
 매 세대 제안 전에 특성과 출처, 근거 수준, 활용 연산, 제거 조건을 정리한다. 직전 세 세대에서 탈락한 제안의 반례도 반영한다. 사용자가 고정한 항목은 유지하고 해당 항목을 활용하는 가설을 수정한다. 심사자는 코드와 근거를 확인한다. 출처의 내용은 사람이 재확인해야 한다.
 
@@ -11,8 +11,8 @@
 ## Premover 비교
 
 ```bash
-braindance specialize --legacy --task premover.txt --contract premover.json \
-  --papers premover_papers.json --rounds 10 --run runs/comparison
+braindance specialize --legacy --task examples/premover.txt --contract examples/premover.json \
+  --papers examples/premover_papers.json --rounds 10 --run runs/comparison
 ```
 
 ZIP에서 재생하려면 동봉된 wheel을 설치하고 `braindance aris install --archive aris.tar.gz`를 실행한다. 위 명령에서 `--run ../study --exchange`를 사용한다. 입력은 Braindance 디렉터리 기준이다. 보관된 제안과 평가로 격리 실험을 다시 수행한다.
@@ -43,4 +43,4 @@ ZIP에서 재생하려면 동봉된 wheel을 설치하고 `braindance aris insta
 
 부분 지시는 입력 후 대기 시간에 기여할 가능성이 있다. 총호출 감소는 이 실험에서 수치 보정으로도 설명된다. 좌표 의존성을 제거해도 결과가 유지되어 VLA 고유 구조의 필요성은 입증되지 않았다. 묶음당 추가 비용이 없다는 가정, 고정 형상과 마스크 구현, 호스트 보정 비용, 메모리 이동, 실제 작업 성공률은 휴대폰에서 별도로 검증해야 한다.
 
-[후보와 원본 평가](traits_trial.json) · [추가 대조군 코드 및 선발 기준 교차 적용](traits_controls.json)
+[후보와 원본 평가](../records/traits_trial.json) · [추가 대조군 코드 및 선발 기준 교차 적용](../records/traits_controls.json)

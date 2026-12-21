@@ -9,7 +9,7 @@ Linux와 libseccomp, Python 3.10 이상, 로그인한 Claude Code 및 Codex CLI�
 ```bash
 python -m pip install .
 braindance aris install
-python -m bd_match example --restore open_trial.json
+python -m bd_match example --restore records/open_trial.json
 braindance qd --task example/task.txt --papers example/papers.json \
   --run runs/qd --rounds 10 --width 4 --scouts 1 --jobs 4 \
   --engine claude --panel 3
@@ -43,4 +43,4 @@ braindance qd --task example/task.txt --papers example/papers.json \
 
 두 번째 라운드에서 실행이 거부된 첫 행동 의존성 방향은 대표가 없어 세 번째 라운드에 재등장했다. 최종 통과는 0건이다. 실기기 성능과 ARIS 대비 참신성 우위는 검증하지 않았다. 분류는 모델 판단에 따라 달라질 수 있다.
 
-`python -m unittest test_qd`는 qd_trial.json의 고정 응답으로 격리 실험과 선발을 재실행한다. 모델 호출은 생략한다. 별도 회귀 테스트는 v0.6의 10개 제안에 수동 분류를 적용해 같은 계보의 경쟁을 검사한다.
+`python -m unittest tests.test_qd`는 qd_trial.json의 고정 응답으로 격리 실험과 선발을 재실행한다. 모델 호출은 생략한다. 별도 회귀 테스트는 v0.6의 10개 제안에 수동 분류를 적용해 같은 계보의 경쟁을 검사한다.

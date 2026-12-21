@@ -3,8 +3,8 @@
 ```bash
 python -m pip install -e '.[lab]'
 braindance aris install
-braindance explore --run runs/free --task task.txt --papers papers.json \
-  --lines 2 --rounds 10 --baseline evolve_trial.json
+braindance explore --run runs/free --task examples/task.txt --papers examples/papers.json \
+  --lines 2 --rounds 10 --baseline records/evolve_trial.json
 ```
 
 Linux와 libseccomp가 필요하다. 정상 실행은 Claude Code가 제안하고 Codex가 반례와 최종 심사를 맡는다. 여러 계보에 10세대씩 실행하면 유료 모델을 반복 호출할 수 있다. 위 비교 파일은 NPU VLA 두 계보와 각 10세대에 해당한다. 새 연구는 --baseline을 생략한다. 이번 평가 기준과 작성 지침은 모바일 HTP VLA용이다.
@@ -22,7 +22,7 @@ Linux와 libseccomp가 필요하다. 정상 실행은 Claude Code가 제안하�
 
 ## 외부 세션 및 재현
 
---exchange를 추가하면 미응답 *.request.json에 대해 종료 상태 2로 멈춘다. 별도 세션에 prompt를 전달하고 같은 위치의 *.json으로 응답을 원자적으로 저장한 뒤 재실행한다. scout와 child의 세션, audit, reviewA와 reviewB를 분리한다. --recheck는 저장된 개발 및 반례 실험을 다시 계산하여 값이 다르면 중단한다. 완성된 연구 폴더로 재생할 때도 --exchange를 지정해 외부 호출을 막는다. 전체 집계와 각 제안, 심사, 시험값은 [비교 기록](explore_trial.json)에 있다.
+--exchange를 추가하면 미응답 *.request.json에 대해 종료 상태 2로 멈춘다. 별도 세션에 prompt를 전달하고 같은 위치의 *.json으로 응답을 원자적으로 저장한 뒤 재실행한다. scout와 child의 세션, audit, reviewA와 reviewB를 분리한다. --recheck는 저장된 개발 및 반례 실험을 다시 계산하여 값이 다르면 중단한다. 완성된 연구 폴더로 재생할 때도 --exchange를 지정해 외부 호출을 막는다. 전체 집계와 각 제안, 심사, 시험값은 [비교 기록](../records/explore_trial.json)에 있다.
 
 ## v0.13 NPU VLA 실행 결과
 

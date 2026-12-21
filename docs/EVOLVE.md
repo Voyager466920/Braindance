@@ -7,7 +7,7 @@
 ```bash
 python -m pip install -e '.[lab]'
 braindance aris install
-braindance evolve --task task.txt --papers papers.json \
+braindance evolve --task examples/task.txt --papers examples/papers.json \
   --rounds 10 --run runs/vla12
 ```
 
@@ -38,7 +38,7 @@ Linux와 libseccomp가 필요하다. 기본 모드에서 작성은 Claude Code, 
 
 ## 기록
 
-각 세대의 row.json에 제안 쌍, 반례와 관측값을 저장한다. agent 폴더에 검색 프로그램, 그래프와 스킬이 있다. 최종 results.json에는 심사 원문, 분할별 측정 요약, 조상 보상과 이력 해시가 있다. [이번 비교 기록](evolve_trial.json)을 포함한 회귀 테스트는 `python -m unittest test_evolve`로 실행한다.
+각 세대의 row.json에 제안 쌍, 반례와 관측값을 저장한다. agent 폴더에 검색 프로그램, 그래프와 스킬이 있다. 최종 results.json에는 심사 원문, 분할별 측정 요약, 조상 보상과 이력 해시가 있다. [이번 비교 기록](../records/evolve_trial.json)을 포함한 회귀 테스트는 `python -m unittest tests.test_evolve`로 실행한다.
 
 ## NPU VLA 사례 결과
 

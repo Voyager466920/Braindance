@@ -24,7 +24,7 @@ done
 ## 실제 연구에서 사용
 
 ```bash
-braindance discover "VLA overlap on a single mobile HTP" --agent example_agent.json --run vla
+braindance discover "VLA overlap on a single mobile HTP" --agent records/example_agent.json --run vla
 braindance overnight "VLA overlap on a single mobile HTP" --agent runs/full-17/champion.json --run vla-night --calls 150
 ```
 
@@ -53,6 +53,6 @@ braindance dgm --engine claude --topics topics.json --generations 1 --width 1 --
 | 41 | 23 | 19/20 | 0.972 | 5/6 |
 | 제목과 요약의 단어 교집합 | 고정 | 16/20 | 0.84 | 6/6 |
 
-[evidence.json](evidence.json)에 75개 기록과 단순 비교 결과를 담았다. [example_agent.json](example_agent.json)은 첫 시드의 선택 결과다. 계보 0 → 1 → 12 → 24에서 12번은 1번보다 개발 점수가 낮았지만 24번의 부모가 됐다. 검증 중 발견한 템플릿 중복 치환 오류를 수정한 후의 결과다.
+[records/evidence.json](../records/evidence.json)에 75개 기록과 단순 비교 결과를 담았다. [records/example_agent.json](../records/example_agent.json)은 첫 시드의 선택 결과다. 계보 0 → 1 → 12 → 24에서 12번은 1번보다 개발 점수가 낮았지만 24번의 부모가 됐다. 검증 중 발견한 템플릿 중복 치환 오류를 수정한 후의 결과다.
 
 질의가 작고 직접 작성한 요약의 어휘와 겹친다. 모든 시드는 같은 평가 세트를 사용했다. 고정 기준선도 6개를 모두 맞혔다. 더 뛰어난 연구 아이디어 생성이나 장기간의 일반화는 확인되지 않았다. --tasks로 별도 JSON을 지정할 수 있다. 주제 이름마다 [논문 ID, 제목, 요약, 질의] 배열을 최소 3개 넣고 마지막 두 질의를 평가용으로 남긴다. 반복 튜닝 후에는 새 평가 자료를 사용한다.

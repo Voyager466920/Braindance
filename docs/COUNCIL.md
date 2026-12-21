@@ -9,8 +9,8 @@ Linux, Python 3.10 이상과 libseccomp가 필요하다. 기본 작성자는 Cla
 ```bash
 python -m pip install -e '.[lab]'
 braindance aris install
-braindance council --contract premover.json --task premover.txt \
-  --papers premover_papers.json --rounds 10 --run runs/premover
+braindance council --contract examples/premover.json --task examples/premover.txt \
+  --papers examples/premover_papers.json --rounds 10 --run runs/premover
 ```
 
 외부 세션을 쓰려면 --exchange를 추가한다. 종료 상태 2가 나오면 표시된 요청 파일의 prompt만 담당 세션에 전달한다. 응답은 같은 폴더에서 .request를 제외한 JSON 파일로 원자적으로 저장하고 재실행한다. ZIP에서 재생하려면 동봉한 aris.tar.gz를 --archive로 설치하고 --run ../study --exchange --recheck를 지정한다. 이 모드는 세 시점의 행동 벡터를 다루는 합성 실험 전용이다. 다른 주제의 제약 명세는 [explore](SCOPE.md)에서 사용할 수 있다.
@@ -52,4 +52,4 @@ braindance council --contract premover.json --task premover.txt \
 
 최종 조건만 쓰는 Euler 4회는 두 계보에서 각각 57.3%, 53.1%가 허용 오차를 초과했다. Euler 6회와 기울기 차이 보정 4회는 모두 0%였다. 통과한 후보 중 총호출 수나 입력 완료 후 호출 수에서 이 4회 대조군을 이긴 사례는 없었다. 다음 실험에서는 동일 보정기를 쓰고 부분 지시만 바꿔 실제 VLA에서 비교해야 한다.
 
-[원본 결과와 심사 기록](council_trial.json)
+[원본 결과와 심사 기록](../records/council_trial.json)

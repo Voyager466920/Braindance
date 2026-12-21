@@ -18,7 +18,7 @@ Braindance의 첫 후보는 HTP의 다음 VLM 블록과 CPU의 이전 블록 KV 
 
 π0.5에서 첫 denoising의 첫 층에 한해 잡음, 시간, 위치, 마스크가 정해지고 suffix 입력이 prefix 출력에 의존하지 않는지부터 확인한다. 조건이 맞으면 HTP가 prefix를 처리할 때 Adreno는 suffix QKV와 suffix 내부의 attention 부분합을 계산한다. 같은 Q로 계산한 prefix 통계와 공통 최댓값으로 정규화해 출력 투영 전에 합친다. 후속 층과 denoising 단계에 이 독립성을 일반화하지 않는다.
 
-[부분 attention 결합](https://docs.flashinfer.ai/tutorials/recursive_attention.html)은 기존 기술이다. 핵심 실험은 QKV만 앞당기고 fused attention을 유지하는 단순 기준선 대비 추가 이득 여부다. 합산, 전송, 메모리 경합과 fence가 절감 시간을 넘으면 폐기한다. python check_attention.py로 합성 입력 200행에서 float64 최대 절대 오차 2.22e-16을 확인했다. 실제 모델 의존성, FP16 정확도와 가속은 미확인이다.
+[부분 attention 결합](https://docs.flashinfer.ai/tutorials/recursive_attention.html)은 기존 기술이다. 핵심 실험은 QKV만 앞당기고 fused attention을 유지하는 단순 기준선 대비 추가 이득 여부다. 합산, 전송, 메모리 경합과 fence가 절감 시간을 넘으면 폐기한다. python examples/check_attention.py로 합성 입력 200행에서 float64 최대 절대 오차 2.22e-16을 확인했다. 실제 모델 의존성, FP16 정확도와 가속은 미확인이다.
 
 ## 평가 절차와 한계
 

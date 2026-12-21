@@ -57,4 +57,4 @@ cat runs/night/morning.md
 python -m unittest -v
 ```
 
-테스트는 네트워크와 모델을 모의 처리한다. DGM 작업자 테스트는 Linux와 libseccomp가 필요하다. 실험 사례는 [파일럿](PILOT.md)를 참조한다. 스킬은 bd_skills.py에 직접 편집 가능한 Markdown 문자열로 포함되어 있다. ARIS의 research-lit, idea-creator, novelty-check, kill-argument, research-review, experiment-audit, experiment-plan, meta-optimize에서 설계 원칙을 참고해 새로 작성했다.
+테스트는 네트워크와 모델을 모의 처리한다. DGM 작업자 테스트는 Linux와 libseccomp가 필요하다. 실험 사례는 [파일럿](PILOT.md)를 참조한다. 스킬은 src/bd_skills.py에 직접 편집 가능한 Markdown 문자열로 포함되어 있다. ARIS의 research-lit, idea-creator, novelty-check, kill-argument, research-review, experiment-audit, experiment-plan, meta-optimize에서 설계 원칙을 참고해 새로 작성했다.

@@ -7,7 +7,7 @@ Linux, libseccomp, 보안 업데이트가 적용된 Python 3.10 이상을 사용
 ```bash
 python -m pip install .
 braindance aris install
-python -m bd_match example --restore open_trial.json
+python -m bd_match example --restore records/open_trial.json
 braindance open --task example/task.txt --papers example/papers.json \
   --run runs/new/train --generations 10 --engine claude --panel 3
 python -m bd_match runs/new --generate-control --judge --stress
@@ -29,7 +29,7 @@ task.txt는 연구 질문과 제약을 담은 일반 텍스트다. papers.json�
 ## 저장된 실험 재현
 
 ```bash
-python -m bd_match replay6 --restore open_trial.json
+python -m bd_match replay6 --restore records/open_trial.json
 braindance open --task replay6/task.txt --papers replay6/papers.json \
   --run replay6/train --generations 10 --backend codex --panel 1 --exchange
 python -m bd_match replay6 --report --stress
@@ -40,7 +40,7 @@ python -m unittest discover
 
 ## NPU VLA 10세대 실험
 
-[open_trial.json](open_trial.json)에 실험 소스, 실제 세대별 심사, 비교군 10개와 최종 외부 심사 두 건을 담았다. 원본 코드에 관한 근거는 각 제안의 nearest 필드에서 확인한다. 인접 연구 링크 하나로 최초성을 입증할 수 없다.
+[records/open_trial.json](../records/open_trial.json)에 실험 소스, 실제 세대별 심사, 비교군 10개와 최종 외부 심사 두 건을 담았다. 원본 코드에 관한 근거는 각 제안의 nearest 필드에서 확인한다. 인접 연구 링크 하나로 최초성을 입증할 수 없다.
 
 Claude Code와 휴대폰이 없는 환경이었다. 원본 ARIS의 idea-discovery, idea-creator, novelty-check를 한 Codex 세션에서 범위를 좁혀 실행했다. ARIS는 동일한 과제와 코드 인터페이스로 열 가지를 한 번에 작성했다. Braindance는 local 변이와 Codex 지침, 모델 응답 파일 교환을 사용했다. 한 생성 세션과 별도 심사 세션이 10회 상호작용했다. 세 번째 이후에는 조정자도 저랭크 변환과 컴파일러 최적화 밖으로 탐색을 넓히도록 독려했다. 외부 심사 두 세션은 두 방법의 이름을 지우고 순서를 뒤집은 동일 후보들을 평가했다. 웹 검색은 일부 근접 연구에 한정됐다. --prior-art 옵션과 자동 Claude 경로, ARIS 전체 승인 절차는 이 비교에 사용하지 않았다. 같은 모델 계열이며 총 토큰과 피드백 횟수는 다르다.
 
@@ -67,7 +67,7 @@ Claude Code와 휴대폰이 없는 환경이었다. 원본 ARIS의 idea-discover
 
 5세대에서 비용이 감소한 검증 17건은 모두 정지 명령이었다. 6세대는 접선 방향을 먼저 계산하고 다른 분기와 독립적인 법선 좌표의 결과가 확정되면 그 부분만 중단했다. 검증 48건 중 32건에서 0이 아닌 명령을 유지하면서 좌표 갱신 수가 감소했다. 나머지 16건에서는 절감이 없었다. 전체 갱신 수 기준 절감은 14.55%였다. 공유 신경망을 한 번 덜 호출할 수 있다는 증거는 없다.
 
-9세대는 법선 좌표끼리 서로 참조할 수 있게 하고 모든 법선이 함께 확정될 때만 블록을 종료한다. 심사 의견에 따라 접선 종점에 의해 정해지는 상한과 항상 4인 보수적인 상한을 사후 비교했다. 기준 출력은 두 방식 모두 실제 종점의 상한으로 계산한다. 합성 입력 생성기의 전체 주기 5 × 13 × 47 = 3,055건에서 완전 적분과 출력이 모두 일치했다. 792건에서 더 일찍 종료했고 전체 곱누산 수는 2.38% 감소했다. 중앙값 이득은 없었다. `python test_open.py`로 이 비교를 다시 실행할 수 있다. 실제 접촉 분포와 마찰, 재학습 비용은 이 실험에 들어 있지 않다.
+9세대는 법선 좌표끼리 서로 참조할 수 있게 하고 모든 법선이 함께 확정될 때만 블록을 종료한다. 심사 의견에 따라 접선 종점에 의해 정해지는 상한과 항상 4인 보수적인 상한을 사후 비교했다. 기준 출력은 두 방식 모두 실제 종점의 상한으로 계산한다. 합성 입력 생성기의 전체 주기 5 × 13 × 47 = 3,055건에서 완전 적분과 출력이 모두 일치했다. 792건에서 더 일찍 종료했고 전체 곱누산 수는 2.38% 감소했다. 중앙값 이득은 없었다. `python -m unittest tests.test_open`로 이 비교를 다시 실행할 수 있다. 실제 접촉 분포와 마찰, 재학습 비용은 이 실험에 들어 있지 않다.
 
 ### 출처를 가린 최종 심사
 

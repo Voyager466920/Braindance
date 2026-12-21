@@ -12,8 +12,8 @@ Linux, Python 3.10 이상과 libseccomp가 필요하다. 새 실행 시 모델 �
 
 ```bash
 braindance aris install --archive aris.tar.gz
-braindance specialize --task premover.txt --papers premover_papers.json \
-  --contract premover.json --baseline traits_trial.json \
+braindance specialize --task examples/premover.txt --papers examples/premover_papers.json \
+  --contract examples/premover.json --baseline records/traits_trial.json \
   --rounds 10 --run ../study --exchange
 ```
 
@@ -52,4 +52,4 @@ v0.16 프로토콜만 재생할 때는 --legacy를 사용한다. v0.17에서는 
 
 부분 지시는 입력 후 한 번의 호출을 앞당겼다. 국소 반응 측정이 반례에서 유용했다. 직교 반응 전달을 제거해도 성공 기준을 만족했다. 총호출 감소를 입력 병목 활용이나 VLA 고유 구조의 효과로 돌릴 수 없다.
 
-[전체 측정과 첫 심사](strict_trial.json) · [독립 재심사와 추가 대조군](strict_replication.json)
+[전체 측정과 첫 심사](../records/strict_trial.json) · [독립 재심사와 추가 대조군](../records/strict_replication.json)

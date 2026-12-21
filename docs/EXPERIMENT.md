@@ -7,7 +7,7 @@ Linux와 libseccomp, Python 3.10 이상을 사용한다. 원본 ARIS의 설치�
 ```bash
 python -m pip install '.[lab]'
 braindance aris install
-python -m bd_compare inputs --restore experiment.json
+python -m bd_compare inputs --restore records/experiment.json
 braindance dual --experiment vla --task inputs/task.txt --papers inputs/papers.json \
   --generations 10 --panel 5 --engine claude --inspect-proxy --replicates 40 --confirm --run runs/new
 ```
@@ -17,7 +17,7 @@ braindance dual --experiment vla --task inputs/task.txt --papers inputs/papers.j
 저장된 실험을 모델 호출 없이 재생하려면 저장소 루트에서 다음을 실행한다. restore에는 새 디렉터리 이름을 지정한다.
 
 ```bash
-python -m bd_compare replay --restore experiment.json
+python -m bd_compare replay --restore records/experiment.json
 braindance dual --experiment vla --task replay/task.txt --papers replay/papers.json \
   --generations 10 --panel 1 --backend codex --exchange --confirm --run replay/train
 python -m bd_compare replay
@@ -42,7 +42,7 @@ python -m unittest discover
 }
 ```
 
-측정기는 해당 JSON을 기준으로 경로를 해석한 Python 파일이다. 표준 입력에서 plans, tokens, count, seed를 받는다. plans에는 serial, overlap, candidate가 있다. 반환하는 JSON의 scope는 설정과 일치해야 한다. ns는 각 이름에 대응하는 count개 양수 나노초의 배열이고 max_abs는 동일 입력의 기준 출력 대비 최대 절대 오차를 담은 객체다. 예시는 [bd_vla.py](bd_vla.py)를 참고한다. 시간 제한은 호출당 600초다. Python -I는 운영체제 샌드박스를 제공하지 않는다. 직접 검토한 측정기만 사용하고 모델이 생성한 명령은 실행하지 않는다. 원시 결과와 설정 지문은 실행 폴더에 저장된다. 이는 실제 기기 출처를 인증하지 않는다.
+측정기는 해당 JSON을 기준으로 경로를 해석한 Python 파일이다. 표준 입력에서 plans, tokens, count, seed를 받는다. plans에는 serial, overlap, candidate가 있다. 반환하는 JSON의 scope는 설정과 일치해야 한다. ns는 각 이름에 대응하는 count개 양수 나노초의 배열이고 max_abs는 동일 입력의 기준 출력 대비 최대 절대 오차를 담은 객체다. 예시는 [bd_vla.py](../src/bd_vla.py)를 참고한다. 시간 제한은 호출당 600초다. Python -I는 운영체제 샌드박스를 제공하지 않는다. 직접 검토한 측정기만 사용하고 모델이 생성한 명령은 실행하지 않는다. 원시 결과와 설정 지문은 실행 폴더에 저장된다. 이는 실제 기기 출처를 인증하지 않는다.
 
 ## 선택 규칙
 
@@ -53,7 +53,7 @@ python -m unittest discover
 
 ## 10세대 실험 기록
 
-[측정값과 심사 원본](experiment.json)에 원시 나노초, 설정, 두 심사자의 의견과 세대별 연구 가설을 담았다. 대조군은 별도 Codex 세션이 원본 ARIS의 idea-discovery, idea-creator, novelty-check를 적용해 10개를 한 번에 제안했다. Braindance는 세대마다 하나씩 제안하고 이전의 실측 결과와 반론을 받았다. 양쪽 모두 논문 8건과 같은 설정 공간을 받았다. 후보 수는 같지만 토큰과 피드백 예산은 다르다. Claude CLI가 없는 환경이라 local 변이와 외부 세션 교환을 사용했다. 탐색용 심사자는 한 세션으로 고정했다. 최종 심사는 세대와 출처를 가린 후보를 별도 세션 둘이 정순과 역순으로 평가했다. 문체에서 출처를 유추할 가능성은 남는다.
+[측정값과 심사 원본](../records/experiment.json)에 원시 나노초, 설정, 두 심사자의 의견과 세대별 연구 가설을 담았다. 대조군은 별도 Codex 세션이 원본 ARIS의 idea-discovery, idea-creator, novelty-check를 적용해 10개를 한 번에 제안했다. Braindance는 세대마다 하나씩 제안하고 이전의 실측 결과와 반론을 받았다. 양쪽 모두 논문 8건과 같은 설정 공간을 받았다. 후보 수는 같지만 토큰과 피드백 예산은 다르다. Claude CLI가 없는 환경이라 local 변이와 외부 세션 교환을 사용했다. 탐색용 심사자는 한 세션으로 고정했다. 최종 심사는 세대와 출처를 가린 후보를 별도 세션 둘이 정순과 역순으로 평가했다. 문체에서 출처를 유추할 가능성은 남는다.
 
 여섯 개의 연속된 float32 행렬곱과 tanh로 백본을 대리했다. 각 층의 서로 다른 K와 V를 한 번씩 투영하고 전치해 연속 버퍼에 저장했다. 입력은 매 반복 새로 생성했다. 첫 백본 연산부터 모든 작업의 전치와 동기화가 끝날 때까지 CPU 경과 시간을 쟀다. 워커 풀 생성, 난수 생성과 출력 검증은 제외했다. 실행 순서는 반복마다 섞었다. 각 후보는 워밍업 4회 후 측정했다. 실제 백본 가중치, 카메라, QNN, 전송, 제어 주기와 로봇 성공률은 포함하지 않았다. 과제에서 제시한 비용 0 오라클은 측정하지 않았다.
 

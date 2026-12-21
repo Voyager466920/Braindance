@@ -9,7 +9,7 @@ Linux, libseccomp, Python 3.10 이상이 필요하다. 새 연구에는 Claude C
 ```bash
 python -m pip install .
 braindance aris install
-python -m bd_match example --restore open_trial.json
+python -m bd_match example --restore records/open_trial.json
 braindance depth --task example/task.txt --papers example/papers.json \
   --run runs/paired --rounds 10 --jobs 4 --cross both --every 3
 ```
@@ -19,7 +19,7 @@ braindance depth --task example/task.txt --papers example/papers.json \
 - 기본 local은 문헌 검색 코드의 호환되는 분기와 스킬, 역할 연결을 이식한다. 추가로 두 검색기의 문헌 순위를 결합한다. 동일한 역할만 있거나 `--engine claude`로 임의 구조를 생성한 경우 순위와 프롬프트에서 결합한다. 구현 이식 여부는 agent/transfer.json의 role에서 확인한다. 아이디어의 실질적 결합 정도는 별도 판단이 필요하다.
 - 오답이나 동일 코드 재사용은 세대로 세지 않는다. 수정 한도 초과 시 중단하고 같은 경로에 더 큰 `--repairs`로 재개한다. 속도 하락은 후속 연구의 근거로 보존한다. 다음 가설의 편집자 스킬은 부모의 속도에 따라 구현 비용 절감 또는 새로운 병목 검토를 요청한다. 이력은 부모 레코드와 에이전트의 해시로 검증한다. 중단 후 동일 명령으로 이어간다.
 - ARIS 원본 idea-creator와 novelty-check를 제한된 프롬프트 참고 자료로 사용한다. 원본의 전체 자동 검색은 실행하지 않는다. `--backend codex --exchange`는 Codex용 원문과 외부 세션 응답을 사용한다. 종료 코드 2일 때 Pending 경로에 응답 JSON을 원자적으로 저장하고 재실행한다. 작성자와 각 심사자는 분리한다.
-- 결과는 depth.md와 results.json에 저장된다. 저장된 평가와 CPU 실험의 정답 재검증은 모델 호출 없이 `python -m bd_depth depth_trial.json`으로 한다. 재실행 시간은 달라지므로 과거 측정값은 유지한다. 생성한 코드를 격리기 밖에서 직접 실행하지 않는다.
+- 결과는 depth.md와 results.json에 저장된다. 저장된 평가와 CPU 실험의 정답 재검증은 모델 호출 없이 `python -m bd_depth records/depth_trial.json`으로 한다. 재실행 시간은 달라지므로 과거 측정값은 유지한다. 생성한 코드를 격리기 밖에서 직접 실행하지 않는다.
 
 ## 측정과 선발
 
@@ -57,4 +57,4 @@ braindance depth --task example/task.txt --papers example/papers.json \
 
 가장 높은 N을 받은 OFF 영상 10세대(X10-2)는 N 70.5, F 54였다. 일반 입력에서 기준 대비 2.25×였지만 대부분 기존 계산 경로를 사용했다. 이중선형 패치 및 예외 화소를 만들어 새 모멘트 계산이 실행되는 별도 입력 48개에서는 0.425×였고 해당 분기를 끄면 2.217×였다. 두 버전 모두 출력은 일치했다. 제안 코드에서 가중치별 표를 실행 중 매번 계산하므로 사전 계산 가능한 고정 가중치 환경에서 별도 검증이 필요하다.
 
-[전체 제안·코드·심사 및 수치](depth_trial.json)의 ablation에 추가 검사의 입력 함수와 결과를 저장했다. 재현 시 off/line1/g10 코드의 첫 if 조건을 False로 바꾼 대조군과 원본을 각각 이 입력 함수 및 stress 시드로 비교한다.
+[전체 제안·코드·심사 및 수치](../records/depth_trial.json)의 ablation에 추가 검사의 입력 함수와 결과를 저장했다. 재현 시 off/line1/g10 코드의 첫 if 조건을 False로 바꾼 대조군과 원본을 각각 이 입력 함수 및 stress 시드로 비교한다.

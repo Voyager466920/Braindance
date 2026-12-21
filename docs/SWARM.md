@@ -9,10 +9,10 @@
 ```bash
 python -m pip install .
 braindance aris install
-python -m bd_match example --restore open_trial.json
+python -m bd_match example --restore records/open_trial.json
 braindance swarm --task example/task.txt --papers example/papers.json \
   --run runs/night --jobs 4 --rounds 10 --focus 1 --panel 3 \
-  --engine local --memory open_trial.json --memory qd_trial.json --prior-art
+  --engine local --memory records/open_trial.json --memory records/qd_trial.json --prior-art
 ```
 
 - 위 예시는 작업자 네 명이 각 10회씩 총 40회 시도한다. 한 작업자는 최근 자기 계보의 후속 실험에 우선 배정된다. 다른 작업자는 대기 시간, 최근 개선 폭, 대표 점수, 정체 여부를 함께 고려한다. 보통 네 번째 배정마다 새 방향을 찾는다. 다섯 번째에는 다른 계보와 결합을 시도한다. 정체된 계보는 반례 탐색이나 교차를 더 자주 수행하고 세 번 연속 개선에 실패하면 잠시 쉰다. 부모가 없으면 신규 탐색한다.
@@ -20,11 +20,11 @@ braindance swarm --task example/task.txt --papers example/papers.json \
 - local은 격리된 코드 변이를 사용한다. 호환되는 두 검색 에이전트가 있으면 한쪽 검색 함수의 분기, 스킬, 역할 연결을 다른 쪽에 이식한다. 기증자도 별도로 실행해 문헌 순위를 합친다. `--engine claude`는 Claude가 임의로 재작성한 그래프의 호환성을 가정할 수 없어 두 실행 결과와 지침을 결합한다. 후속 세대는 다음 교차 때까지 보조 검색기를 상속한다. 모델 가중치는 변경하지 않는다.
 - 아이디어 결합은 양쪽 원리가 모두 필요한 개입과 제거 실험을 요청한다. 외부 심사가 한쪽만 사용했다고 판단하면 대표가 될 수 없다. 이 판정에는 모델의 오판 가능성이 있다. 실험 통과 조건은 [QD](QD.md)와 같다.
 - ARIS의 idea-creator와 novelty-check 원문을 각각 작성 및 검토 프롬프트의 참고 자료로 쓴다. 이 경로의 출력과 도구 권한은 Braindance가 제한한다. 원본 전체 절차는 `braindance aris run novelty-check "연구 가설"`처럼 별도로 실행한다.
-- 신규성은 기술 심사의 N과 별도 문헌 대조 N 중 낮은 점수다. 제시된 문헌 URL을 인용하지 못하면 59점으로 제한한다. `--prior-art`는 추가 공개 검색어를 arXiv 및 Semantic Scholar로 전송한다. 비공개 명칭에 주의한다. `--memory`는 과거 archive.json, open_trial.json, qd_trial.json 또는 swarm_trial.json을 읽는다. 같은 원리를 재발견하면 외부 논문과 별개로 59점 상한을 적용한다. 저장 기록은 모델에 전달되며 긴 기록에는 문맥 한도와 비용을 확인한다.
+- 신규성은 기술 심사의 N과 별도 문헌 대조 N 중 낮은 점수다. 제시된 문헌 URL을 인용하지 못하면 59점으로 제한한다. `--prior-art`는 추가 공개 검색어를 arXiv 및 Semantic Scholar로 전송한다. 비공개 명칭에 주의한다. `--memory`는 과거 archive.json, records/open_trial.json, records/qd_trial.json 또는 swarm_trial.json을 읽는다. 같은 원리를 재발견하면 외부 논문과 별개로 59점 상한을 적용한다. 저장 기록은 모델에 전달되며 긴 기록에는 문맥 한도와 비용을 확인한다.
 - 수동 연결은 `--engine local --exchange`를 사용한다. 종료 코드 2의 Pending 경로에 외부 세션 응답을 원자적으로 저장하고 재실행한다. 완료된 응답은 수정하지 않는다. 새 계보가 겹치면 sync 디렉터리에서 추가 분류 요청이 나올 수 있다. 고정된 과거 기록이 재현용이면 외부 서비스 없이 아래 명령으로 60개 실험을 재실행할 수 있다.
 
 ```bash
-python -m bd_benchmark swarm_trial.json --replay
+python -m bd_benchmark records/swarm_trial.json --replay
 python -m unittest discover
 ```
 
@@ -54,4 +54,4 @@ v0.7은 13개, v0.8은 15개 방향을 보존했다. v0.8에서 신규 탐색 7�
 
 별도 문헌 점검에서 [Precision Gating](https://arxiv.org/abs/2002.07136)의 동적 정밀도 선택과 [Runtime-Certified Bounded-Error Quantized Attention](https://arxiv.org/abs/2605.20868)의 실행 중 오차 상한을 확인했다. Q04B의 차별성은 관절 명령의 반올림 구간을 이용한 판단에 한정해 검토해야 한다. 선행연구 전체를 배제하지 못했다.
 
-원본은 [swarm_trial.json](swarm_trial.json)에 있다. rows는 60개 제안·코드·실험 요약·심사 원문, new와 old는 계보, overlap은 과거 기록과의 중복 판정이다. 재생은 저장된 심사로 수치와 선발을 검산한다. 모델 호출이나 비동기 완료 순서는 재현 대상에 포함하지 않는다.
+원본은 [records/swarm_trial.json](../records/swarm_trial.json)에 있다. rows는 60개 제안·코드·실험 요약·심사 원문, new와 old는 계보, overlap은 과거 기록과의 중복 판정이다. 재생은 저장된 심사로 수치와 선발을 검산한다. 모델 호출이나 비동기 완료 순서는 재현 대상에 포함하지 않는다.

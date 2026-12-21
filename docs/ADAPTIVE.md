@@ -7,8 +7,8 @@ Linux에서 Python 3.10 이상, libseccomp, 설치된 ARIS 원본이 필요하�
 ```bash
 python -m pip install .
 braindance aris install
-python -c 'import json,pathlib; c=json.load(open("depth_trial.json"))["config"]; pathlib.Path("task.txt").write_text(c["task"]); pathlib.Path("papers.json").write_text(json.dumps(c["papers"]))'
-braindance adaptive --run runs/vla --topic vla --rounds 10 --task task.txt --papers papers.json --history depth_trial.json
+python -c 'import json,pathlib; c=json.load(open("records/depth_trial.json"))["config"]; pathlib.Path("task.txt").write_text(c["task"]); pathlib.Path("papers.json").write_text(json.dumps(c["papers"]))'
+braindance adaptive --run runs/vla --topic vla --rounds 10 --task task.txt --papers papers.json --history records/depth_trial.json
 braindance adaptive --run runs/audio --topic audio --rounds 10
 ```
 
@@ -61,4 +61,4 @@ braindance adaptive --run runs/audio --topic audio --rounds 10
 
 오디오의 전반 5세대와 후반 5세대 평균 N은 35.20에서 36.85, F는 48.85에서 47.10으로 바뀌었다. VLA는 N 40.05에서 44.55, F 67.90에서 66.30이었다. 새 주제에서도 탐색과 실험은 동작했으나 높은 참신성으로 이어지지 않았다. 주제 성숙도가 원인인지는 분리되지 않는다. 오디오에서는 파이썬 임의 정밀도 정수에 의존하는 후보가 많았다. 모든 실행은 합성 CPU 마이크로벤치마크다. 실제 QNN 지연, 로봇 성공률, 실시간 DSP 배포는 확인하지 않았다.
 
-[실험 자료](adaptive_trial.json)에 신규 코드와 심사표, 수정본(corrected), 과거 후보의 재평가를 기록했다. 과거 원문은 [depth_trial.json](depth_trial.json)에서 arm, line, generation으로 연결한다. `python -m unittest test_adaptive`로 선발과 집계를 확인할 수 있다.
+[실험 자료](../records/adaptive_trial.json)에 신규 코드와 심사표, 수정본(corrected), 과거 후보의 재평가를 기록했다. 과거 원문은 [records/depth_trial.json](../records/depth_trial.json)에서 arm, line, generation으로 연결한다. `python -m unittest tests.test_adaptive`로 선발과 집계를 확인할 수 있다.

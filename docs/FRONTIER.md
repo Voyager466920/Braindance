@@ -17,14 +17,14 @@ Python 3.10 이상, Linux, libseccomp를 사용한다. 일반 CLI 실행은 작�
 ```bash
 python -m pip install .
 braindance aris install
-python -c 'import json,pathlib; c=json.load(open("adaptive_trial.json"))["vla"]["config"]; pathlib.Path("task.txt").write_text(c["task"]); pathlib.Path("papers.json").write_text(json.dumps(c["papers"]))'
+python -c 'import json,pathlib; c=json.load(open("records/adaptive_trial.json"))["vla"]["config"]; pathlib.Path("task.txt").write_text(c["task"]); pathlib.Path("papers.json").write_text(json.dumps(c["papers"]))'
 for arm in aris frontier; do
   braindance frontier --topic vla --task task.txt --papers papers.json --arm "$arm" --run "vla-$arm"
 done
 for arm in aris adaptive frontier; do
   braindance frontier --topic sensor --arm "$arm" --run "sensor-$arm"
 done
-braindance frontier --topic vla --run vla-judge --aris vla-aris/results.json --adaptive adaptive_trial.json --frontier vla-frontier/results.json
+braindance frontier --topic vla --run vla-judge --aris vla-aris/results.json --adaptive records/adaptive_trial.json --frontier vla-frontier/results.json
 braindance frontier --topic sensor --run sensor-judge --aris sensor-aris/results.json --adaptive sensor-adaptive/results.json --frontier sensor-frontier/results.json
 python -m bd_frontier vla-judge/key.json vla vla-shift
 python -m bd_frontier sensor-judge/key.json sensor sensor-shift
@@ -63,4 +63,4 @@ NPU VLA의 두 계보는 정수 가중 관절 명령과 영상 보간·패치 �
 - 교차 후보 9개 중 VLA 영상 8세대(R032)만 선발됐다. 열 단위로 보간값을 공유해 16채널에 동시 누산하는 코드의 원래 OFF 경로는 경계 병합까지 바꿨다. 병합을 양쪽 모두 없앤 사후 실험에서 OFF/ON은 별도 시험 1.0394배, 추가 입력 1.1182배였다. 수정 전 1.0922배를 단독 효과로 인정하지 않았다. 수정 코드는 posthoc에 남겼다. 활성값 재사용 자체는 [Eyeriss](https://research.nvidia.com/publication/2016-06_eyeriss-spatial-architecture-energy-efficient-dataflow-convolutional-neural) 등 선행 사례와 구분해야 한다.
 - 실제 HTP, MCU, 로봇 성공률은 측정하지 않았다. 테스트용 센서 입력도 실제 기계에서 채집한 파형이 아니다.
 
-[비교 기록](frontier_trial.json)은 두 심사의 원문, 제안 코드, 질문과 변환 함수, 공통 측정과 탈락 형제를 담는다. 모델 호출 없이 새 경로에서 추가 입력을 재검사하려면 `python -m bd_frontier frontier_trial.json vla replay-vla` 또는 `python -m bd_frontier frontier_trial.json sensor replay-sensor`를 실행한다. 새 측정 시간은 달라질 수 있다.
+[비교 기록](../records/frontier_trial.json)은 두 심사의 원문, 제안 코드, 질문과 변환 함수, 공통 측정과 탈락 형제를 담는다. 모델 호출 없이 새 경로에서 추가 입력을 재검사하려면 `python -m bd_frontier records/frontier_trial.json vla replay-vla` 또는 `python -m bd_frontier records/frontier_trial.json sensor replay-sensor`를 실행한다. 새 측정 시간은 달라질 수 있다.
