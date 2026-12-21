@@ -86,7 +86,7 @@ def rank(t, new):
 
 
 def round_step(a, cfg, ref, i, g, rows, version, provider=None):
-    strict = version == "v0.17"
+    strict = version in ("v0.17", "v0.18")
     new = strict or version == "v0.16"
     if strict:
         from . import rigorous

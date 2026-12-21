@@ -161,18 +161,18 @@ def balance(t):
     )
 
 
-def lineage(a, cfg, ref, i, provider):
+def lineage(a, cfg, ref, i, provider,version="v0.17"):
     args = argparse.Namespace(**vars(a))
-    args.run = a.run / "v0.17"
+    args.run = a.run / version
     rows = []
     records = []
     for g in range(1, a.rounds + 1):
-        row = s.round_step(args, cfg, ref, i, g, rows, "v0.17", provider)
+        row = s.round_step(args, cfg, ref, i, g, rows, version, provider)
         rows.append(row)
         records.extend(
             dict(
                 line=i,
-                version="v0.17",
+                version=version,
                 diagnostic=t["role"] == row["diagnostic"],
                 provisional=t["role"] == row["pick"],
                 **t,
@@ -221,9 +221,9 @@ def frozen(path, cfg):
     return out
 
 
-def blind_set(records):
+def blind_set(records,seed=152873):
     group = [t for t in records if t["diagnostic"]]
-    random.Random(152873).shuffle(group)
+    random.Random(seed).shuffle(group)
     items = {
         str(i): {
             k: t["proposal"][k]
@@ -255,9 +255,9 @@ def validate(t):
     return t
 
 
-def review(a, cfg, records):
-    group, items = blind_set(records)
-    save(a.run / "masked.json", items)
+def review(a, cfg, records,seed=152873,key="blind"):
+    group, items = blind_set(records,seed)
+    save(a.run / ("masked.json" if key=="blind" else key+"-masked.json"), items)
     pending = False
     for offset in range(0, len(group), 5):
         chunk = dict(list(items.items())[offset : offset + 5])
@@ -274,7 +274,7 @@ def review(a, cfg, records):
             )
         )
         try:
-            sheet = ask(a.run, f"blind{offset}", "judge", query, a.exchange)
+            sheet = ask(a.run, f"{key}{offset}", "judge", query, a.exchange)
         except SystemExit as exc:
             if exc.code != 2:
                 raise
@@ -282,7 +282,7 @@ def review(a, cfg, records):
             continue
         c.check_sheet(sheet, chunk, cfg["policy"])
         for tag, r in sheet.items():
-            group[int(tag)]["blind"] = r
+            group[int(tag)][key] = r
     if pending:
         raise SystemExit(2)
 
