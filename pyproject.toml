@@ -12,8 +12,15 @@ lab = ["numpy>=1.24"]
 [project.scripts]
 braindance = "braindance:main"
 [tool.setuptools]
-package-dir = {"" = "src"}
-packages = ["braindance_research"]
+package-dir = {"" = "src/compat", braindance_research = "src/braindance_research"}
+packages = [
+  "braindance_research",
+  "braindance_research.agents",
+  "braindance_research.integrations",
+  "braindance_research.search",
+  "braindance_research.experiments",
+  "braindance_research.common",
+]
 py-modules = [
   "braindance",
   "bd_skills",
