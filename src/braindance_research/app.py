@@ -11,7 +11,7 @@ from pathlib import Path
 
 from braindance_research.common.bd_runtime import Budget, Session
 from braindance_research.common.storage import digest, save
-from braindance_research.integrations.bd_papers import collect
+from braindance_research.integrations.bd_papers import ARXIV_ID, collect
 
 SEED = {
     "landscape": "Include terms from systems and ML.",
@@ -43,10 +43,16 @@ def edit(parent, patch):
 def queries(items):
     require(isinstance(items, list) and items, "Missing search queries")
     require(
-        all(isinstance(x, str) and 0 < len(x.strip()) <= 180 for x in items),
+        all(isinstance(x, str) and x.strip() for x in items),
         "Bad search term",
     )
-    return items
+    result = []
+    for item in items:
+        text = " ".join(item.split())
+        if len(text) > 180:
+            text = text[:181].rsplit(" ", 1)[0][:180]
+        result.append(text)
+    return result
 
 
 def ground(items, papers):
@@ -67,6 +73,31 @@ def gate(n, papers):
     if len(rows) != len(n["comparisons"]) or len({r["id"] for r in rows}) < 2:
         status = "unknown"
     return dict(status=status, comparisons=rows, risks=n["risks"])
+
+
+def check_coverage(n, papers, anchors, retrieval):
+    reasons = []
+    if retrieval is not None:
+        n["retrieval"] = retrieval
+        if len(retrieval["sources"]) < 2:
+            reasons.append("Only one or no search provider returned abstracts")
+        if retrieval["failed"]:
+            reasons.append("Some queries could not be checked")
+    compared = {r["id"] for r in n["comparisons"]}
+    for anchor in anchors:
+        matches = set()
+        for paper in papers:
+            paper_id = paper["url"].partition("arxiv.org/abs/")[2]
+            if paper_id == anchor or ("v" not in anchor and paper_id.split("v")[0] == anchor):
+                matches.add(paper["id"])
+        if not matches:
+            reasons.append("Missing required paper " + anchor)
+        elif not matches.intersection(compared):
+            reasons.append("No grounded comparison to " + anchor)
+    if reasons:
+        n["coverage_warnings"] = reasons
+        if n["status"] != "overlap":
+            n["status"] = "unknown"
 
 
 def score(j, n, v):
@@ -106,7 +137,8 @@ def propose(session, policy, brief, history, code, logs, survey_only=False):
             return rank_for_research(brief["agent"], brief["topic"], docs)
         return docs
 
-    q = queries(ask("landscape")["queries"])[:3]
+    anchors = brief.get("anchors", [])
+    q = anchors + queries(ask("landscape")["queries"])[:3]
     initial = search(q)
     require(initial, "No abstracts retrieved. Check providers and resume.")
     deep = ask("deep-research", papers=initial)
@@ -123,7 +155,14 @@ def propose(session, policy, brief, history, code, logs, survey_only=False):
     counter = ask("countersearch", proposal=idea)
     q += queries([idea["query"], counter["query"]])
     papers = search(q)
-    n = gate(ask("novelty", proposal=idea, papers=papers), papers)
+    extra = {}
+    if anchors:
+        extra["instruction"] = (
+            "Include each required arXiv paper in comparisons with a verbatim "
+            "abstract quote. If a required paper is absent, report unknown."
+        )
+    n = gate(ask("novelty", proposal=idea, papers=papers, **extra), papers)
+    check_coverage(n, papers, anchors, session.s.get("retrieval"))
     plan = ask("plan", proposal=idea, novelty=n, code=code)
     original = plan
     critique = None
@@ -388,6 +427,10 @@ def main():
     )
     ap.add_argument("--idea", default="")
     ap.add_argument(
+        "--anchor", action="append", default=[], metavar="ARXIV_ID",
+        help="Require a grounded comparison with this arXiv paper (repeatable)",
+    )
+    ap.add_argument(
         "--run", help="Persistent run name (default: command plus topic hash)"
     )
     ap.add_argument("--code", nargs="+", default=[])
@@ -399,6 +442,8 @@ def main():
     ap.add_argument("--width", type=int, default=2)
     ap.add_argument("--seed", type=int, default=17)
     a = ap.parse_args()
+    if any(not ARXIV_ID.fullmatch(x) for x in a.anchor):
+        ap.error("--anchor expects an arXiv ID such as 2605.12160")
     if not a.run:
         a.run = command + "-" + digest(a.topic)[:8]
     require(
@@ -423,6 +468,8 @@ def main():
     session = Session(root, a.calls, a.hours)
     files, logs = numbered(a.code), numbered(a.logs)
     brief = dict(topic=a.topic, fixed_idea=a.idea)
+    if a.anchor:
+        brief["anchors"] = list(dict.fromkeys(a.anchor))
     if a.agent:
         from braindance_research.agents.bd_dgm import check
 
