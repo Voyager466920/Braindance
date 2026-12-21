@@ -1,5 +1,7 @@
 # Braindance
 
+**v0.18** · [Premover 두 계보의 재실험과 재검증 호출 제거 결과](REPLICATION.md)
+
 **v0.17** · [필수 특성 선발, 적대적 검증과 Premover 4개 방식 비교](STRICT.md)
 
 **v0.16** · [연구 대상의 고유 특성 검증과 3개 방식 비교](TRAITS.md)
@@ -41,6 +43,7 @@ braindance skills
 | 세 연구자의 독립 전략 진화 | `braindance council` | [v0.15 실험](COUNCIL.md) |
 | 주제별 특성 발견과 제거 실험 | `braindance explore --traits` | [특성 검증](TRAITS.md) |
 | Premover 필수 조건과 대조 실험 | `braindance specialize` | [4개 방식 비교](STRICT.md) |
+| Premover 재실험과 독립 심사 2회 | `braindance replicate` | [재실험 보고서](REPLICATION.md) |
 
 ## 저장소 구조
 

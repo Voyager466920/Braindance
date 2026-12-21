@@ -326,6 +326,7 @@ MODULES["evolve"] = "braindance_research.cli"
 MODULES["explore"] = "braindance_research.explore"
 MODULES["council"] = "braindance_research.council"
 MODULES["specialize"] = "braindance_research.specialize"
+MODULES["replicate"] = "braindance_research.replicate"
 
 
 def main():
