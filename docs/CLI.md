@@ -47,7 +47,7 @@ cat runs/night/morning.md
 3. Codex가 반박하고 Claude가 실험을 수정한다. 검증 단계와 별도로 매 후보마다 새 임시 디렉터리에서 codex exec --ephemeral을 실행한다. 심판에게 이전 점수, 수정 과정, 계보와 에이전트 이름을 전달하지 않는다. 심판은 평가 모델과 같은 계열일 수 있다. CLAUDE_MODEL, CODEX_MODEL, JUDGE_MODEL로 선택할 수 있다.
 4. 근거, 반증 가능성, 실행 가능성을 각각 0–4점으로 평가한다. 상한은 overlap 3, unknown 4, partial 9, plausible 12점이다. 막힌 실험과 반증된 가설은 3점 이하이다. 점수는 제안서 선별용이며 논문 신규성이나 장치 성능을 입증하지 않는다.
 5. 세대 너비 --width 기본값은 2다. 이전 세대 전체에서 (0.12 + (점수/12)²)/(1+자식 수)에 비례해 부모를 선택한다. 저득점 계보도 보존한다. Claude는 부모의 약점에 따라 문헌 탐색, 발상, 실험, 수정, 변이 지침 또는 반박 단계 사용 여부 중 하나를 바꾼다. 평가기와 코드 실행 권한은 고정한다. 원본 DGM의 자유로운 소스 코드 재작성 범위보다 좁다.
-6. runs/<name>/state.json은 모델 호출 기록, 출처 캐시, 미완료 단계, 후보와 조상 관계를 보존한다. champion.json은 최고점 절차이며 morning.md에 모든 후보와 외부 조회 오류를 표시한다. 동일 작업에서 후보 상한을 늘리면 계보 탐색이 계속된다. 점수 상승만으로 다른 연구 문제에서의 개선을 주장할 수 없다.
+6. runs/<name>/state.json은 모델 호출 기록, 출처 캐시, 미완료 단계, 후보와 조상 관계를 보존한다. champion.json에는 문헌 판정이 끝난 후보 중 최고점 절차를 저장하며 morning.md에 모든 후보와 외부 조회 오류를 표시한다. 동일 작업에서 후보 상한을 늘리면 계보 탐색이 계속된다. 점수 상승만으로 다른 연구 문제에서의 개선을 주장할 수 없다.
 
 ## 외부 세션과 검증
 
@@ -74,3 +74,10 @@ braindance novelty-check "Reduce VLA action steps during instruction delivery" -
 arXiv 검색 결과가 비었을 때 긴 검색어의 앞 세 단어로 한 번 더 검색한다. 429 응답은 해당 서비스 전체에 Retry-After를 적용하고, 지시가 없으면 5분간 재요청을 멈춘다. 저장된 검색 결과는 계속 사용한다. Semantic Scholar 키는 선택 사항이며 환경 변수 S2_API_KEY로 전달한다.
 
 검색 서비스가 한 곳만 초록을 반환하거나, 일부 요청이 실패하거나, 지정한 논문과의 직접 비교가 빠지면 긍정적 참신성 판정을 unknown으로 보류한다. 이미 확인된 중복(overlap)은 유지한다. morning.md의 novelty 항목에서 retrieval과 coverage_warnings를 확인할 수 있다. 이 확인은 문헌 검색을 사용하는 discover, overnight, novelty-check 등의 공통 제안 절차에 적용한다. deep-research는 문헌 조사까지만 수행한다.
+
+
+### 문헌 검증 보류와 재개
+
+`unknown` 후보의 아이디어, 반박, 실험 계획과 심사 결과는 state.json과 morning.md에 남는다. 부모 추첨과 champion.json 저장에서는 제외한다. 문헌 판정이 끝난 후보가 하나도 없으면 `phase`는 `exploration`이고 기존 champion.json도 제거한다. 이때 남은 후보는 부모 없이 초기 정책으로 탐색한다. 여기서 문헌 판정 완료는 overlap, partial, plausible을 뜻하며 실험 성공을 의미하지 않는다.
+
+`braindance status`로 보류 중인 후보 ID를 확인한다. 검색 제한이 풀린 뒤 같은 입력과 같은 `--run`으로 다시 실행하면 후보 상한에 도달했어도 보류된 문헌 검증을 먼저 재시도한다. 필요하면 누적 호출 한도 `--calls`를 높인다. 정상 응답은 캐시를 재사용하고 실패하거나 비어 있던 검색을 다시 시도한다. 기존 반박과 계획을 보존하고 문헌 판정을 갱신한다. 심사에 전달할 자료가 바뀐 경우에만 외부 심사를 다시 요청한다. 변경 전 판정과 근거는 후보의 `review_history`에 보관한다. 검증된 후보가 생기면 `phase`가 `evolution`으로 바뀌고 이후 세대의 부모 선발을 재개한다.
