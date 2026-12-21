@@ -1,3 +1,4 @@
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -9,6 +10,20 @@ import bd_dgm as d
 
 @unittest.skipUnless(sys.platform.startswith("linux"), "Linux worker required")
 class TestDGM(unittest.TestCase):
+    def test_cli_preserves_first_option(self):
+        cli = Path(__file__).resolve().parents[1] / "src" / "braindance.py"
+        with tempfile.TemporaryDirectory() as work:
+            result = subprocess.run(
+                [sys.executable, str(cli), "dgm", "--run", "lab",
+                 "--generations", "1", "--width", "1"],
+                cwd=work,
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((Path(work) / "runs" / "lab" / "champion.json").is_file())
+
     def test_lineage(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -46,8 +61,6 @@ class TestDGM(unittest.TestCase):
 
     def test_seccomp(self):
         # Exercise the OS filter independently of source validation.
-        import subprocess
-
         for statement in ["open('/dev/null')", "socket.socket()"]:
             probe = "import socket,bd_isolate;bd_isolate.restrict();" + statement
             result = subprocess.run(
