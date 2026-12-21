@@ -30,7 +30,7 @@ cat runs/night/morning.md
 | 명령 | 동작 |
 |---|---|
 | braindance /idea-discovery "topic" | 두 대안 탐색 후 한 후보에 집중 |
-| braindance deep-research "topic" | arXiv와 Semantic Scholar에서 두 차례 검색하고 초록 근거 지도 생성 |
+| braindance deep-research "topic" | arXiv와 Semantic Scholar로 두 차례 검색하고 필요하면 Claude WebSearch로 보완하고 초록 근거 지도 생성 |
 | braindance novelty-check "claim" | 주장을 고정하고 Claude와 Codex가 다른 검색어로 유사 연구 확인 |
 | braindance adversarial-review "claim" | 같은 고정 주장 절차에서 가장 강한 기각 논리와 수정안 확인 |
 | braindance idea-validation "claim" --logs pilot.txt | 고정 주장 절차에 실험 기록 제공 |
@@ -73,7 +73,11 @@ braindance novelty-check "Reduce VLA action steps during instruction delivery" -
 
 arXiv 검색 결과가 비었을 때 긴 검색어의 앞 세 단어로 한 번 더 검색한다. 429 응답은 해당 서비스 전체에 Retry-After를 적용하고, 지시가 없으면 5분간 재요청을 멈춘다. 저장된 검색 결과는 계속 사용한다. Semantic Scholar 키는 선택 사항이며 환경 변수 S2_API_KEY로 전달한다.
 
-검색 서비스가 한 곳만 초록을 반환하거나, 일부 요청이 실패하거나, 지정한 논문과의 직접 비교가 빠지면 긍정적 참신성 판정을 unknown으로 보류한다. 이미 확인된 중복(overlap)은 유지한다. morning.md의 novelty 항목에서 retrieval과 coverage_warnings를 확인할 수 있다. 이 확인은 문헌 검색을 사용하는 discover, overnight, novelty-check 등의 공통 제안 절차에 적용한다. deep-research는 문헌 조사까지만 수행한다.
+키워드별로 두 서비스 중 한 곳이라도 초록을 제공하지 못하면 Claude CLI의 WebSearch를 별도 세션에서 호출한다. 검색어가 Claude와 웹 검색 서비스에 전달된다. Claude 로그인과 WebSearch 사용 권한이 필요하며 별도 Semantic Scholar 키는 필요 없다. 검색 한 번은 누적 `--calls` 한 번으로 계산하며 Claude 사용량에 포함된다. `BD_WEBSEARCH=0`으로 끌 수 있다. 직접 ID 조회, BD_EXCHANGE 모드에서는 호출하지 않는다.
+
+웹 검색에서 받은 제목·URL·연도 중 실제 도구 결과에 등장한 arXiv ID만 최대 3개 조회한다. ID와 제목이 일치해야 하며 초록과 날짜는 arXiv에서 가져온다. arXiv 키워드 검색과 웹 검색은 서로 다른 발견 경로로 세지만 초록 출처는 모두 arXiv다. 같은 제목은 한 편으로 센다. 두 경로로 보완된 검색어의 장애는 retrieval.recovered에 기록한다.
+
+초록을 확보한 검색 경로가 두 개 미만이거나, 복구하지 못한 요청 실패가 있거나, 지정한 논문과의 직접 비교가 빠지면 긍정적 참신성 판정을 unknown으로 보류한다. 이미 확인된 중복(overlap)은 유지한다. morning.md의 novelty 항목에서 retrieval과 coverage_warnings를 확인할 수 있다. 이 확인은 문헌 검색을 사용하는 discover, overnight, novelty-check 등의 공통 제안 절차에 적용한다. deep-research는 문헌 조사까지만 수행한다.
 
 
 ### 문헌 검증 보류와 재개
