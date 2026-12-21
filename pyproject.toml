@@ -12,6 +12,7 @@ lab = ["numpy>=1.24"]
 [project.scripts]
 braindance = "braindance:main"
 [tool.setuptools]
+package-dir = {"" = "src"}
 packages = ["braindance_research"]
 py-modules = [
   "braindance",
