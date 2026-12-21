@@ -122,7 +122,10 @@ def inspect_code(session, topic, files):
 
 
 def search(session, brief, q):
-    docs = collect(q, session.s, session.checkpoint, session.remaining)
+    docs = collect(
+        q, session.s, session.checkpoint, session.remaining,
+        web_limit=getattr(session, "web_limit", None),
+    )
     if docs and "agent" in brief:
         from braindance_research.agents.bd_dgm import rank_for_research
 
@@ -543,6 +546,8 @@ def main():
     lock = (root / ".lock").open("w")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     session = Session(root, a.calls, a.hours)
+    if not os.getenv("BD_EXCHANGE") and os.getenv("BD_WEBSEARCH", "1") != "0":
+        session.web_limit = session.limit
     files, logs = numbered(a.code), numbered(a.logs)
     brief = dict(topic=a.topic, fixed_idea=a.idea)
     if a.anchor:
