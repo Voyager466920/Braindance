@@ -57,4 +57,8 @@ cat runs/night/morning.md
 python -m unittest -v
 ```
 
-테스트는 네트워크와 모델을 모의 처리한다. DGM 작업자 테스트는 Linux와 libseccomp가 필요하다. 실험 사례는 [파일럿](PILOT.md)를 참조한다. 스킬은 src/bd_skills.py에 직접 편집 가능한 Markdown 문자열로 포함되어 있다. ARIS의 research-lit, idea-creator, novelty-check, kill-argument, research-review, experiment-audit, experiment-plan, meta-optimize에서 설계 원칙을 참고해 새로 작성했다.
+테스트는 네트워크와 모델을 모의 처리한다. DGM 작업자 테스트는 Linux와 libseccomp가 필요하다. 실험 사례는 [파일럿](PILOT.md)를 참조한다. 스킬은 src/braindance_research/integrations/bd_skills.py에 직접 편집 가능한 Markdown 문자열로 포함되어 있다. ARIS의 research-lit, idea-creator, novelty-check, kill-argument, research-review, experiment-audit, experiment-plan, meta-optimize에서 설계 원칙을 참고해 새로 작성했다.
+
+### 소스 트리에서 실행하기
+
+일반 설치와 편집 가능 설치에서는 기존 명령과 모듈 이름을 그대로 쓴다. 설치 없이 저장소 루트에서 직접 실행할 때는 `python src/braindance.py --help`를 사용한다. 기존 `bd_*` 모듈까지 직접 가져오려면 Linux와 macOS에서 `export PYTHONPATH="$PWD/src:$PWD/src/compat${PYTHONPATH:+:$PYTHONPATH}"`를 먼저 실행한다.
