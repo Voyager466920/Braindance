@@ -338,7 +338,7 @@ def main():
         type=Path,
         help="Optional JSON array of research topics. Runs a full CLI pipeline per topic and agent.",
     )
-    a = p.parse_args(sys.argv[2:])
+    a = p.parse_args()
     topics = json.loads(a.topics.read_text()) if a.topics else []
     if a.topics and (
         not isinstance(topics, list)
