@@ -62,3 +62,15 @@ python -m unittest -v
 ### 소스 트리에서 실행하기
 
 일반 설치와 편집 가능 설치에서는 기존 명령과 모듈 이름을 그대로 쓴다. 설치 없이 저장소 루트에서 직접 실행할 때는 `python src/braindance.py --help`를 사용한다. 기존 `bd_*` 모듈까지 직접 가져오려면 Linux와 macOS에서 `export PYTHONPATH="$PWD/src:$PWD/src/compat${PYTHONPATH:+:$PYTHONPATH}"`를 먼저 실행한다.
+
+### 핵심 논문 지정과 문헌 검색 장애
+
+```bash
+braindance novelty-check "Reduce VLA action steps during instruction delivery" --anchor 2605.12160
+```
+
+`--anchor`는 필수 비교 논문의 arXiv ID다. 여러 번 지정할 수 있고, 특정 버전이 필요하면 `2605.12160v2`처럼 입력한다. 키워드 검색 전에 arXiv ID로 논문을 조회한다. 모델이 생성한 검색어는 공백을 정리한 뒤 최대 180자로 줄인다. 인용문은 기존과 같이 초록에 포함된 20~180자여야 한다.
+
+arXiv 검색 결과가 비었을 때 긴 검색어의 앞 세 단어로 한 번 더 검색한다. 429 응답은 해당 서비스 전체에 Retry-After를 적용하고, 지시가 없으면 5분간 재요청을 멈춘다. 저장된 검색 결과는 계속 사용한다. Semantic Scholar 키는 선택 사항이며 환경 변수 S2_API_KEY로 전달한다.
+
+검색 서비스가 한 곳만 초록을 반환하거나, 일부 요청이 실패하거나, 지정한 논문과의 직접 비교가 빠지면 긍정적 참신성 판정을 unknown으로 보류한다. 이미 확인된 중복(overlap)은 유지한다. morning.md의 novelty 항목에서 retrieval과 coverage_warnings를 확인할 수 있다. 이 확인은 문헌 검색을 사용하는 discover, overnight, novelty-check 등의 공통 제안 절차에 적용한다. deep-research는 문헌 조사까지만 수행한다.
