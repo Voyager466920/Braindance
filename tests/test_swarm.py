@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import bd_benchmark as bench
 import bd_swarm as sw
+from tests import RECORDS
 
 
 def result(plan, *, both=True):
@@ -155,7 +156,7 @@ class Teams(unittest.TestCase):
         self.assertEqual(str(paths[0][-1]), "aris/20.json")
 
     def test_memory(self):
-        here = Path(__file__).parent
+        here = RECORDS
         pool = sw.prior_runs([here / "open_trial.json", here / "qd_trial.json"])
         self.assertEqual(len(pool), 29)
         with (

@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import bd_aris as aris
 import bd_dual as dual
+from tests import RECORDS
 
 
 class DualTests(unittest.TestCase):
@@ -59,7 +60,7 @@ class DualTests(unittest.TestCase):
 
     @unittest.skipUnless(aris.home().is_dir(), "Run braindance aris install first")
     def test_pilot_replay(self):
-        data = json.loads(Path(__file__).with_name("trial.json").read_text())
+        data = json.loads((RECORDS / "trial.json").read_text())
         with (
             tempfile.TemporaryDirectory() as td,
             patch.object(dual, "invoke", side_effect=AssertionError),

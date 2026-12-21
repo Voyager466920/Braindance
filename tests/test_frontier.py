@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import bd_frontier as f
+from tests import RECORDS
 
 
 class FrontierTests(unittest.TestCase):
@@ -142,7 +143,7 @@ class FrontierTests(unittest.TestCase):
         import json
         from statistics import mean
 
-        stored = json.loads(Path(__file__).with_name("frontier_trial.json").read_text())
+        stored = json.loads((RECORDS / "frontier_trial.json").read_text())
         for topic, table in stored.items():
             self.assertEqual(topic, table["topic"])
             self.assertEqual(len(table["rows"]), 60)

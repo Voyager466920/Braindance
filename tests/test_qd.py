@@ -7,8 +7,9 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import bd_qd as qd
+from tests import RECORDS
 
-HERE = Path(__file__).parent
+HERE = RECORDS
 
 
 def row(uid, fitness, origin=None, qualified=False):

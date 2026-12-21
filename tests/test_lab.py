@@ -3,6 +3,7 @@ import unittest
 
 import bd_lab
 import bd_vla
+from tests import RECORDS
 
 
 class LabTests(unittest.TestCase):
@@ -63,7 +64,7 @@ class LabTests(unittest.TestCase):
 
         if not bd_aris.home().is_dir():
             self.skipTest("Install ARIS")
-        data = bd_lab.read(Path(__file__).with_name("experiment.json"))
+        data = bd_lab.read((RECORDS / "experiment.json"))
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "task").write_text(data["task"])

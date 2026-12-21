@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from bd_adaptive import AUDIO, ROOTS, adverse, choose, stalled, switch_issue, trial
+from tests import RECORDS
 
 
 class AdaptiveTests(unittest.TestCase):
@@ -82,9 +83,7 @@ class AdaptiveTests(unittest.TestCase):
 
         from bd_adaptive import supported
 
-        archive = json.loads(
-            Path(__file__).with_name("adaptive_trial.json").read_text()
-        )
+        archive = json.loads((RECORDS / "adaptive_trial.json").read_text())
         for data in archive.values():
             candidates = [r for r in data["rows"] if "arm" not in r]
             selected = [r for r in candidates if r["selected"]]

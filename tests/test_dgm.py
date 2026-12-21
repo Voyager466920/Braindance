@@ -50,7 +50,11 @@ class TestDGM(unittest.TestCase):
 
         for statement in ["open('/dev/null')", "socket.socket()"]:
             probe = "import socket,bd_isolate;bd_isolate.restrict();" + statement
-            result = subprocess.run([sys.executable, "-c", probe], capture_output=True)
+            result = subprocess.run(
+                [sys.executable, "-c", probe],
+                cwd=Path(d.__file__).parent,
+                capture_output=True,
+            )
             import signal
 
             self.assertEqual(result.returncode, -signal.SIGSYS)

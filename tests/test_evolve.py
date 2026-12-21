@@ -123,8 +123,7 @@ class ArchivedComparison(unittest.TestCase):
         from statistics import mean
 
         from bd_dual import read
-        from pathlib import Path
-        RECORDS = Path(__file__).parent
+        from tests import RECORDS
 
         result = read(RECORDS / "evolve_trial.json")
         for method, summary in result["summary"].items():

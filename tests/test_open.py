@@ -7,6 +7,7 @@ from unittest.mock import patch
 import bd_aris
 import bd_match
 import bd_open as engine
+from tests import RECORDS
 
 
 class OpenTest(unittest.TestCase):
@@ -60,7 +61,7 @@ class OpenTest(unittest.TestCase):
 
     @unittest.skipUnless(bd_aris.home().exists(), "Install ARIS first")
     def test_replay(self):
-        record = engine.read(Path(__file__).with_name("open_trial.json"))
+        record = engine.read((RECORDS / "open_trial.json"))
         with (
             tempfile.TemporaryDirectory() as tmp,
             patch("bd_dual.invoke", side_effect=AssertionError),
@@ -128,8 +129,6 @@ if __name__ == "__main__":
 
     print(
         ablation(
-            engine.read(Path(__file__).with_name("open_trial.json"))["archive"][8][
-                "proposal"
-            ]["code"]
+            engine.read((RECORDS / "open_trial.json"))["archive"][8]["proposal"]["code"]
         )
     )
