@@ -1,5 +1,6 @@
 """Public retrieval only. No model-provided URL is opened."""
 
+import email.utils
 import json
 import os
 import re
@@ -17,13 +18,21 @@ def fetch(url, timeout, headers=None):
         return r.read(3000000)
 
 
+ARXIV_ID = re.compile(r"\d{4}\.\d{4,5}(?:v\d+)?", re.ASCII)
+
+
 def arxiv(q, timeout):
     terms = re.findall(r"[A-Za-z0-9]+", q)[:6]
     if not terms:
         raise ValueError("Need English keywords")
-    url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode(
-        {"search_query": " AND ".join("all:" + t for t in terms), "max_results": 5}
-    )
+    if ARXIV_ID.fullmatch(q):
+        params = {"id_list": q}
+    else:
+        params = {
+            "search_query": " AND ".join("all:" + t for t in terms),
+            "max_results": 5,
+        }
+    url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode(params)
     root = ET.fromstring(fetch(url, timeout))
     for e in root.findall("{*}entry"):
 
@@ -58,34 +67,83 @@ def scholar(q, timeout):
             )
 
 
-def collect(queries, state, checkpoint, remaining):
+def retry_delay(error):
+    value = (getattr(error, "headers", None) or {}).get("Retry-After", "")
+    try:
+        seconds = int(value)
+    except ValueError:
+        try:
+            seconds = email.utils.parsedate_to_datetime(value).timestamp() - time.time()
+        except (TypeError, ValueError, OverflowError):
+            return 300
+    return max(3, seconds)
+
+
+def retrieve(provider, q, state, checkpoint, remaining):
+    name = provider.__name__
+    key = name + " " + q
     cache = state["cache"]
-    found = {}
-    for q in dict.fromkeys(queries):
-        for provider in (arxiv, scholar):
-            key = provider.__name__ + " " + q
-            if key not in cache and state.get("cooldown", {}).get(key, 0) > time.time():
-                continue
-            if key not in cache:
-                for attempt in range(2):
-                    if provider == arxiv:
-                        time.sleep(max(0, state.get("arxiv_at", 0) + 3.1 - time.time()))
-                        state["arxiv_at"] = time.time()
-                    timeout = min(18, remaining())
-                    try:
-                        rows = list(provider(q, timeout))
-                        cache[key] = rows
-                        break
-                    except (OSError, ValueError, ET.ParseError, KeyError) as e:
-                        state["errors"].append([key, str(e)[:180]])
-                        state.setdefault("cooldown", {})[key] = time.time() + 300
-                        if getattr(e, "code", None) == 429:
-                            break
-                        if not attempt:
-                            time.sleep(2)
+    if key in cache:
+        return cache[key]
+    cooldown = state.setdefault("cooldown", {})
+    if max(cooldown.get(key, 0), cooldown.get(name, 0)) > time.time():
+        return []
+    for attempt in range(2):
+        interval = 3.1 if provider is arxiv else 1.1
+        wait = max(0, state.get(name + "_at", 0) + interval - time.time())
+        if wait:
+            time.sleep(min(wait, remaining()))
+        timeout = min(18, remaining())
+        state[name + "_at"] = time.time()
+        try:
+            rows = list(provider(q, timeout))
+        except (OSError, ValueError, ET.ParseError, KeyError) as error:
+            state["errors"].append([key, str(error)[:180]])
+            if getattr(error, "code", None) == 429:
+                cooldown[name] = time.time() + retry_delay(error)
                 checkpoint()
-            for p in cache.get(key, []):
+                return []
+            if not attempt:
+                time.sleep(min(2, remaining()))
+                continue
+            cooldown[key] = time.time() + 300
+            checkpoint()
+            return []
+        cache[key] = rows
+        cooldown.pop(key, None)
+        checkpoint()
+        return rows
+
+
+def collect(queries, state, checkpoint, remaining):
+    found = {}
+    sources = set()
+    failed = []
+    for q in dict.fromkeys(queries):
+        direct = ARXIV_ID.fullmatch(q)
+        providers = (arxiv,) if direct else (arxiv, scholar)
+        for provider in providers:
+            rows = retrieve(provider, q, state, checkpoint, remaining)
+            key = provider.__name__ + " " + q
+            if key not in state["cache"]:
+                failed.append(key)
+                continue
+            if provider is arxiv and not direct and not rows:
+                # A six-term conjunction can exclude a relevant title.
+                terms = re.findall(r"[A-Za-z0-9]+", q)
+                if len(terms) > 3:
+                    relaxed = " ".join(terms[:3])
+                    rows = retrieve(arxiv, relaxed, state, checkpoint, remaining)
+                    if "arxiv " + relaxed not in state["cache"]:
+                        failed.append("arxiv " + relaxed)
+            for p in rows:
                 norm = re.sub(r"\W", "", p["title"].lower())
                 if norm and p["abstract"]:
+                    if not direct:
+                        sources.add(provider.__name__)
                     found.setdefault(norm, dict(p, abstract=p["abstract"][:2200]))
+    state["retrieval"] = dict(
+        sources=sorted(sources), failed=failed, unique=len(found)
+    )
+    checkpoint()
     return [dict(p, id=f"P{i}") for i, p in enumerate(found.values(), 1)]
