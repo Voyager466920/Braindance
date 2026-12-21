@@ -121,6 +121,79 @@ def inspect_code(session, topic, files):
     return result
 
 
+def search(session, brief, q):
+    docs = collect(q, session.s, session.checkpoint, session.remaining)
+    if docs and "agent" in brief:
+        from braindance_research.agents.bd_dgm import rank_for_research
+
+        return rank_for_research(brief["agent"], brief["topic"], docs)
+    return docs
+
+
+def review_novelty(session, policy, brief, idea, papers):
+    anchors = brief.get("anchors", [])
+    extra = {}
+    if anchors:
+        extra["instruction"] = (
+            "Include each required arXiv paper in comparisons with a verbatim "
+            "abstract quote. If a required paper is absent, report unknown."
+        )
+    context = dict(
+        brief={k: v for k, v in brief.items() if k != "agent"},
+        proposal=idea, papers=papers, **extra,
+    )
+    n = gate(session.ask("novelty", context, policy.get("novelty", "")), papers)
+    check_coverage(n, papers, anchors, session.s.get("retrieval"))
+    return n
+
+
+def judge_packet(brief, idea, plan, papers, n, code, logs):
+    # No archive, mutation, draft, previous ratings or critic conversation.
+    evidence = [p for p in papers if p["id"] in {r["id"] for r in n["comparisons"]}]
+    return dict(
+        topic=brief["topic"],
+        claim=idea["claim"],
+        mechanism=idea["mechanism"],
+        falsifier=idea["falsifier"],
+        plan=plan,
+        abstracts=evidence,
+        comparisons=n["comparisons"],
+        pilot_logs=logs,
+        code_findings=code,
+    )
+
+
+def literature_checked(node):
+    return node["novelty"]["status"] in {"overlap", "partial", "plausible"}
+
+
+def recheck(session, node, brief, code, logs):
+    """Revisit the same proposal without regenerating its plan or objections."""
+    state = session.s
+    for query in node["queries"]:
+        for provider in ("arxiv", "scholar"):
+            key = provider + " " + query
+            if state["cache"].get(key) == []:
+                del state["cache"][key]
+    papers = search(session, brief, node["queries"])
+    coverage = state.get("retrieval")
+    if not papers or (coverage and (coverage["failed"] or len(coverage["sources"]) < 2)):
+        return
+    n = review_novelty(session, node["policy"], brief, node["idea"], papers)
+    packet = judge_packet(brief, node["idea"], node["plan"], papers, n, code, logs)
+    packet_hash = digest(packet)
+    judge = node["judge"]
+    if packet_hash != node["packet_hash"]:
+        judge = session.ask("judge", packet)
+    update = dict(
+        papers=papers, novelty=n, packet_hash=packet_hash, judge=judge,
+        score=score(judge, n, node["validation"]),
+    )
+    if any(node[k] != v for k, v in update.items()):
+        node.setdefault("review_history", []).append({k: node[k] for k in update})
+        node.update(update)
+
+
 def propose(session, policy, brief, history, code, logs, survey_only=False):
     def ask(stage, **kw):
         return session.ask(
@@ -129,22 +202,14 @@ def propose(session, policy, brief, history, code, logs, survey_only=False):
             policy.get(stage, ""),
         )
 
-    def search(q):
-        docs = collect(q, session.s, session.checkpoint, session.remaining)
-        if docs and "agent" in brief:
-            from braindance_research.agents.bd_dgm import rank_for_research
-
-            return rank_for_research(brief["agent"], brief["topic"], docs)
-        return docs
-
     anchors = brief.get("anchors", [])
     q = anchors + queries(ask("landscape")["queries"])[:3]
-    initial = search(q)
+    initial = search(session, brief, q)
     require(initial, "No abstracts retrieved. Check providers and resume.")
     deep = ask("deep-research", papers=initial)
     deep["map"] = ground(deep["map"], initial)
     q += queries(deep["queries"])[:2]
-    expanded = search(q)
+    expanded = search(session, brief, q)
     if survey_only:
         synthesis = ask("deep-research", papers=expanded)
         synthesis["map"] = ground(synthesis["map"], expanded)
@@ -154,15 +219,8 @@ def propose(session, policy, brief, history, code, logs, survey_only=False):
         idea["claim"] = brief["fixed_idea"]
     counter = ask("countersearch", proposal=idea)
     q += queries([idea["query"], counter["query"]])
-    papers = search(q)
-    extra = {}
-    if anchors:
-        extra["instruction"] = (
-            "Include each required arXiv paper in comparisons with a verbatim "
-            "abstract quote. If a required paper is absent, report unknown."
-        )
-    n = gate(ask("novelty", proposal=idea, papers=papers, **extra), papers)
-    check_coverage(n, papers, anchors, session.s.get("retrieval"))
+    papers = search(session, brief, q)
+    n = review_novelty(session, policy, brief, idea, papers)
     plan = ask("plan", proposal=idea, novelty=n, code=code)
     original = plan
     critique = None
@@ -181,19 +239,7 @@ def propose(session, policy, brief, history, code, logs, survey_only=False):
     )
     if not logs and v["state"] in ("supported", "contradicted"):
         v["state"] = "untested"
-    # No archive, mutation, draft, previous ratings or critic conversation.
-    evidence = [p for p in papers if p["id"] in {r["id"] for r in n["comparisons"]}]
-    packet = dict(
-        topic=brief["topic"],
-        claim=idea["claim"],
-        mechanism=idea["mechanism"],
-        falsifier=idea["falsifier"],
-        plan=plan,
-        abstracts=evidence,
-        comparisons=n["comparisons"],
-        pilot_logs=logs,
-        code_findings=code,
-    )
+    packet = judge_packet(brief, idea, plan, papers, n, code, logs)
     j = session.ask("judge", packet)
     return dict(
         queries=q,
@@ -212,6 +258,9 @@ def propose(session, policy, brief, history, code, logs, survey_only=False):
 
 
 def select(nodes, rng):
+    nodes = [n for n in nodes if literature_checked(n)]
+    if not nodes:
+        return None
     counts = [sum(n["parent"] == p["id"] for n in nodes) for p in nodes]
     weights = [(0.12 + (p["score"] / 12) ** 2) / (1 + c) for p, c in zip(nodes, counts)]
     return rng.choices(nodes, weights)[0]
@@ -219,15 +268,28 @@ def select(nodes, rng):
 
 def evolve(session, brief, code, logs, total, width, seed):
     nodes = session.s["archive"]
+    session.s.setdefault("phase", "exploration")
+    # Resume literature checks even if the candidate budget was already filled.
+    report(session)
+    session.checkpoint()
+    for node in nodes:
+        if not literature_checked(node):
+            # Keep responses for interrupted proposal generation separate.
+            pending = session.s["pending"]
+            previous = set(pending)
+            recheck(session, node, brief, code, logs)
+            for key in set(pending) - previous:
+                del pending[key]
+            report(session)
+            session.checkpoint()
     while len(nodes) < total:
         i = len(nodes)
         generation = 0 if not i else 1 + (i - 1) // width
-        parent = None
         policy = SEED
         patch = None
-        if i:
-            pool = [n for n in nodes if n["generation"] < generation]
-            parent = select(pool, random.Random(seed + i))
+        pool = [n for n in nodes if n["generation"] < generation]
+        parent = select(pool, random.Random(seed + i))
+        if parent is not None:
             for attempt in range(3):
                 patch = session.ask(
                     "evolve",
@@ -263,8 +325,8 @@ def evolve(session, brief, code, logs, total, width, seed):
             )
         )
         session.s["pending"] = {}
-        session.checkpoint()
         report(session)
+        session.checkpoint()
 
 
 def report(session):
@@ -297,10 +359,22 @@ def report(session):
         )
     if s.get("code"):
         block("Code review", s["code"])
-    if nodes:
-        best = max(nodes, key=lambda n: n["score"])
-        save(session.root / "champion.json", best["policy"])
+    eligible = [node for node in nodes if literature_checked(node)]
+    pending = [node["id"] for node in nodes if not literature_checked(node)]
+    champion = session.root / "champion.json"
+    if nodes or s.get("phase"):
+        s["phase"] = "evolution" if eligible else "exploration"
+        s["pending_literature"] = pending
+        lines.append(f"Phase: {s['phase']} · literature checks pending: {pending}")
+        if pending:
+            lines.append("Resume the same run after provider cooldown to recheck these candidates.")
+    if eligible:
+        best = max(eligible, key=lambda n: n["score"])
+        save(champion, best["policy"])
         lines.append(f"Highest provisional score: #{best['id']} ({best['score']}/12)")
+    elif nodes or s.get("phase"):
+        champion.unlink(missing_ok=True)
+        lines.append("No literature-verified parent or champion yet.")
     for n in sorted(nodes, key=lambda n: -n["score"]):
         lines += [
             "",
@@ -396,7 +470,10 @@ def main():
         else:
             for path in sorted(Path("runs").glob("*/state.json")):
                 s = json.loads(path.read_text())
-                print(path.parent, len(s["archive"]), "candidates", s["calls"], "calls")
+                print(
+                    path.parent, len(s["archive"]), "candidates", s["calls"], "calls",
+                    s.get("phase", ""), "pending literature:", s.get("pending_literature", []),
+                )
         return
     if len(sys.argv) > 1 and sys.argv[1] in (
         "deep-research",
@@ -502,8 +579,8 @@ def main():
     except Budget as e:
         print("Checkpointed:", e)
     finally:
-        session.checkpoint()
         report(session)
+        session.checkpoint()
         print(root / "morning.md")
         lock.close()
 
