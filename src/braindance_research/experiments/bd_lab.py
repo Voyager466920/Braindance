@@ -7,13 +7,19 @@ import sys
 from pathlib import Path
 from statistics import median
 
-import bd_aris
-import bd_vla
-from bd_dgm import change, check, evaluate, rank_for_research, snapshot
-from bd_dual import LENSES, ask, encode, read
-from bd_runtime import digest, save
-from bd_seed import seed
-from bd_tasks import make
+from braindance_research.agents.bd_dgm import (
+    change,
+    check,
+    evaluate,
+    rank_for_research,
+    snapshot,
+)
+from braindance_research.agents.bd_seed import seed
+from braindance_research.agents.bd_tasks import make
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.experiments import bd_vla
+from braindance_research.integrations import bd_aris
+from braindance_research.search.bd_dual import LENSES, ask
 
 
 def p95(x):

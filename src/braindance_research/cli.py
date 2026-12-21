@@ -4,21 +4,22 @@ import argparse
 import fcntl
 from pathlib import Path
 
-import bd_aris
-from bd_depth import ROOTS, folder, founder
-from bd_dual import read
-from bd_runtime import digest, save
 
 from .engine import load_generation, step
 from .review import finish
+
+from braindance_research.common import options
+from braindance_research.common.storage import digest, read, save
+from braindance_research.integrations import bd_aris
+from braindance_research.search.bd_depth import ROOTS, folder, founder
 
 
 def main():
     p = argparse.ArgumentParser(prog="braindance evolve")
     for name in ("task", "papers", "run"):
         p.add_argument("--" + name, required=True, type=Path)
-    p.add_argument("--rounds", type=int, default=10)
-    p.add_argument("--exchange", action="store_true")
+    options.rounds(p)
+    options.exchange(p)
     a = p.parse_args()
     if a.rounds < 1:
         p.error("Positive rounds required")

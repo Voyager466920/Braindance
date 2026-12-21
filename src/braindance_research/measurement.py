@@ -4,8 +4,8 @@ import random
 import subprocess
 from statistics import median
 
-from bd_dgm import isolated
-from bd_seed import seed
+from braindance_research.agents.bd_dgm import isolated
+from braindance_research.agents.bd_seed import seed
 
 
 def seeds_for(split):

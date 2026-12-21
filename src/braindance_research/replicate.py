@@ -7,10 +7,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from statistics import mean
 
-import bd_aris
-from bd_dual import read
-from bd_runtime import digest,save
 from . import rigorous as r, council as c, specialize as s, scope
+
+from braindance_research.common import options
+from braindance_research.common.storage import digest, read, save
+from braindance_research.integrations import bd_aris
 
 VERSION="v0.18"
 SEEDS={"blind":811027,"independent":417029}
@@ -150,9 +151,9 @@ def run(a,provider=None):
 def main():
     p=argparse.ArgumentParser(prog="braindance replicate")
     for flag in ("task","papers","contract","baseline","run"):p.add_argument("--"+flag,type=Path,required=True)
-    p.add_argument("--rounds",type=int,default=10)
-    p.add_argument("--engine",choices=["local","claude"],default="local")
-    p.add_argument("--exchange",action="store_true")
+    options.rounds(p)
+    options.engine(p)
+    options.exchange(p)
     a=p.parse_args()
     if a.rounds<1:p.error("Positive rounds required")
     a.run.mkdir(exist_ok=True,parents=True)

@@ -7,14 +7,16 @@ from pathlib import Path
 from statistics import mean
 from subprocess import TimeoutExpired
 
-import bd_aris
-from bd_dgm import isolated, snapshot
-from bd_dual import ask, encode, read
-from bd_runtime import digest, save
-from bd_seed import seed
 
 from . import council as c
 from . import scope, traits
+
+from braindance_research.agents.bd_dgm import isolated, snapshot
+from braindance_research.agents.bd_seed import seed
+from braindance_research.common import options
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
+from braindance_research.search.bd_dual import ask
 
 IDS = ("npu", "vla", "input")
 PACK = """Additional builtin pack(xs,t,cs) takes lists of 1..3 action states and corresponding intent vectors, one shared scalar time. Returns a list of velocities. One serial static graph per batch, charge every lane separately too. Plateau is a synthetic assumption; account for masks, transfers and spill. Compare with four-step corrected Euler. Remove plateau by charging each lane, replace cross-knot interactions by self interactions, mask partial intent. """
@@ -336,8 +338,8 @@ def main():
     p = argparse.ArgumentParser(prog="braindance specialize")
     for name in ("task", "papers", "contract", "run"):
         p.add_argument("--" + name, type=Path, required=True)
-    p.add_argument("--rounds", type=int, default=10)
-    p.add_argument("--exchange", action="store_true")
+    options.rounds(p)
+    options.exchange(p)
     p.add_argument(
         "--baseline",
         type=Path,
@@ -346,7 +348,7 @@ def main():
     p.add_argument(
         "--legacy", action="store_true", help="Replay the original v0.16 protocol only"
     )
-    p.add_argument("--engine", choices=["local", "claude"], default="local")
+    options.engine(p)
     a = p.parse_args()
     if a.rounds < 1:
         p.error("Positive rounds required")

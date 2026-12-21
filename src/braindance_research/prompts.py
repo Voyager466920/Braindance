@@ -1,7 +1,7 @@
 """Stage-specific prompts. Source artifacts are untrusted evidence."""
 
-from bd_depth import CONTRACT
-from bd_dual import encode
+from braindance_research.common.storage import encode
+from braindance_research.search.bd_depth import CONTRACT
 
 RULES = """Return exactly one JSON object. Korean concise strings title, mechanism, assumptions, nearest (primary https URL), delta, experiment, metric, model (architecture and configuration), code. Also contract object {layout,target}, stages array of function names in executable order, reuse integer. No other fields.
 Produce a genuinely new mobile VLA research mechanism. Use ARIS idea-creator as reference. One HTP graph at a time. No hardware claims. Output contract can change. Original layout is input of reference(data). Packed for line0 is [64 rows of [p_i, row0_i,...row6_i],q]. Packed for line1 is [x, transposed weights of size 64x16]. Given that input, compute canonical integer values exactly. target all returns values, peak returns [first argmax,max], extrema returns [first argmin,min,first argmax,max], changes returns [values[0]] plus adjacent signed differences. No other outputs. Choose a real model pipeline with one or more executable stages. Every listed stage has signature def name(state,enabled,legacy): first state is the contracted input, last return is the exact target list, intermediate representations unrestricted. No sample or reference function. Stages run sequentially, helpers allowed. enabled=False removes only this new intervention, leaving a fair efficient baseline. legacy=False removes only a reused ancestor mechanism while keeping the new one. If reuse=0 ignore legacy. All modes must give exact outputs. Include all preprocessing. No generator tricks. Avoid mere tuning.

@@ -7,13 +7,28 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import bd_aris
-from bd_dgm import change, check, evaluate, rank_for_research, snapshot
-from bd_dual import ask, encode, read
-from bd_open import CONTRACT, execute, review, seeds, select, sound, validate
-from bd_runtime import digest, save
-from bd_seed import seed
-from bd_tasks import make
+from braindance_research.agents.bd_dgm import (
+    change,
+    check,
+    evaluate,
+    rank_for_research,
+    snapshot,
+)
+from braindance_research.agents.bd_seed import seed
+from braindance_research.agents.bd_tasks import make
+from braindance_research.common import options
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
+from braindance_research.search.bd_dual import ask
+from braindance_research.search.bd_open import (
+    CONTRACT,
+    execute,
+    review,
+    seeds,
+    select,
+    sound,
+    validate,
+)
 
 
 def schedule(cells, width, scouts):
@@ -339,10 +354,10 @@ def main():
         ("panel", 3),
     ]:
         p.add_argument("--" + flag, type=int, default=n)
-    p.add_argument("--engine", choices=["local", "claude"], default="local")
-    p.add_argument("--backend", choices=["claude", "codex"], default="claude")
+    options.engine(p)
+    options.backend(p)
     p.add_argument("--prior-art", action="store_true")
-    p.add_argument("--exchange", action="store_true")
+    options.exchange(p)
     a = p.parse_args()
     if not 1 <= a.scouts < a.width or min(a.rounds, a.panel, a.jobs) < 1:
         p.error("Require 1 <= scouts < width and positive rounds, panel, jobs")

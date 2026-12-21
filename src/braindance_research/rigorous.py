@@ -6,11 +6,12 @@ from functools import lru_cache
 from statistics import mean
 import random
 
-import bd_aris
-from bd_dual import ask, read, encode
-from bd_runtime import save, digest
 from . import council as c, specialize as s, scope
 from .challenge import challenge
+
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
+from braindance_research.search.bd_dual import ask
 
 SPEC = """Return adversary as an additional string. Design against a simpler competing explanation, not just an erasure. Independent probes include late clarification, drifting coordinates, reordered intentions, prefix permutation, and a final-only three-graph solver. Keep mean active lanes below ten, graphs below four, and post-input calls below the best accurate final-only solver. Must lose an advantage on every essential property removal. Never detect ablation inputs or assume exact prefix alignment. Balance feasibility and novelty; diagnostics are not parents."""
 # Frozen post-only control published with the v0.16 diagnostic.

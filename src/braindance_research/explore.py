@@ -8,15 +8,17 @@ from pathlib import Path
 from statistics import mean
 from subprocess import TimeoutExpired
 
-import bd_aris
-from bd_depth import ROOTS, folder, founder, make_agent
-from bd_dgm import isolated, rank_for_research
-from bd_dual import ask, encode, read
-from bd_runtime import digest, save
-from bd_seed import seed
 
 from . import scope, traits
 from .ratings import validate_sheet
+
+from braindance_research.agents.bd_dgm import isolated, rank_for_research
+from braindance_research.agents.bd_seed import seed
+from braindance_research.common import options
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
+from braindance_research.search.bd_depth import ROOTS, folder, founder, make_agent
+from braindance_research.search.bd_dual import ask
 
 SPEC = """\
 Invent a genuinely new NPU VLA problem, mechanism AND evaluation, not an optimization menu. Prioritize novelty. Use ARIS idea-creator principles. Choose the question, contract, counterfactual, metric, test distribution and rejection threshold yourself. Seek non-obvious causal and falsifiable deltas to closest work; avoid renamed standard tricks. Return JSON object only. Required nonempty string fields title, problem, mechanism, contract, nearest (real closest title from papers plus any known closer work, never fabricate), delta, experiment, metric (lower is better loss with units), failure, code. Additional fields threshold (nonnegative number, minimum mean absolute loss reduction required, in same units), reuse (int 0 or an earlier winning generation whose component is inherited). Write executable synthetic mini-experiment in code as pure Python def sample(seed, enabled, inherited): returning [loss, fingerprint] where loss is numeric lower better, fingerprint numeric identifying input (same across switches, varying across seeds). Model a meaningful intervention, no hardcoded gains, show failure conditions; input depends on seed; seed is positive random integer. enabled=False disables only new mechanism for matched baseline. inherited=False removes reused component if reuse>0. No imports, no lambda, no private names, no decorators, functions only. Allowed builtins abs all any bool dict enumerate float int len list max min range round set sorted str sum tuple zip sqrt sin cos log exp floor ceil tanh, methods append get items count extend index. Use ** instead of pow. No hardware claims. Keep concise.
@@ -94,14 +96,14 @@ def main():
     p = argparse.ArgumentParser(prog="braindance explore")
     for name in ("task", "papers", "run"):
         p.add_argument("--" + name, type=Path, required=True)
-    p.add_argument("--rounds", type=int, default=10)
+    options.rounds(p)
     p.add_argument("--lines", type=int, default=2)
     p.add_argument(
         "--recheck",
         action="store_true",
         help="Repeat cached interventions and compare every observation",
     )
-    p.add_argument("--exchange", action="store_true")
+    options.exchange(p)
     p.add_argument("--contract", type=Path)
     p.add_argument(
         "--traits",
@@ -109,7 +111,7 @@ def main():
         help="Discover and intervene on properties from the contract",
     )
     p.add_argument("--baseline", type=Path)
-    p.add_argument("--engine", choices=["local", "claude"], default="local")
+    options.engine(p)
     a = p.parse_args()
     if min(a.rounds, a.lines) < 1:
         p.error("Positive lines and rounds required")

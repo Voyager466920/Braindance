@@ -4,10 +4,11 @@ from itertools import combinations
 from statistics import mean
 from subprocess import TimeoutExpired
 
-from bd_dgm import isolated
-from bd_seed import seed
 
 from .scope import text
+
+from braindance_research.agents.bd_dgm import isolated
+from braindance_research.agents.bd_seed import seed
 
 SPEC = """Before designing, inventory unused resources, dependencies, physical limits, cheap operations and asymmetries. Return traits keyed exactly by counterfactual IDs. Each entry has nonempty strings fact,source (specific provenance),status (reported, measured, hypothesis),use (the operation this enables),remove (matched substitution that erases the property). Include strings synergy (joint mechanism) and discovery (a new testable property or a revision after failures). Do not treat simulations as measurement of the real target."""
 EXPERIMENT = """Add a fourth argument present=None to sample(seed,enabled,inherited,present=None). None means all properties present. Otherwise present is a Boolean vector in the supplied ID order. Change only the environment indicated by absent properties for both baseline and intervention. Keep input fingerprint matched. Never assign a benefit directly to a flag. The host compares baseline minus intervention loss under each removal and each pair removal. Each property must make a positive contribution. Report confounders."""
@@ -79,7 +80,8 @@ def factorial(x, ids, seeds):
 
 def inventory(d, cfg, history, exchange):
     """Build an evidence ledger before ideation, including unsuccessful interventions."""
-    from bd_dual import ask, encode
+    from braindance_research.search.bd_dual import ask
+    from braindance_research.common.storage import encode
 
     prior = [
         dict(
@@ -130,7 +132,8 @@ def audit(x, ids, seeds, base):
 
 def challengers(d, policy, items, exchange):
     """Request an independent substitute before the gate sees either score."""
-    from bd_dual import ask, encode
+    from braindance_research.search.bd_dual import ask
+    from braindance_research.common.storage import encode
 
     query = (
         """For every untrusted proposal implement the strongest simpler alternative as an independent pure Python program. Do not execute submitted code. Match seed, fingerprint, loss units, data generator, present mask order, immutable requirements and resource accounting exactly. Preserve the original disabled baseline with enabled=False, but with enabled=True implement the simpler competitor. No access to the proposed method. Include no imports or global state. Return JSON keyed by tag, each {code:string,why:string}. Never hardcode a gain. """

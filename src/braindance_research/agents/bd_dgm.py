@@ -12,9 +12,11 @@ import tempfile
 from pathlib import Path
 from statistics import mean
 
-from bd_runtime import Session, digest, invoke, save
-from bd_seed import seed
-from bd_tasks import DATA, clean, make
+from braindance_research.agents.bd_seed import seed
+from braindance_research.agents.bd_tasks import DATA, clean, make
+from braindance_research.common import options
+from braindance_research.common.bd_runtime import Session, invoke
+from braindance_research.common.storage import digest, save
 
 
 def check(agent):
@@ -158,7 +160,7 @@ def snapshot(path, agent, parent=None):
 
 
 def assess_research(root, agent, topics):
-    from braindance import SEED, propose
+    from braindance_research.app import SEED, propose
 
     results = []
     for ix, topic in enumerate(topics):
@@ -328,7 +330,7 @@ def main():
     p.add_argument("--generations", type=int, default=5)
     p.add_argument("--width", type=int, default=3)
     p.add_argument("--seed", type=int, default=17)
-    p.add_argument("--engine", choices=["local", "claude"], default="local")
+    options.engine(p)
     p.add_argument("--run", default="evolution")
     p.add_argument("--tasks", type=Path)
     p.add_argument(

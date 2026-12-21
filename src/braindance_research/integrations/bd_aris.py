@@ -10,6 +10,8 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
+from braindance_research.common import options
+
 REV = "cc50a8d9471dc39dbda1c6487ffcb65deeda3e96"
 SHA = "a208115aa66aff74833e380001e347bc49969dda37d785d4c77df53171ebaeaa"
 URL = (
@@ -96,7 +98,7 @@ def main():
     p.add_argument("skill", nargs="?")
     p.add_argument("topic", nargs="?", default="")
     p.add_argument("--archive", type=Path)
-    p.add_argument("--backend", choices=["claude", "codex"], default="claude")
+    options.backend(p)
     a = p.parse_args()
     root = install(a.archive) if a.action == "install" else verify(home())
     if a.action == "run":

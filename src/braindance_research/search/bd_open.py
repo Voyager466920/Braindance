@@ -8,12 +8,20 @@ import subprocess
 from pathlib import Path
 from statistics import median
 
-import bd_aris
-from bd_dgm import change, check, evaluate, isolated, rank_for_research, snapshot
-from bd_dual import ask, encode, read
-from bd_runtime import digest, save
-from bd_seed import seed
-from bd_tasks import make
+from braindance_research.agents.bd_dgm import (
+    change,
+    check,
+    evaluate,
+    isolated,
+    rank_for_research,
+    snapshot,
+)
+from braindance_research.agents.bd_seed import seed
+from braindance_research.agents.bd_tasks import make
+from braindance_research.common import options
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
+from braindance_research.search.bd_dual import ask
 
 CONTRACT = """
 Return one JSON object with exactly these nonempty strings in Korean except Python and URL. No author or generation hints.
@@ -111,7 +119,7 @@ def select(r, m):
 
 
 def evidence_search(d, gid, x, a):
-    from bd_papers import collect
+    from braindance_research.integrations.bd_papers import collect
 
     path = d / (gid + "-evidence.json")
     if path.exists():
@@ -360,9 +368,9 @@ def main():
         p.add_argument("--" + name, required=True, type=Path)
     p.add_argument("--generations", type=int, default=10)
     p.add_argument("--panel", type=int, default=3)
-    p.add_argument("--engine", choices=["local", "claude"], default="local")
-    p.add_argument("--backend", choices=["claude", "codex"], default="claude")
-    p.add_argument("--exchange", action="store_true")
+    options.engine(p)
+    options.backend(p)
+    options.exchange(p)
     p.add_argument(
         "--prior-art",
         action="store_true",

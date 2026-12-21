@@ -8,8 +8,13 @@ import shutil
 import tempfile
 from pathlib import Path
 
-import bd_aris
-from bd_depth import (
+from braindance_research.agents.bd_dgm import rank_for_research
+from braindance_research.common import options
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
+from braindance_research.measurement import benchmark
+from braindance_research.ratings import validate_sheet
+from braindance_research.search.bd_depth import (
     CONTRACT,
     ROOTS,
     folder,
@@ -18,12 +23,8 @@ from bd_depth import (
     signature,
     stress_oracle,
 )
-from bd_dgm import rank_for_research
-from bd_dual import ask, encode, read
-from bd_open import validate
-from bd_runtime import digest, save
-from braindance_research.measurement import benchmark
-from braindance_research.ratings import validate_sheet
+from braindance_research.search.bd_dual import ask
+from braindance_research.search.bd_open import validate
 
 AUDIO_INPUT = """def sample(seed):
     x=[]
@@ -306,8 +307,8 @@ def main():
     for k in ("task", "papers"):
         p.add_argument("--" + k, type=Path)
     p.add_argument("--backend", default="codex")
-    p.add_argument("--rounds", type=int, default=10)
-    p.add_argument("--exchange", action="store_true")
+    options.rounds(p)
+    options.exchange(p)
     p.add_argument("--history", type=Path)
     p.add_argument(
         "--audit", type=Path, help="Independent switch reviews by topic/lineN/gN/branch"

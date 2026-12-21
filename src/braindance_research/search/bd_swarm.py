@@ -7,14 +7,29 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from copy import deepcopy
 from pathlib import Path
 
-import bd_aris
-from bd_dgm import change, check, evaluate, rank_for_research, snapshot
-from bd_dual import ask, encode, read
-from bd_open import CONTRACT, execute, number, review, seeds, select, validate
-from bd_qd import classify, merge, report, signature
-from bd_runtime import digest, save
-from bd_seed import seed
-from bd_tasks import make
+from braindance_research.agents.bd_dgm import (
+    change,
+    check,
+    evaluate,
+    rank_for_research,
+    snapshot,
+)
+from braindance_research.agents.bd_seed import seed
+from braindance_research.agents.bd_tasks import make
+from braindance_research.common import options
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
+from braindance_research.search.bd_dual import ask
+from braindance_research.search.bd_open import (
+    CONTRACT,
+    execute,
+    number,
+    review,
+    seeds,
+    select,
+    validate,
+)
+from braindance_research.search.bd_qd import classify, merge, report, signature
 
 
 def load_agent(root, row):
@@ -489,10 +504,10 @@ def main():
         p.add_argument("--" + flag, type=Path, required=True)
     for flag, n in [("jobs", 2), ("rounds", 10), ("panel", 3)]:
         p.add_argument("--" + flag, type=int, default=n)
-    p.add_argument("--engine", choices=["local", "claude"], default="local")
-    p.add_argument("--backend", choices=["claude", "codex"], default="claude")
+    options.engine(p)
+    options.backend(p)
     p.add_argument("--prior-art", action="store_true")
-    p.add_argument("--exchange", action="store_true")
+    options.exchange(p)
     p.add_argument(
         "--focus", type=int, default=0, help="reserve this many lanes for depth"
     )

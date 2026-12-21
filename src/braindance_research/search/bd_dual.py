@@ -2,17 +2,24 @@
 
 import argparse
 import fcntl
-import json
 import sys
 from pathlib import Path
 from statistics import mean
 
-import bd_aris
-from bd_dgm import change, check, evaluate, rank_for_research, snapshot
-from bd_papers import collect
-from bd_runtime import digest, invoke, save
-from bd_seed import seed
-from bd_tasks import make
+from braindance_research.agents.bd_dgm import (
+    change,
+    check,
+    evaluate,
+    rank_for_research,
+    snapshot,
+)
+from braindance_research.agents.bd_seed import seed
+from braindance_research.agents.bd_tasks import make
+from braindance_research.common import options
+from braindance_research.common.bd_runtime import invoke
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
+from braindance_research.integrations.bd_papers import collect
 
 FIELDS = [
     "problem",
@@ -31,10 +38,6 @@ LENSES = [
     "negative result: find an informative bound",
     "observer: find hidden costs at a measurement boundary",
 ]
-
-
-def read(p):
-    return json.loads(p.read_text())
 
 
 def ask(root, key, stage, prompt, exchange):
@@ -103,10 +106,6 @@ def route(s, active, repairable=True):
 
 def compact(x):
     return {k: x[k] for k in FIELDS[:5]}
-
-
-def encode(x):
-    return json.dumps(x, ensure_ascii=False, sort_keys=True)
 
 
 def review(call, key, topic, x, visible, panel):
@@ -348,8 +347,8 @@ def main():
         help="Send built-in CPU evaluator source to authors and reviewers for mechanism verification",
     )
     p.add_argument("--replicates", type=int, default=40)
-    p.add_argument("--exchange", action="store_true")
-    p.add_argument("--engine", choices=["local", "claude"], default="local")
+    options.exchange(p)
+    options.engine(p)
     p.add_argument(
         "--backend",
         choices=["claude", "codex"],
@@ -364,7 +363,7 @@ def main():
         with (a.run / ".lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             if a.experiment:
-                from bd_lab import search
+                from braindance_research.experiments.bd_lab import search
 
                 if a.replicates < 20:
                     p.error("Need at least 20 timed samples")

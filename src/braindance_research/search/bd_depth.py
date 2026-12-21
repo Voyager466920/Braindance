@@ -8,15 +8,22 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from statistics import mean, median
 
-import bd_aris
-from bd_dgm import change, check, evaluate, rank_for_research, snapshot
-from bd_dual import ask, encode, read
-from bd_open import number, validate
-from bd_runtime import digest, save
-from bd_seed import seed
-from bd_swarm import splice
-from bd_tasks import make
+from braindance_research.agents.bd_dgm import (
+    change,
+    check,
+    evaluate,
+    rank_for_research,
+    snapshot,
+)
+from braindance_research.agents.bd_seed import seed
+from braindance_research.agents.bd_tasks import make
+from braindance_research.common import options
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
 from braindance_research.measurement import benchmark
+from braindance_research.search.bd_dual import ask
+from braindance_research.search.bd_open import number, validate
+from braindance_research.search.bd_swarm import splice
 
 ROOTS = [
     {
@@ -313,14 +320,14 @@ def main():
         p.add_argument("--" + arg, type=Path, required=True)
     p.add_argument("--roots", type=Path)
     p.add_argument("--device", help="Require matching device timing and success logs")
-    p.add_argument("--rounds", type=int, default=10)
+    options.rounds(p)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--every", type=int, default=3)
     p.add_argument("--repairs", type=int, default=3)
     p.add_argument("--cross", choices=["on", "off", "both"], default="both")
-    p.add_argument("--engine", choices=["local", "claude"], default="local")
+    options.engine(p)
     p.add_argument("--backend", choices=["codex", "claude"], default="claude")
-    p.add_argument("--exchange", action="store_true")
+    options.exchange(p)
     a = p.parse_args()
     if a.rounds < 10 or a.every < 2 or a.jobs < 1 or a.repairs < 0:
         p.error("Minimum 10 generations, interval >=2, jobs >=1, repairs >=0")

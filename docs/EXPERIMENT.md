@@ -42,7 +42,7 @@ python -m unittest discover
 }
 ```
 
-측정기는 해당 JSON을 기준으로 경로를 해석한 Python 파일이다. 표준 입력에서 plans, tokens, count, seed를 받는다. plans에는 serial, overlap, candidate가 있다. 반환하는 JSON의 scope는 설정과 일치해야 한다. ns는 각 이름에 대응하는 count개 양수 나노초의 배열이고 max_abs는 동일 입력의 기준 출력 대비 최대 절대 오차를 담은 객체다. 예시는 [bd_vla.py](../src/bd_vla.py)를 참고한다. 시간 제한은 호출당 600초다. Python -I는 운영체제 샌드박스를 제공하지 않는다. 직접 검토한 측정기만 사용하고 모델이 생성한 명령은 실행하지 않는다. 원시 결과와 설정 지문은 실행 폴더에 저장된다. 이는 실제 기기 출처를 인증하지 않는다.
+측정기는 해당 JSON을 기준으로 경로를 해석한 Python 파일이다. 표준 입력에서 plans, tokens, count, seed를 받는다. plans에는 serial, overlap, candidate가 있다. 반환하는 JSON의 scope는 설정과 일치해야 한다. ns는 각 이름에 대응하는 count개 양수 나노초의 배열이고 max_abs는 동일 입력의 기준 출력 대비 최대 절대 오차를 담은 객체다. 예시는 [bd_vla.py](../src/braindance_research/experiments/bd_vla.py)를 참고한다. 시간 제한은 호출당 600초다. Python -I는 운영체제 샌드박스를 제공하지 않는다. 직접 검토한 측정기만 사용하고 모델이 생성한 명령은 실행하지 않는다. 원시 결과와 설정 지문은 실행 폴더에 저장된다. 이는 실제 기기 출처를 인증하지 않는다.
 
 ## 선택 규칙
 

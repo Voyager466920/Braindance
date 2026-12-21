@@ -7,10 +7,10 @@ from pathlib import Path
 from statistics import mean, median
 from tempfile import TemporaryDirectory
 
-from bd_dual import read
-from bd_match import RUBRIC
-from bd_open import execute, number, seeds, sound, validate
-from bd_runtime import digest, save
+from braindance_research.common import options
+from braindance_research.common.storage import digest, read, save
+from braindance_research.experiments.bd_match import RUBRIC
+from braindance_research.search.bd_open import execute, number, seeds, sound, validate
 
 ARMS = ("ARIS", "v0.7", "v0.8")
 
@@ -144,7 +144,7 @@ def replay(record):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("directory", type=Path)
-    p.add_argument("--rounds", type=int, default=10)
+    options.rounds(p)
     p.add_argument("--wait", action="store_true")
     p.add_argument("--replay", action="store_true")
     a = p.parse_args()

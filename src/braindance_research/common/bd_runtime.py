@@ -1,4 +1,3 @@
-import hashlib
 import json
 import os
 import subprocess
@@ -7,22 +6,11 @@ import time
 import uuid
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-from bd_skills import SKILLS
+from braindance_research.common.storage import digest, read, save
+from braindance_research.integrations.bd_skills import SKILLS
 
+ROOT = Path(__file__).resolve().parents[2]
 CLAUDE = {"landscape", "deep-research", "ideate", "plan", "revise", "evolve"}
-
-
-def digest(x):
-    return hashlib.sha256(
-        json.dumps(x, sort_keys=True, ensure_ascii=False).encode()
-    ).hexdigest()
-
-
-def save(path, obj):
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2))
-    tmp.replace(path)
 
 
 def invoke(stage, prompt, timeout):
@@ -92,7 +80,7 @@ class Session:
         root.mkdir(parents=True, exist_ok=True)
         self.path = root / "state.json"
         self.s = (
-            json.loads(self.path.read_text())
+            read(self.path)
             if self.path.exists()
             else dict(cache={}, errors=[], calls=0, archive=[], receipts=[], pending={})
         )
@@ -132,7 +120,7 @@ class Session:
                     time.sleep(1)
             if self.s["calls"] >= self.limit:
                 raise Budget("call limit")
-            result = json.loads(reply.read_text())
+            result = read(reply)
             require_session = result.pop("_session", "")
             if not require_session:
                 raise ValueError("Missing external session identifier")

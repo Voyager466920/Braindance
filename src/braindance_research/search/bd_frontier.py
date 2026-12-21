@@ -7,13 +7,14 @@ import random
 from pathlib import Path
 from statistics import mean
 
-import bd_adaptive as base
-import bd_aris
-from bd_depth import CONTRACT, ROOTS, folder, founder
-from bd_dual import ask, encode, read
-from bd_open import validate
-from bd_runtime import digest, save
+from braindance_research.common import options
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
 from braindance_research.ratings import validate_sheet
+from braindance_research.search import bd_adaptive as base
+from braindance_research.search.bd_depth import CONTRACT, ROOTS, folder, founder
+from braindance_research.search.bd_dual import ask
+from braindance_research.search.bd_open import validate
 
 SIGNAL = """def sample(seed):
     s=seed
@@ -159,9 +160,9 @@ def main():
     p.add_argument(
         "--arm", choices=["aris", "adaptive", "frontier"], default="frontier"
     )
-    p.add_argument("--exchange", action="store_true")
+    options.exchange(p)
     p.add_argument("--backend", choices=["codex", "claude"], default="codex")
-    p.add_argument("--rounds", type=int, default=10)
+    options.rounds(p)
     p.add_argument("--task", type=Path)
     p.add_argument("--papers", type=Path)
     for name in ["aris", "adaptive", "frontier"]:
@@ -608,7 +609,7 @@ def shifted(topic, i):
 
 
 def replay(path, topic, dest):
-    from bd_depth import measure
+    from braindance_research.search.bd_depth import measure
 
     dest.mkdir(parents=True, exist_ok=True)
     pool = read(path)

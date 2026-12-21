@@ -2,14 +2,15 @@
 
 import random
 
-from bd_depth import ROOTS, folder, make_agent
-from bd_dgm import rank_for_research
-from bd_dual import ask, read
-from bd_runtime import digest, save
 
 from . import prompts
 from .contracts import trial, validate_attack
 from .credit import rewards
+
+from braindance_research.agents.bd_dgm import rank_for_research
+from braindance_research.common.storage import digest, read, save
+from braindance_research.search.bd_depth import ROOTS, folder, make_agent
+from braindance_research.search.bd_dual import ask
 
 
 def proposal(a, d, context, ref, control):

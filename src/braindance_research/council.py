@@ -6,14 +6,16 @@ import random
 from pathlib import Path
 from statistics import mean
 
-import bd_aris
-from bd_depth import make_agent
-from bd_dgm import isolated, rank_for_research
-from bd_dual import ask, encode, read
-from bd_runtime import digest, save
-from bd_seed import seed
 
 from . import scope
+
+from braindance_research.agents.bd_dgm import isolated, rank_for_research
+from braindance_research.agents.bd_seed import seed
+from braindance_research.common import options
+from braindance_research.common.storage import digest, encode, read, save
+from braindance_research.integrations import bd_aris
+from braindance_research.search.bd_depth import make_agent
+from braindance_research.search.bd_dual import ask
 
 ROLES = ("explorer", "engineer", "scientist")
 ARMS = (*ROLES, "legacy", "aris")
@@ -160,10 +162,10 @@ def main():
     p = argparse.ArgumentParser(prog="braindance council")
     for name in ("task", "papers", "contract", "run"):
         p.add_argument("--" + name, type=Path, required=True)
-    p.add_argument("--exchange", action="store_true")
+    options.exchange(p)
     p.add_argument("--recheck", action="store_true")
-    p.add_argument("--engine", choices=["local", "claude"], default="local")
-    p.add_argument("--rounds", type=int, default=10)
+    options.engine(p)
+    options.rounds(p)
     a = p.parse_args()
     if a.rounds < 1:
         p.error("Positive rounds required")
@@ -192,7 +194,7 @@ def main():
             for role in ARMS[:-1]:
                 path = root / role
                 if not path.exists():
-                    from bd_dgm import snapshot
+                    from braindance_research.agents.bd_dgm import snapshot
 
                     path.mkdir(parents=True)
                     snapshot(path / "agent", seed())

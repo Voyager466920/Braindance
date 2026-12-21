@@ -2,11 +2,10 @@
 
 import ast
 
-from bd_adaptive import measure
-from bd_depth import ROOTS, stress_oracle
-from bd_dual import read
-from bd_frontier import probe
-from bd_runtime import digest, save
+from braindance_research.common.storage import digest, read, save
+from braindance_research.search.bd_adaptive import measure
+from braindance_research.search.bd_depth import ROOTS, stress_oracle
+from braindance_research.search.bd_frontier import probe
 
 # The evaluator, never the candidate, defines target semantics and data generation.
 PACKED = [
@@ -100,8 +99,8 @@ def trial(directory, line, proposal, split, attack=None):
 
 def validate_attack(line, attack):
     """Require distinct, legal, answer-changing observations before judging either arm."""
-    from bd_dgm import isolated
-    from bd_seed import seed
+    from braindance_research.agents.bd_dgm import isolated
+    from braindance_research.agents.bd_seed import seed
 
     from .measurement import seeds_for
 

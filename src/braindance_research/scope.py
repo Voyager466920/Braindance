@@ -1,6 +1,6 @@
 """Host-owned constraints for open research. No candidate supplies policy or verdicts."""
 
-from bd_dual import encode
+from braindance_research.common.storage import encode
 
 
 def text(x):

@@ -6,10 +6,9 @@ import re
 from pathlib import Path
 from statistics import mean
 
-import bd_vla
-from bd_dual import read
-from bd_lab import benchmark, metrics
-from bd_runtime import digest, save
+from braindance_research.common.storage import digest, read, save
+from braindance_research.experiments import bd_vla
+from braindance_research.experiments.bd_lab import benchmark, metrics
 
 
 def compare(path):
