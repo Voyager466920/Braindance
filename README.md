@@ -41,8 +41,16 @@ braindance skills
 
 ## 저장소 구조
 
-- `src/braindance.py`는 명령을 각 실행 모듈로 전달한다. 기존 `bd_*` 모듈 이름은 유지했다.
-- `src/braindance_research/`에 세대 진행, 계약 컴파일, 공통 측정, 심사, 보상 로직이 있다.
+[연구 엔진](src/braindance_research/)의 진입점은 [app.py](src/braindance_research/app.py)다. 기존 CLI와 [bd_* 모듈](src/compat/)은 계속 사용할 수 있다.
+
+| 폴더 | 역할 |
+|---|---|
+| [agents](src/braindance_research/agents/) | DGM 에이전트 수정과 격리 검증 |
+| [search](src/braindance_research/search/) | 계보별 탐색, 교차 상속, 다양성 유지 |
+| [experiments](src/braindance_research/experiments/) | 벤치마크와 대조 실험 |
+| [integrations](src/braindance_research/integrations/) | ARIS, 스킬, 문헌 검색 |
+| [common](src/braindance_research/common/) | 실행 세션, CLI 옵션, JSON 입출력 |
+
 - `tests/`에는 단위 테스트와 보관된 실험의 회귀 테스트가 있다.
 - `examples/`에는 단독 실행 예제와 실험 입력이 있다.
 - `records/`는 [실험별 원본 기록](docs/HISTORY.md)을 보관한다. 새 실행은 별도 `runs/` 폴더를 사용한다.
